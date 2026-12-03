@@ -372,3 +372,9 @@ cap,mix,holdout,fixed	Actionsnologwoworkflowdemiru	Actionsのlogをworkflowで�
 ja,fixed	koinnwokazoeru	コインを数える
 ja	be-konnwoyaku	ベーコンを焼く
 ja,fixed	pinnwotateru	ピンを立てる
+
+# 改善サイクル 34（直す材料を足し直した）
+cap,mix	Gitnohookgaerrorwodasu	Gitのhookがerrorを出す
+mix	stagingdereleasewotamesu	stagingでreleaseを試す
+mix,holdout	forkwoupstreamnimergesuru	forkをupstreamにmergeする
+mix,holdout	patchnoversionwotagnisuru	patchのversionをtagにする
