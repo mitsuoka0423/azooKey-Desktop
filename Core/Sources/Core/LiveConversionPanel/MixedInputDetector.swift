@@ -727,7 +727,7 @@ public enum MixedInputDetector {
         checker: some EnglishWordChecker
     ) -> Range<Int>? {
         guard chars[index].isLowercase, chars[index].isASCII,
-              index == 0 || !chars[index - 1].isLetter,
+              index == 0 || !chars[index - 1].isLetter || Self.followsRomajiEndingInVowel(chars, before: index, inputStyle: inputStyle),
               index + 1 < chars.count, chars[index + 1].isUppercase, chars[index + 1].isASCII,
               !lowercaseRanges.contains(where: { $0.contains(index) }) else {
             return nil
@@ -739,6 +739,16 @@ public enum MixedInputDetector {
             return nil
         }
         return index..<word.upperBound
+    }
+
+    /// `index` の前の小文字が、母音で終わるローマ字として読み切れているか（「macOS＋no＋iTerm」の no）。
+    /// n で終わる読み（「kyouni＋Phone」の n）は、語の途中か判断がつかないので除く
+    private static func followsRomajiEndingInVowel(_ chars: [Character], before index: Int, inputStyle: InputStyle) -> Bool {
+        var head = index
+        while head > 0, chars[head - 1].isLowercase, chars[head - 1].isASCII {
+            head -= 1
+        }
+        return head < index && "aiueo".contains(chars[index - 1]) && Self.isCleanRomaji(chars[head..<index], inputStyle: inputStyle)
     }
 
     /// 大文字が 2 つ以上続く略語（「AWS」）のあとに、ローマ字として読み切れる小文字（「no」）と、大文字または小文字の英単語

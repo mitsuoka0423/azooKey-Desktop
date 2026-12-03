@@ -380,7 +380,7 @@ mix,holdout,fixed	forkwoupstreamnimergesuru	forkをupstreamにmergeする
 mix,holdout,fixed	patchnoversionwotagnisuru	patchのversionをtagにする
 
 # 改善サイクル 34（直す材料を足し直した 2 回目）
-cap,mix	macOSnoiTermdebuildwoyarinaosu	macOSのiTermでbuildをやり直す
-mix,cap	forknoreleasebranchwosakuseisitekaraPRwoageru	forkのreleasebranchを作成してからPRを上げる
+cap,mix,fixed	macOSnoiTermdebuildwoyarinaosu	macOSのiTermでbuildをやり直す
+mix,cap,fixed	forknoreleasebranchwosakuseisitekaraPRwoageru	forkのreleasebranchを作成してからPRを上げる
 cap,mix,holdout	Slacknochannelwopinsuru	Slackのchannelをpinする
-cap,mix,holdout	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
+cap,mix,holdout,fixed	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
