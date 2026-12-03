@@ -766,5 +766,29 @@
     "detectorLines": 886,
     "minutes": 8.4,
     "tokens": 77801
+  },
+  {
+    "cycle": 32,
+    "at": "2026-12-04T01:32",
+    "verdict": "合格",
+    "picked": "［規則を広げた］文の頭の「の」は英単語の後ろに助詞が続くときだけ（31 回の副作用 のたりとした）",
+    "commit": "6fee57f",
+    "sentences": 248,
+    "exact": 229,
+    "ascii": 243,
+    "exactRate": 92.3,
+    "asciiRate": 98.0,
+    "jaSentences": 27,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 157,
+    "trainingExact": 145,
+    "holdoutSentences": 91,
+    "holdoutExact": 84,
+    "holdoutAscii": 91,
+    "holdoutAsciiRate": 100.0,
+    "fixed": 227,
+    "detectorLines": 890,
+    "minutes": 14.2,
+    "tokens": 89689
   }
 ]

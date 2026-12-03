@@ -385,5 +385,14 @@
     "expected": "nodeにPRをmergeする",
     "beforeOutput": "のでにPRをmergeする",
     "holdout": false
+  },
+  {
+    "cycle": 32,
+    "line": 324,
+    "tags": "fixed,ja",
+    "typed": "notaritositaumiwomiru",
+    "expected": "のたりとした海を見る",
+    "beforeOutput": "notaリとした生みを見る",
+    "holdout": false
   }
 ]

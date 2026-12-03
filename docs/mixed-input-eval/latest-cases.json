@@ -2194,5 +2194,41 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,holdout,mix"
+  },
+  {
+    "line": 324,
+    "typed": "notaritositaumiwomiru",
+    "expected": "のたりとした海を見る",
+    "output": "のたりとした海を見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 325,
+    "typed": "GitHubActionsnoworkflowgakowareta",
+    "expected": "GitHubActionsのworkflowが壊れた",
+    "output": "GitHubActionsのworkflowが壊れた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 326,
+    "typed": "branchnoconflictwokaisyousita",
+    "expected": "branchのconflictを解消した",
+    "output": "branchのconflictを改称した",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 327,
+    "typed": "tagwopushsitekararelease",
+    "expected": "tagをpushしてからrelease",
+    "output": "tagをpushしてからrelease",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   }
 ]
