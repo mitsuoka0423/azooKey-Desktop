@@ -345,10 +345,10 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      self.readsUnnaturallyWithNext(start, end) || self.isFollowedByParticleAfterN(start, end) || self.isFollowedByParticleWoAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
+                      self.readsUnnaturallyWithNext(start, end) || self.isFollowedByParticleAfterN(start, end) || self.isFollowedByParticleWoAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start, end) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
                       !self.cutsKanaWord(atEnd: end),
-                      self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
+                      self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start, end) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
                 }
                 // 後ろに母音が続くなら s は日本語の側に回す（commits＋ite → commit＋site）
@@ -518,8 +518,12 @@ public enum MixedInputDetector {
 
         /// 入力の先頭か空白のすぐ後ろが、助詞 1 文字で始まる読みか。助詞は前の語につくもので、文や空白のあとの語の頭には来ないので、
         /// 日本語の「の＋手」ではなく英単語（「release＋ note」の note が「の手」）と読む
-        private func startsWithParticleAfterSpace(_ start: Int) -> Bool {
+        private func startsWithParticleAfterSpace(_ start: Int, _ end: Int) -> Bool {
             guard start == 0 || self.chars[start - 1] == " ", self.alignedPrefixes[start] else {
+                return false
+            }
+            // 入力の先頭では、英単語のあとに助詞が続くときだけ（「のたりとした」の nota｜ri は日本語の語の頭）
+            if start == 0, end + 1 < self.chars.count, !["no", "ni", "wo", "ga", "de", "to", "ha", "wa", "mo"].contains(String(self.chars[end...(end + 1)])) {
                 return false
             }
             let position = self.kanaLengths[start]

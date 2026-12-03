@@ -321,7 +321,7 @@ mix,holdout	modulenoissuewotateru	moduleのissueを立てる
 mix,cap,holdout	toolnoPRwomergesuru	toolのPRをmergeする
 
 # 改善サイクル 32
-ja	notaritositaumiwomiru	のたりとした海を見る
+ja,fixed	notaritositaumiwomiru	のたりとした海を見る
 mix,cap,fixed	GitHubActionsnoworkflowgakowareta	GitHubActionsのworkflowが壊れた
 mix,holdout	branchnoconflictwokaisyousita	branchのconflictを解消した
 mix,holdout,fixed	tagwopushsitekararelease	tagをpushしてからrelease
