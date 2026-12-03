@@ -25,6 +25,7 @@ public final class SegmentsManager {
             resourcesDirectoryURL: URL? = nil,
             forceLiveConversionPanel: Bool = false,
             forceComputedCandidates: Bool = false,
+            forceEscapeStepBack: Bool = false,
             now: @escaping () -> Date = Date.init,
             makeUUID: @escaping () -> UUID = UUID.init
         ) {
@@ -32,6 +33,7 @@ public final class SegmentsManager {
             self.resourcesDirectoryURL = resourcesDirectoryURL
             self.forceLiveConversionPanel = forceLiveConversionPanel
             self.forceComputedCandidates = forceComputedCandidates
+            self.forceEscapeStepBack = forceEscapeStepBack
             self.now = now
             self.makeUUID = makeUUID
         }
@@ -42,6 +44,8 @@ public final class SegmentsManager {
         var forceLiveConversionPanel = false
         /// 設定に関わらず計算した候補を出す（テスト用）
         var forceComputedCandidates = false
+        /// 設定に関わらず Esc で一段ずつ戻す（テスト用）
+        var forceEscapeStepBack = false
         /// 日時の候補に使う今の時刻（テストで固定するため）
         var now: () -> Date = Date.init
         /// 計算した候補の UUID の元（テストで固定するため）
@@ -122,7 +126,23 @@ public final class SegmentsManager {
 
     private var selectionIndex: Int?
     private var didExperienceSegmentEdition = false
-    private var lastOperation: Operation = .other
+    private var lastOperation: Operation = .other {
+        didSet {
+            // 入力を変えたら、Esc で戻した表示も元に戻す
+            self.stepBackStage = .none
+        }
+    }
+    /// Esc で一段ずつ戻したときの表示
+    private var stepBackStage: StepBackStage = .none
+
+    private enum StepBackStage: Sendable {
+        /// 戻していない
+        case none
+        /// ひらがな（読み）を見せる
+        case reading
+        /// 打ったローマ字を見せる
+        case typed
+    }
     private var shouldShowCandidateWindow = false
 
     private var isShowingAdditionalCandidates = false
@@ -562,6 +582,48 @@ public final class SegmentsManager {
 
     private var computedCandidatesEnabled: Bool {
         self.context.forceComputedCandidates || Config.ComputedCandidates().value
+    }
+
+    private var escapeStepBackEnabled: Bool {
+        self.context.forceEscapeStepBack || Config.EscapeStepBack().value
+    }
+
+    /// Esc で一段ずつ戻す（変換 → ひらがな → 打ったローマ字）。戻せないとき（もう打ったローマ字を見せている、
+    /// 設定がオフ）は `false` を返し、呼び出し側が入力を取り消す
+    @MainActor
+    public func stepBackComposition() -> Bool {
+        guard self.escapeStepBackEnabled, !self.composingText.isEmpty else {
+            return false
+        }
+        let typed = self.wholeTypedText()
+        let reading = self.composingText.convertTarget
+        let shown = self.getCurrentMarkedText(inputState: .composing).map(\.content).joined()
+        let next: StepBackStage? = switch self.stepBackStage {
+        case .none where shown != reading:
+            .reading
+        case .none, .reading:
+            typed != nil && typed != shown ? StepBackStage.typed : nil
+        case .typed:
+            nil
+        }
+        guard let next else {
+            return false
+        }
+        self.stepBackStage = next
+        self.liveConversionPanelState = LiveConversionPanelState()
+        return true
+    }
+
+    /// Esc で戻したときに見せる文字列。戻していなければ `nil`
+    private var steppedBackText: String? {
+        switch self.stepBackStage {
+        case .none:
+            nil
+        case .reading:
+            self.composingText.convertTarget
+        case .typed:
+            self.wholeTypedText() ?? self.composingText.convertTarget
+        }
     }
 
     /// 打ったキーの並び全体。変換キーの区切りなどが入っているときは `nil`
@@ -1320,6 +1382,11 @@ public final class SegmentsManager {
     }
 
     public func getLiveConversionPanelModel() -> LiveConversionPanelModel {
+        if let text = self.steppedBackText {
+            // Esc で戻したあとは、戻した文字列を 1 つの文節として見せる
+            let clause = LiveConversionClause(reading: text, surface: text)
+            return LiveConversionPanelModel.make(clauses: [clause], state: LiveConversionPanelState(), lowConfidence: [], targetCandidates: [], hint: { _ in "" })
+        }
         let clauses = self.baseLiveConversionClauses()
         let lowConfidence = self.lowConfidenceClauses(clauses)
         let target = self.liveConversionPanelState.targetIndex(clauseCount: clauses.count, lowConfidence: lowConfidence)
@@ -1340,6 +1407,16 @@ public final class SegmentsManager {
     /// 変換パネルのキー操作。`.notHandled` のときは本来のキー処理に任せる
     @MainActor
     public func handleLiveConversionPanelKey(_ key: LiveConversionPanelState.Key) -> LiveConversionPanelState.Effect {
+        if self.escapeStepBackEnabled {
+            if key == .escape {
+                // 設定「Esc で一段ずつ戻す」がオンなら、文節ごとではなく全体を戻す。戻せなければ取り消しに任せる
+                return .notHandled
+            }
+            if self.stepBackStage != .none {
+                // 戻した表示のまま文節を動かすと、表示と文節が食い違うので、パネルのキー操作は受けない
+                return .notHandled
+            }
+        }
         if key == .literalSpace {
             // 空白はそのまま入れる。日本語の入力方式（lastInputStyle）は変えない
             self.composingText.insertAtCursorPosition(" ", inputStyle: .direct)
@@ -1667,6 +1744,9 @@ public final class SegmentsManager {
         case .none, .attachDiacritic:
             return MarkedText(text: [], selectionRange: .notFound)
         case .composing:
+            if let text = self.steppedBackText {
+                return MarkedText(text: [.init(content: text, focus: .none)], selectionRange: .notFound)
+            }
             if self.liveConversionPanelEnabled {
                 return self.liveConversionPanelMarkedText()
             }

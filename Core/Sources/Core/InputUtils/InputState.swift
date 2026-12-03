@@ -146,7 +146,8 @@ public enum InputState: Sendable, Hashable {
                     return (.commitMarkedText, .transition(.none))
                 }
             case .escape:
-                return (.stopComposition, .transition(.none))
+                // 戻せたら入力中のまま。戻せなければアプリ側で .stopComposition と同じに取り消して .none に移る
+                return (.stepBackOrStopComposition, .fallthrough)
             case .space:
                 if inputLanguage == .english {
                     return (.appendToMarkedText(" "), .fallthrough)

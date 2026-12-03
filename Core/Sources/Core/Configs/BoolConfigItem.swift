@@ -56,6 +56,12 @@ extension Config {
         static let `default` = true
         public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableDateTimeCandidates"
     }
+    /// Esc で、変換 → ひらがな → 打ったローマ字 → 取り消し と一段ずつ戻す設定
+    public struct EscapeStepBack: BoolConfigItem {
+        public init() {}
+        static let `default` = false
+        public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableEscapeStepBack"
+    }
     /// `uuid()`・`hex(dadada)`・`unix(…)` などを打ったときに、計算した候補を出す設定
     public struct ComputedCandidates: BoolConfigItem {
         public init() {}

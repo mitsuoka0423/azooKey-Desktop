@@ -8,6 +8,7 @@ struct ConfigWindow: View {
     @ConfigState private var mixedInputDetection = Config.MixedInputDetection()
     @ConfigState private var dateTimeCandidates = Config.DateTimeCandidates()
     @ConfigState private var computedCandidates = Config.ComputedCandidates()
+    @ConfigState private var escapeStepBack = Config.EscapeStepBack()
     @ConfigState private var voiceInput = Config.VoiceInput()
     @ConfigState private var voiceInputShortcut = Config.VoiceInputShortcut()
     @ConfigState private var voiceRecognitionEngine = Config.VoiceRecognitionEngine()
@@ -527,6 +528,8 @@ struct ConfigWindow: View {
 
             Section {
                 Toggle("ライブ変換を有効化", isOn: $liveConversion)
+                Toggle("Esc で一段ずつ戻す（変換 → ひらがな → ローマ字）", isOn: $escapeStepBack)
+                    .help("入力中に Esc を押すと、すぐに取り消さず、変換した文字 → ひらがな → 打ったローマ字の順に戻します。ローマ字のときに押すと取り消します。")
                 Toggle("変換パネルを使う", isOn: $liveConversionPanel)
                     .disabled(!$liveConversion.wrappedValue)
                 Toggle("英単語を英字のまま入れる（英字の見分け）", isOn: $mixedInputDetection)

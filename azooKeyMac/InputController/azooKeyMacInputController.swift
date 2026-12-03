@@ -524,6 +524,10 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
             self.segmentsManager.requestDebugWindowMode(enabled: true)
         case .disableDebugWindow:
             self.segmentsManager.requestDebugWindowMode(enabled: false)
+        case .stepBackOrStopComposition:
+            guard self.segmentsManager.stepBackComposition() else {
+                return self.handleClientAction(.stopComposition, clientActionCallback: .transition(.none), client: client)
+            }
         case .stopComposition:
             self.segmentsManager.stopComposition()
         case .forgetMemory:

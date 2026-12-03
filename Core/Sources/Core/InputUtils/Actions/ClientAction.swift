@@ -72,6 +72,8 @@ public enum ClientAction {
     case submitSelectedCandidateAndEnterUnicodeInputMode
 
     case stopComposition
+    /// Esc：設定「Esc で一段ずつ戻す」がオンなら一段戻し、戻せなければ入力を取り消す
+    case stepBackOrStopComposition
 }
 
 public enum ClientActionCallback {
