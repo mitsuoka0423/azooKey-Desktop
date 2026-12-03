@@ -2643,7 +2643,7 @@
     "output": "Slackのchannelをピンする",
     "exact": false,
     "ascii": false,
-    "tags": "cap,holdout,mix"
+    "tags": "cap,mix"
   },
   {
     "line": 386,
@@ -2860,5 +2860,104 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,mix"
+  },
+  {
+    "line": 424,
+    "typed": "Notionnopagewosharesuru",
+    "expected": "Notionのpageをshareする",
+    "output": "Notionのpageを洒落する",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 425,
+    "typed": "bugwoissuenikiroku",
+    "expected": "bugをissueに記録",
+    "output": "bugをissueに記録",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 426,
+    "typed": "sinkansennnoseki",
+    "expected": "新幹線の席",
+    "output": "新幹線の席",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 429,
+    "typed": "GitHub Actionsnoworkflowgasippaisita",
+    "expected": "GitHub Actionsのworkflowが失敗した",
+    "output": "GitHub Actionsのworkflowが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 430,
+    "typed": "tagwopushsitereleasewopublishsuru",
+    "expected": "tagをpushしてreleaseをpublishする",
+    "output": "tagをpushしてreleaseをpublishする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 431,
+    "typed": "mergesitabranchwodeletesuru",
+    "expected": "mergeしたbranchをdeleteする",
+    "output": "merge下branchをデェてする",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 432,
+    "typed": "hisasiburiniuminiiku",
+    "expected": "久しぶりに海に行く",
+    "output": "久しぶりに有mini行く",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,ja"
+  },
+  {
+    "line": 435,
+    "typed": "npmnopackagewoupdatesuru",
+    "expected": "npmのpackageをupdateする",
+    "output": "npmのpackageをupdateする",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 436,
+    "typed": "stalenaissuewoclosesuru",
+    "expected": "staleなissueをcloseする",
+    "output": "staleなissueをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 439,
+    "typed": "DependabotgaPRwotateta",
+    "expected": "DependabotがPRを立てた",
+    "output": "DependabotがPRを立てた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 440,
+    "typed": "squashsitemergesuru",
+    "expected": "squashしてmergeする",
+    "output": "squashしてmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
   }
 ]

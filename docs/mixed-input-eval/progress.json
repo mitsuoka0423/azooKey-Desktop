@@ -886,5 +886,29 @@
     "detectorLines": 921,
     "minutes": 16.0,
     "tokens": 0
+  },
+  {
+    "cycle": 37,
+    "at": "2026-12-04T03:18",
+    "verdict": "直すものなし",
+    "picked": "（直す材料の外れは人の判断待ちだけ。一覧が 10 件で止める条件に達した）",
+    "commit": "",
+    "sentences": 329,
+    "exact": 289,
+    "ascii": 320,
+    "exactRate": 87.8,
+    "asciiRate": 97.3,
+    "jaSentences": 67,
+    "jaFalseEnglish": 1,
+    "trainingSentences": 222,
+    "trainingExact": 194,
+    "holdoutSentences": 107,
+    "holdoutExact": 95,
+    "holdoutAscii": 104,
+    "holdoutAsciiRate": 97.2,
+    "fixed": 285,
+    "detectorLines": 921,
+    "minutes": 15.0,
+    "tokens": 0
   }
 ]
