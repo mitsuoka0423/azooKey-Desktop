@@ -361,7 +361,7 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      self.isFollowedByParticleWo(end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
+                      self.isFollowedByParticleWo(end) || self.isFollowedByParticleAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
                       self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
@@ -466,6 +466,16 @@ public enum MixedInputDetector {
                 return false
             }
             return self.chars[end] == "w" && self.chars[end + 1] == "o"
+        }
+
+        /// 「n」で終わる長めの語の直後に、助詞「の」「に」を打つ「no」「ni」が続くか。日本語のローマ字では「nn」のあとに母音が
+        /// 続くと「んお」「んい」になる（「んの」は nnno と打つ）ので、「ん」のすぐ後ろの「no」「ni」は日本語の「…んの」ではなく、
+        /// 英単語の後ろの助詞と読む（「token＋no」が「都県お」）。短い語（「kin」）は日本語の語と区別がつかないので 4 文字から
+        private func isFollowedByParticleAfterN(_ start: Int, _ end: Int) -> Bool {
+            guard end - start >= 4, end + 1 < self.chars.count, self.chars[end - 1] == "n", self.chars[end] == "n" else {
+                return false
+            }
+            return self.chars[end + 1] == "o" || self.chars[end + 1] == "i"
         }
 
         /// 「で」で終わる語の直後に「wo」が続くか。助詞「で」のすぐ後ろに「を」は来ない（「でを」とは言わない）ので、

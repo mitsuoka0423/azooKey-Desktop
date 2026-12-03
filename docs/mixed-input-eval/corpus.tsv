@@ -206,6 +206,6 @@ cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmerge�
 
 # 改善サイクル 17
 cap,fixed	DockerImagewopushsuru	DockerImageをpushする
-mix	tokennoexpirewokakuninsuru	tokenのexpireを確認する
+mix,fixed	tokennoexpirewokakuninsuru	tokenのexpireを確認する
 cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
 mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
