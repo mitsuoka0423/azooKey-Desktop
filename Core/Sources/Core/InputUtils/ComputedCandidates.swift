@@ -133,7 +133,7 @@ public enum ComputedCandidates {
         guard delta > 0 else {
             return HSL(hue: 0, saturation: 0, lightness: Int((lightness * 100).rounded()))
         }
-        let saturation = delta / (1 - abs(2 * lightness - 1))
+        let saturation = delta / (1 - (2 * lightness - 1).magnitude)
         var hue: Double = switch maximum {
         case red:
             ((green - blue) / delta).truncatingRemainder(dividingBy: 6)
