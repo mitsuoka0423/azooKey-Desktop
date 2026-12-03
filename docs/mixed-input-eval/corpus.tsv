@@ -325,3 +325,9 @@ ja,fixed	notaritositaumiwomiru	のたりとした海を見る
 mix,cap,fixed	GitHubActionsnoworkflowgakowareta	GitHubActionsのworkflowが壊れた
 mix,holdout	branchnoconflictwokaisyousita	branchのconflictを解消した
 mix,holdout,fixed	tagwopushsitekararelease	tagをpushしてからrelease
+
+# 改善サイクル 33
+mix,cap	dependabotnoPRwoapprovesuru	dependabotのPRをapproveする
+ja	kyouhasitenokaigidesu	今日は支店の会議です
+mix,holdout	forkwosyncsitekararebase	forkをsyncしてからrebase
+cap,holdout	pull requestnoCIgakowareteiru	pull requestのCIが壊れている
