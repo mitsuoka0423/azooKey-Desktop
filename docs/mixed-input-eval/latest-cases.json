@@ -1726,5 +1726,77 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 256,
+    "typed": "PRtoissueniLGTMwotukeru",
+    "expected": "PRとissueにLGTMを付ける",
+    "output": "PRとissueにLGTMをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 257,
+    "typed": "Vercelnopreviewgaerrordeotita",
+    "expected": "Vercelのpreviewがerrorで落ちた",
+    "output": "Vercelのpreviewがerrorで落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 258,
+    "typed": "Notionnotemplatewocopysite",
+    "expected": "Notionのtemplateをcopyして",
+    "output": "Notionのtemplateをcopyして",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 259,
+    "typed": "stashsitekarapullsuru",
+    "expected": "stashしてからpullする",
+    "output": "stashしてからpullする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 260,
+    "typed": "iPhonenoSafaridePRwomiru",
+    "expected": "iPhoneのSafariでPRを見る",
+    "output": "iPhoneのSafariでPRを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 261,
+    "typed": "macOSnoXcodedeCIwomiru",
+    "expected": "macOSのXcodeでCIを見る",
+    "output": "macOSのXcodeでCIを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 262,
+    "typed": "nodenoversionwoupgradesuru",
+    "expected": "nodeのversionをupgradeする",
+    "output": "のでのversionをupgradeする",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 263,
+    "typed": "GitHubnotokennoscopewokakuninsuru",
+    "expected": "GitHubのtokenのscopeを確認する",
+    "output": "GitHubのtokenのscopeを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   }
 ]

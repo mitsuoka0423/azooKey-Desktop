@@ -622,5 +622,29 @@
     "detectorLines": 852,
     "minutes": 9.2,
     "tokens": 106676
+  },
+  {
+    "cycle": 26,
+    "at": "2026-12-04T00:00",
+    "verdict": "直すものなし",
+    "picked": "（直す材料の外れは人の判断待ちの node だけ）",
+    "commit": "",
+    "sentences": 200,
+    "exact": 183,
+    "ascii": 195,
+    "exactRate": 91.5,
+    "asciiRate": 97.5,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 131,
+    "trainingExact": 121,
+    "holdoutSentences": 69,
+    "holdoutExact": 62,
+    "holdoutAscii": 67,
+    "holdoutAsciiRate": 97.1,
+    "fixed": 183,
+    "detectorLines": 852,
+    "minutes": 9.0,
+    "tokens": 0
   }
 ]
