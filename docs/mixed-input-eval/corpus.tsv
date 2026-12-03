@@ -183,3 +183,5 @@ cap,fixed	macOSnoupdatewokakuninsuru	macOSのupdateを確認する
 mix,fixed	conflictwokaisyousitekarapushsuru	conflictを解消してからpushする
 mix,holdout,fixed	forkwosakuseisitekarabranchwokiru	forkを作成してからbranchを切る
 cap,holdout	GitLabnoCIgaotita	GitLabのCIが落ちた
+mix	personal access tokenwoiretekudasai	personal access tokenを入れてください
+cap	GitHubActionsdebuildgasippaisita	GitHubActionsでbuildが失敗した
