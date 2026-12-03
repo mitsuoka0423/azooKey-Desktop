@@ -90,16 +90,34 @@ public extension LiveConversionClause {
     }
 
     /// エンジンは英字を 1 文字ずつ別の語として返すので、英字の並びを 1 つの文節にまとめる。
-    /// 英字の後ろに英字や空白が続く間は同じ文節にし、空白のあとから新しい文節にする（「Stacked 」「PRにして」）
+    /// 英字の後ろに英字や空白が続く間は同じ文節にし、空白のあとから新しい文節にする（「Stacked 」「PRにして」）。
+    /// `/` `$` `@` で始まる語（「@src/app.ts」）は、記号も含めて 1 つの文節にする
     static func mergingASCIIWords(_ clauses: [LiveConversionClause]) -> [LiveConversionClause] {
         var result: [LiveConversionClause] = []
+        var inPassthroughWord = false
         for clause in clauses {
-            if let last = result.last?.surface.last, last.isASCII, last.isLetter,
-               let first = clause.surface.first, first.isASCII, first.isLetter || first == " " {
+            let last = result.last?.surface.last
+            let first = clause.surface.first
+            let continuesWord: Bool = if let last, let first {
+                if inPassthroughWord {
+                    // 記号で始まる語の中では、空白が来るまで半角だけの文節をつなぐ
+                    last != " " && clause.surface.allSatisfy(\.isASCII)
+                } else {
+                    last.isASCII && last.isLetter && first.isASCII && (first.isLetter || first == " ")
+                }
+            } else {
+                false
+            }
+            if continuesWord {
                 result[result.count - 1].reading += clause.reading
                 result[result.count - 1].surface += clause.surface
             } else {
+                let startsWord = last == nil || last == " "
+                inPassthroughWord = startsWord && first.map(MixedInputDetector.passthroughPrefixes.contains) == true
                 result.append(clause)
+            }
+            if clause.surface.last == " " {
+                inPassthroughWord = false
             }
         }
         return result

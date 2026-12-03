@@ -7,6 +7,10 @@ struct ConfigWindow: View {
     @ConfigState private var liveConversionPanel = Config.LiveConversionPanel()
     @ConfigState private var mixedInputDetection = Config.MixedInputDetection()
     @ConfigState private var dateTimeCandidates = Config.DateTimeCandidates()
+    @ConfigState private var computedCandidates = Config.ComputedCandidates()
+    @ConfigState private var escapeStepBack = Config.EscapeStepBack()
+    @ConfigState private var codeInputMode = Config.CodeInputMode()
+    @ConfigState private var codeInputApps = Config.CodeInputApps()
     @ConfigState private var voiceInput = Config.VoiceInput()
     @ConfigState private var voiceInputShortcut = Config.VoiceInputShortcut()
     @ConfigState private var voiceRecognitionEngine = Config.VoiceRecognitionEngine()
@@ -43,6 +47,7 @@ struct ConfigWindow: View {
     @State private var showingInputJournalDeleteConfirmation = false
     @State private var inputJournalDeleted = false
     @State private var learningResetMessage: LearningResetMessage?
+    @State private var mixedInputOverridesResetDone = false
     @State private var foundationModelsAvailability: FoundationModelsAvailability?
     @State private var availabilityCheckDone = false
     @State private var debugTypoCorrectionState: DebugTypoCorrectionState = .notDownloaded
@@ -525,12 +530,37 @@ struct ConfigWindow: View {
 
             Section {
                 Toggle("ライブ変換を有効化", isOn: $liveConversion)
+                Toggle("Esc で一段ずつ戻す（変換 → ひらがな → ローマ字）", isOn: $escapeStepBack)
+                Toggle("エディター・ターミナルでは、コメント・文字列の中だけ日本語にする", isOn: $codeInputMode)
+                    .help("下のアプリでは、コードの上で打ったキーを英数のままアプリに渡し、コメント（// # -- /* <!--）・文字列・AI エージェントの入力行（> ）の中だけ日本語入力にします。カーソルの前の文字を読めないアプリでは、今までどおり日本語入力です。")
+                TextField("コード用のアプリ（バンドル ID。空なら既定）", text: $codeInputApps, prompt: Text(CodeInputContext.defaultCodeApps.prefix(3).joined(separator: ", ") + ", …"))
+                    .disabled(!$codeInputMode.wrappedValue)
+                    .help("入力中に Esc を押すと、すぐに取り消さず、変換した文字 → ひらがな → 打ったローマ字の順に戻します。ローマ字のときに押すと取り消します。")
                 Toggle("変換パネルを使う", isOn: $liveConversionPanel)
                     .disabled(!$liveConversion.wrappedValue)
                 Toggle("英単語を英字のまま入れる（英字の見分け）", isOn: $mixedInputDetection)
                     .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue)
                     .help("日本語と英語を混ぜて打ったとき、英単語の部分をローマ字にせず英字のまま残します。オフにすると、すべてローマ字として読みます（英字は候補の「打ったままの英字」から選べます）。")
+                HStack {
+                    Text("覚えた英字の見分け")
+                    if mixedInputOverridesResetDone {
+                        Text("消しました")
+                            .foregroundColor(.green)
+                    }
+                    Spacer()
+                    Button("消す") {
+                        do {
+                            try MixedInputOverrides.reset(directory: AppGroup.memoryDirectoryURL())
+                            mixedInputOverridesResetDone = true
+                        } catch {
+                            mixedInputOverridesResetDone = false
+                        }
+                    }
+                }
+                .help("変換パネルで「打ったままの英字」や、かな・漢字の候補を選び直して覚えた見分けを、すべて消します。")
                 Toggle("「きょう」「いま」などで日付・時刻を候補に出す", isOn: $dateTimeCandidates)
+                Toggle("uuid()・hex(…)・unix(…) などで計算した候補を出す", isOn: $computedCandidates)
+                    .help("uuid() で新しい UUID、hex(dadada)・rgb(59,130,246) で色の書き方、unix(1795782215) で日時、iso()・unix() で今の日時を候補に出します。")
                 HStack {
                     TextField("変換プロフィール", text: $zenzaiProfile, prompt: Text("例：田中太郎/高校生"))
                     helpButton(

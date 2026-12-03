@@ -20,19 +20,36 @@ public final class SegmentsManager {
     /// テストなどの設定注入のための型。外部には設定を露出させない。
     public struct Context {
         public init() {}
-        public init(useZenzai: Bool, resourcesDirectoryURL: URL? = nil, forceLiveConversionPanel: Bool = false, now: @escaping () -> Date = Date.init) {
+        public init(
+            useZenzai: Bool,
+            resourcesDirectoryURL: URL? = nil,
+            forceLiveConversionPanel: Bool = false,
+            forceComputedCandidates: Bool = false,
+            forceEscapeStepBack: Bool = false,
+            now: @escaping () -> Date = Date.init,
+            makeUUID: @escaping () -> UUID = UUID.init
+        ) {
             self.useZenzai = useZenzai
             self.resourcesDirectoryURL = resourcesDirectoryURL
             self.forceLiveConversionPanel = forceLiveConversionPanel
+            self.forceComputedCandidates = forceComputedCandidates
+            self.forceEscapeStepBack = forceEscapeStepBack
             self.now = now
+            self.makeUUID = makeUUID
         }
 
         var useZenzai: Bool = true
         var resourcesDirectoryURL: URL?
         /// 設定に関わらず変換パネルをオンとして扱う（テスト用）
         var forceLiveConversionPanel = false
+        /// 設定に関わらず計算した候補を出す（テスト用）
+        var forceComputedCandidates = false
+        /// 設定に関わらず Esc で一段ずつ戻す（テスト用）
+        var forceEscapeStepBack = false
         /// 日時の候補に使う今の時刻（テストで固定するため）
         var now: () -> Date = Date.init
+        /// 計算した候補の UUID の元（テストで固定するため）
+        var makeUUID: () -> UUID = UUID.init
     }
 
     public weak var delegate: (any SegmentManagerDelegate)?
@@ -88,6 +105,14 @@ public final class SegmentsManager {
         }
     }
     private var cachingEnglishWordChecker: CachingEnglishWordChecker?
+    /// 英字の見分けを利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
+    public var mixedInputOverridesDirectory: URL? {
+        didSet {
+            self.reloadMixedInputOverrides()
+        }
+    }
+    /// 英字の見分けを利用者が直した結果
+    private var mixedInputOverrides = MixedInputOverrides()
     /// 打った文字を全部日本語として読んで変換するためのセッション。混在入力の見分けに使う
     private var readingConversionSessionID: KanaKanjiConverter.ConversionSessionID?
     /// 変換パネルのキー操作による状態（選んだ文節の表記など）
@@ -101,7 +126,23 @@ public final class SegmentsManager {
 
     private var selectionIndex: Int?
     private var didExperienceSegmentEdition = false
-    private var lastOperation: Operation = .other
+    private var lastOperation: Operation = .other {
+        didSet {
+            // 入力を変えたら、Esc で戻した表示も元に戻す
+            self.stepBackStage = .none
+        }
+    }
+    /// Esc で一段ずつ戻したときの表示
+    private var stepBackStage: StepBackStage = .none
+
+    private enum StepBackStage: Sendable {
+        /// 戻していない
+        case none
+        /// ひらがな（読み）を見せる
+        case reading
+        /// 打ったローマ字を見せる
+        case typed
+    }
     private var shouldShowCandidateWindow = false
 
     private var isShowingAdditionalCandidates = false
@@ -284,6 +325,7 @@ public final class SegmentsManager {
 
     @MainActor
     public func activate() {
+        self.reloadMixedInputOverrides()
         self.shouldShowCandidateWindow = false
         self.backspaceAdjustedPredictionCandidate = nil
         self.backspaceTypoCorrectionLock = nil
@@ -502,7 +544,10 @@ public final class SegmentsManager {
         guard let rawCandidates = self.engineCandidatesList else {
             return nil
         }
-        return Self.inserting(self.dateTimeCandidates(), into: rawCandidates)
+        let computed = self.computedCandidates()
+        let texts = Set(computed.map(\.text))
+        // 計算した候補は先頭に置く（打った書き方そのものを日本語として読んだ候補は役に立たないため）
+        return computed + Self.inserting(self.dateTimeCandidates(), into: rawCandidates).filter { !texts.contains($0.text) }
     }
 
     /// 日時の候補は、今の候補の 3 番目から入れる。同じ表記の候補は日時の側に寄せる
@@ -533,6 +578,107 @@ public final class SegmentsManager {
                 isLearningTarget: false
             )
         }
+    }
+
+    private var computedCandidatesEnabled: Bool {
+        self.context.forceComputedCandidates || Config.ComputedCandidates().value
+    }
+
+    private var escapeStepBackEnabled: Bool {
+        self.context.forceEscapeStepBack || Config.EscapeStepBack().value
+    }
+
+    /// Esc で一段ずつ戻す（変換 → ひらがな → 打ったローマ字）。戻せないとき（もう打ったローマ字を見せている、
+    /// 設定がオフ）は `false` を返し、呼び出し側が入力を取り消す
+    @MainActor
+    public func stepBackComposition() -> Bool {
+        guard self.escapeStepBackEnabled, !self.composingText.isEmpty else {
+            return false
+        }
+        let typed = self.wholeTypedText()
+        let reading = self.composingText.convertTarget
+        let shown = self.getCurrentMarkedText(inputState: .composing).map(\.content).joined()
+        let next: StepBackStage? = switch self.stepBackStage {
+        case .none where shown != reading:
+            .reading
+        case .none, .reading:
+            typed != nil && typed != shown ? StepBackStage.typed : nil
+        case .typed:
+            nil
+        }
+        guard let next else {
+            return false
+        }
+        self.stepBackStage = next
+        self.liveConversionPanelState = LiveConversionPanelState()
+        return true
+    }
+
+    /// Esc で戻したときに見せる文字列。戻していなければ `nil`
+    private var steppedBackText: String? {
+        switch self.stepBackStage {
+        case .none:
+            nil
+        case .reading:
+            self.composingText.convertTarget
+        case .typed:
+            self.wholeTypedText() ?? self.composingText.convertTarget
+        }
+    }
+
+    /// 打ったキーの並び全体。変換キーの区切りなどが入っているときは `nil`
+    private func wholeTypedText() -> String? {
+        var typed = ""
+        for element in self.composingText.input {
+            guard let character = Self.typedCharacter(element.piece) else {
+                return nil
+            }
+            typed.append(character)
+        }
+        return typed
+    }
+
+    /// `uuid()`・`hex(dadada)` など、打ったキーの並び全体が計算した候補を出す書き方のときの候補の文字列
+    private func computedCandidateTexts() -> [String] {
+        guard self.computedCandidatesEnabled, !self.didExperienceSegmentEdition, let typed = self.wholeTypedText() else {
+            return []
+        }
+        return ComputedCandidates.candidates(typed: typed, now: self.context.now(), makeUUID: self.context.makeUUID)
+    }
+
+    private func computedCandidates() -> [Candidate] {
+        let reading = self.composingText.convertTarget
+        return self.computedCandidateTexts().map { text in
+            Candidate(
+                text: text,
+                value: 0,
+                composingCount: .inputCount(self.composingText.input.count),
+                lastMid: MIDData.一般.mid,
+                data: [DicdataElement(word: text, ruby: reading.toKatakana(), cid: CIDData.固有名詞.cid, mid: MIDData.一般.mid, value: 0)],
+                // 毎回変わるので学習しない
+                isLearningTarget: false
+            )
+        }
+    }
+
+    /// 変換パネルで、打ったキーの並び全体が計算した候補を出す書き方になったら、全体を英字のまま渡す（「うういd（）」ではなく「uuid()」）
+    private func applyComputedCandidateTrigger() -> Bool {
+        guard self.liveConversionPanelEnabled,
+              self.computedCandidatesEnabled,
+              self.lastInputStyle != .direct,
+              self.composingText.isAtEndIndex,
+              let typed = self.wholeTypedText(),
+              ComputedCandidates.isTrigger(typed: typed) else {
+            return false
+        }
+        let elements = self.composingText.input
+        guard elements.contains(where: { $0.inputStyle != .direct }) else {
+            return true
+        }
+        var rebuilt = ComposingText()
+        rebuilt.insertAtCursorPosition(elements.map { .init(piece: $0.piece, inputStyle: .direct) })
+        self.composingText = rebuilt
+        return true
     }
 
     private var engineCandidatesList: [Candidate]? {
@@ -936,6 +1082,7 @@ public final class SegmentsManager {
 
     @MainActor
     public func commitMarkedText(inputState: InputState) -> String {
+        self.learnMixedInputCorrections()
         let markedText = self.getCurrentMarkedText(inputState: inputState)
         let text = markedText.reduce(into: "") {$0.append(contentsOf: $1.content)}
         let reading = self.composingText.convertTarget
@@ -1215,7 +1362,12 @@ public final class SegmentsManager {
 
     /// エンジンの文節の列に、⇧← → で変えた区切りを当てたもの。表記の覆いかぶせはまだ当てない
     private func baseLiveConversionClauses() -> [LiveConversionClause] {
-        self.liveConversionPanelState.segmented(self.rawLiveConversionClauses(), convert: self.topSurface(for:))
+        if !self.computedCandidateTexts().isEmpty {
+            // 計算した候補を出す書き方は、全体を 1 つの文節にする
+            let text = self.composingText.convertTarget
+            return [.init(reading: text, surface: text)]
+        }
+        return self.liveConversionPanelState.segmented(self.rawLiveConversionClauses(), convert: self.topSurface(for:))
     }
 
     /// 区切りを変えた文節の表記。読みを辞書変換した候補のうち、かなだけではない最初のもの（なければ読みのまま）
@@ -1230,6 +1382,11 @@ public final class SegmentsManager {
     }
 
     public func getLiveConversionPanelModel() -> LiveConversionPanelModel {
+        if let text = self.steppedBackText {
+            // Esc で戻したあとは、戻した文字列を 1 つの文節として見せる
+            let clause = LiveConversionClause(reading: text, surface: text)
+            return LiveConversionPanelModel.make(clauses: [clause], state: LiveConversionPanelState(), lowConfidence: [], targetCandidates: [], hint: { _ in "" })
+        }
         let clauses = self.baseLiveConversionClauses()
         let lowConfidence = self.lowConfidenceClauses(clauses)
         let target = self.liveConversionPanelState.targetIndex(clauseCount: clauses.count, lowConfidence: lowConfidence)
@@ -1250,6 +1407,16 @@ public final class SegmentsManager {
     /// 変換パネルのキー操作。`.notHandled` のときは本来のキー処理に任せる
     @MainActor
     public func handleLiveConversionPanelKey(_ key: LiveConversionPanelState.Key) -> LiveConversionPanelState.Effect {
+        if self.escapeStepBackEnabled {
+            if key == .escape {
+                // 設定「Esc で一段ずつ戻す」がオンなら、文節ごとではなく全体を戻す。戻せなければ取り消しに任せる
+                return .notHandled
+            }
+            if self.stepBackStage != .none {
+                // 戻した表示のまま文節を動かすと、表示と文節が食い違うので、パネルのキー操作は受けない
+                return .notHandled
+            }
+        }
         if key == .literalSpace {
             // 空白はそのまま入れる。日本語の入力方式（lastInputStyle）は変えない
             self.composingText.insertAtCursorPosition(" ", inputStyle: .direct)
@@ -1271,6 +1438,9 @@ public final class SegmentsManager {
 
     /// 日本語と英語が混ざった入力のうち、英単語の部分を英字のままエンジンに渡すよう、入力方式を付け替える
     private func applyMixedInputDetection() {
+        if self.applyComputedCandidateTrigger() {
+            return
+        }
         guard self.liveConversionPanelEnabled,
               let checker = self.cachingEnglishWordChecker,
               self.lastInputStyle != .direct,
@@ -1306,6 +1476,8 @@ public final class SegmentsManager {
             japaneseReading: self.japaneseReading(of: readingElements).map {
                 MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
             },
+            startsAtWordBoundary: start == 0 || typed[start - 1] == " ",
+            overrides: self.mixedInputOverrides,
             checker: checker
         )
         let styles: [InputStyle] = typed.indices.map { index in
@@ -1320,6 +1492,46 @@ public final class SegmentsManager {
         var rebuilt = ComposingText()
         rebuilt.insertAtCursorPosition(zip(elements, styles).map { .init(piece: $0.piece, inputStyle: $1) })
         self.composingText = rebuilt
+    }
+
+    /// 覚えた見分けを読み直す（ほかの入力欄で覚えたもの・設定画面で消したものを反映する）
+    public func reloadMixedInputOverrides() {
+        self.mixedInputOverrides = self.mixedInputOverridesDirectory.map(MixedInputOverrides.load(directory:)) ?? .init()
+    }
+
+    /// 確定するときに、変換パネルで選び直した文節から、英字の見分けの直しを覚える
+    ///
+    /// - 日本語として読んだ文節で「打ったとおりの英字」を選んだら、その英単語を「英語」と覚える（「来て」→「kite」）
+    /// - 英字のまま渡した文節で英字を含まない候補を選んだら、その英字の並びを「日本語」と覚える（「commit」→「コミット」）
+    private func learnMixedInputCorrections() {
+        guard self.liveConversionPanelEnabled,
+              self.cachingEnglishWordChecker != nil,
+              let directory = self.mixedInputOverridesDirectory else {
+            return
+        }
+        let base = self.baseLiveConversionClauses()
+        let shown = self.liveConversionPanelState.applying(to: base)
+        guard base.count == shown.count else {
+            return
+        }
+        let input = self.composingText.input
+        var overrides = self.mixedInputOverrides
+        var changed = false
+        for (index, start) in LiveConversionPanelState.starts(of: base).enumerated()
+        where self.liveConversionPanelState.isUserSelected(index, in: base) {
+            guard let range = MixedInputDetector.inputRange(forConvertTargetRange: start..<(start + base[index].reading.count), in: input) else {
+                continue
+            }
+            let elements = Array(input[range])
+            if let correction = MixedInputDetector.correction(selectedSurface: shown[index].surface, typed: elements.map { (Self.typedCharacter($0.piece), $0.inputStyle == .direct) }) {
+                changed = overrides.learn(correction.word, as: correction.language) || changed
+            }
+        }
+        guard changed else {
+            return
+        }
+        self.mixedInputOverrides = overrides
+        try? overrides.save(directory: directory)
     }
 
     /// 混在入力の見分けで調べ直す範囲の始まり。英単語は長くても 15 文字ほどなので、末尾の 24 文字を目安にし、
@@ -1413,9 +1625,8 @@ public final class SegmentsManager {
             engineSurface: clause.surface,
             reading: reading,
             dictionaryCandidates: dictionaryCandidates,
-            dateTimeCandidates: Config.DateTimeCandidates().value
-                ? DateTimeCandidates.candidates(reading: reading, now: self.context.now())
-                : [],
+            dateTimeCandidates: (clauses.count == 1 ? self.computedCandidateTexts() : [])
+                + (Config.DateTimeCandidates().value ? DateTimeCandidates.candidates(reading: reading, now: self.context.now()) : []),
             typed: self.typedLetters(clauses, at: index)
         )
     }
@@ -1533,6 +1744,9 @@ public final class SegmentsManager {
         case .none, .attachDiacritic:
             return MarkedText(text: [], selectionRange: .notFound)
         case .composing:
+            if let text = self.steppedBackText {
+                return MarkedText(text: [.init(content: text, focus: .none)], selectionRange: .notFound)
+            }
             if self.liveConversionPanelEnabled {
                 return self.liveConversionPanelMarkedText()
             }

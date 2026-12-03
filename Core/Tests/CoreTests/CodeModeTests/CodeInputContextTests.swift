@@ -1,0 +1,63 @@
+import Core
+import Testing
+
+@Suite("CodeInputContext")
+struct CodeInputContextTests {
+    private static func place(_ text: String) -> CodeInputContext.Place {
+        CodeInputContext.place(textBeforeCursor: text)
+    }
+
+    @Test("コードの行は英数のまま")
+    func code() {
+        for text in ["if (count > 0) ", "let x = 1", "", "    return value", "#include <stdio.h>", "#!/bin/sh", "#[derive(Debug)]",
+                     "git checkout main", "ls src/*.c", "curl https://example.com/", "x--", "kome #TODO", "fn f<'a>(x: &'a str)"] {
+            #expect(Self.place(text) == .code, "\(text)")
+        }
+    }
+
+    @Test("コメントの中は日本語入力")
+    func comments() {
+        for text in ["// ", "let x = 1 // kyou", "# メモ", "    # ", "SELECT 1 -- ", "/* ", "x = 1; /* a", "<!-- ", "REM ",
+                     "/*\n * ", "/**\n * kore"] {
+            #expect(Self.place(text) == .comment, "\(text)")
+        }
+    }
+
+    @Test("閉じたブロックコメントの後ろはコード")
+    func closedBlock() {
+        #expect(Self.place("/* a */ x") == .code)
+        #expect(Self.place("<!-- a --> <div>") == .code)
+    }
+
+    @Test("文字列の中は日本語入力、閉じた後ろはコード")
+    func strings() {
+        #expect(Self.place("echo \"konnni") == .string)
+        #expect(Self.place("print('") == .string)
+        #expect(Self.place("let s = `") == .string)
+        #expect(Self.place("echo \"a\" ") == .code)
+        #expect(Self.place("let s = \"a\\\"b") == .string)
+        // 文字列の中の // はコメントにしない
+        #expect(Self.place("let url = \"https://") == .string)
+    }
+
+    @Test("AI エージェントの入力行は日本語入力")
+    func aiPrompt() {
+        #expect(Self.place("> ") == .aiPrompt)
+        #expect(Self.place("│ > kono") == .aiPrompt)
+        #expect(Self.place("› ") == .aiPrompt)
+        #expect(Self.place("$ git status\n> ") == .aiPrompt)
+    }
+
+    @Test("前の文字を読めないときは、キーをそのまま渡さない（今までどおり日本語入力）")
+    func unknown() {
+        #expect(!CodeInputContext.shouldPassThrough(textBeforeCursor: nil))
+        #expect(CodeInputContext.shouldPassThrough(textBeforeCursor: "let x"))
+        #expect(!CodeInputContext.shouldPassThrough(textBeforeCursor: "// "))
+    }
+
+    @Test("アプリの一覧は設定の文字列から作り、空なら既定の一覧")
+    func codeApps() {
+        #expect(CodeInputContext.codeApps(setting: "") == Set(CodeInputContext.defaultCodeApps))
+        #expect(CodeInputContext.codeApps(setting: "com.a, com.b\ncom.c") == ["com.a", "com.b", "com.c"])
+    }
+}

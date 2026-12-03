@@ -60,3 +60,12 @@ extension Config {
         public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.PromptHistory"
     }
 }
+
+extension Config {
+    /// 「コード」として扱うアプリのバンドル ID（改行・カンマ区切り）。空なら既定の一覧（`CodeInputContext.defaultCodeApps`）
+    public struct CodeInputApps: StringConfigItem {
+        public init() {}
+
+        public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.codeInputApps"
+    }
+}

@@ -56,6 +56,24 @@ extension Config {
         static let `default` = true
         public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableDateTimeCandidates"
     }
+    /// コード用のアプリ（エディター・ターミナル）では、コメント・文字列・AI の入力行の中だけ日本語入力にする設定
+    public struct CodeInputMode: BoolConfigItem {
+        public init() {}
+        static let `default` = false
+        public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableCodeInputMode"
+    }
+    /// Esc で、変換 → ひらがな → 打ったローマ字 → 取り消し と一段ずつ戻す設定
+    public struct EscapeStepBack: BoolConfigItem {
+        public init() {}
+        static let `default` = false
+        public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableEscapeStepBack"
+    }
+    /// `uuid()`・`hex(dadada)`・`unix(…)` などを打ったときに、計算した候補を出す設定
+    public struct ComputedCandidates: BoolConfigItem {
+        public init() {}
+        static let `default` = false
+        public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableComputedCandidates"
+    }
     /// 日本語と英語が混ざった入力で、英単語の部分を英字のまま残す（英字の見分け）設定。変換パネルを使うときだけ効く
     public struct MixedInputDetection: BoolConfigItem {
         public init() {}
