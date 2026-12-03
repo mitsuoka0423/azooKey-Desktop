@@ -16,7 +16,7 @@ public enum DeveloperVocabulary {
         "codebase", "schema", "schemas", "config", "configs", "cron", "css", "csv", "dataset", "debug", "debugger", "dev", "devops", "diff", "dns",
         "dockerfile", "dotfiles", "endpoint", "enum", "env", "frontend", "func", "gist", "grep", "gui", "hotfix", "html", "http",
         "https", "init", "json", "jwt", "lint", "linter", "localhost", "makefile", "markdown", "merge", "middleware",
-        "monorepo", "namespace", "npm", "oauth", "param", "params", "pdf", "ping", "pnpm", "readme", "rebase", "refactor",
+        "monorepo", "namespace", "npm", "oauth", "os", "param", "params", "pdf", "ping", "pnpm", "readme", "rebase", "refactor",
         "regex", "repo", "repos", "rollback", "runtime", "sdk", "sql", "ssh", "ssd", "stderr", "stdin", "stdout", "struct",
         "submodule", "svg", "toml", "tsx", "url", "urls", "usb", "utf", "uuid", "vpn", "webhook", "wifi",
         "xml", "yaml", "yml",

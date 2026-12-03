@@ -150,7 +150,7 @@ cap,holdout,fixed	PRnodiffgaookii	PRのdiffが大きい
 mix,fixed	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
 cap,fixed	Actionsnocachewoclearsuru	Actionsのcacheをclearする
 mix,holdout,fixed	pull requestnodescriptionwokaku	pull requestのdescriptionを書く
-cap	iOSnobuildwotoosu	iOSのbuildを通す
+cap,fixed	iOSnobuildwotoosu	iOSのbuildを通す
 
 # 改善サイクル 11
 mix,fixed	main branchniconflictgaarimasu	main branchにconflictがあります

@@ -664,7 +664,9 @@ public enum MixedInputDetector {
             return nil
         }
         let word = Self.capitalizedWord(in: chars, at: index + 1, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)
-        guard word.count >= 3, checker.isEnglishWord(String(chars[(index + 1)..<word.upperBound]).lowercased()) else {
+        // 大文字だけの略語（「iOS」の OS）は 2 字でもよい
+        let isAcronym = chars[(index + 1)..<word.upperBound].allSatisfy { $0.isUppercase }
+        guard word.count >= (isAcronym ? 2 : 3), checker.isEnglishWord(String(chars[(index + 1)..<word.upperBound]).lowercased()) else {
             return nil
         }
         return index..<word.upperBound
