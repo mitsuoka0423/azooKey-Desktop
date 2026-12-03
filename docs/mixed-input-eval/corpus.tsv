@@ -1,12 +1,14 @@
 # 日本語と英語の混在入力の答え合わせの例文
 #
 # 1 行に「タグ<TAB>打つキー<TAB>正解の文」を書く。# で始まる行と空行は読み飛ばす。
-# - 打つキーの半角空白は Shift+Space（空白をそのまま入れる）として打つ
+# - 打つキーの半角空白は Shift+Space（空白をそのまま入れる）として打つ。- は長音（ー）
+# - 文の終わりの「ん」は nn と打つ（n 1 つだと打ちかけのまま残る）
 # - タグはカンマ区切り
 #   - ja：日本語だけの文。英字が 1 文字でも出たら「英語と誤った」として数える
 #   - mix：小文字の英単語を含む文
 #   - cap：大文字で始まる語を含む文
 #   - prefix：/ $ @ で始まる語を含む文
+#   - holdout：確かめるだけの文。直す材料にしない（例文に合わせすぎていないかを見るため。docs/mixed-input-eval/cycle.md）
 #   - fixed：今の実装で正解と一致していて、壊してはいけない文。一致しなくなったらテストを落とす
 #     （直して一致するようになった文には fixed を足す）
 # - 正解の文の漢字の選び方はエンジン（Zenzai なし）次第なので、英字の部分だけの一致（英字一致）も別に数える
@@ -72,3 +74,17 @@ prefix,fixed	/review	/review
 prefix,fixed	@src/app.ts womite	@src/app.ts を見て
 prefix,fixed	$skill wotukau	$skill を使う
 prefix,fixed	kore /review site	これ /review して
+
+# 確かめるだけの文（holdout）。この文の外れを見て直してはいけない
+ja,holdout	kinounoyorunihaamegafutta	昨日の夜には雨が降った
+ja,holdout,fixed	kaisyanimukaudensyanonakade	会社に向かう電車の中で
+ja,holdout,fixed	kanntannnasetumeiwosite	簡単な説明をして
+ja,holdout,fixed	sitagakiwokakuninn	下書きを確認
+mix,holdout,fixed	pushsitekarareviewwotanomu	pushしてからreviewを頼む
+mix,holdout,fixed	branchnonamaewokimeru	branchの名前を決める
+mix,holdout,fixed	scriptwokaitejikkousuru	scriptを書いて実行する
+mix,holdout	release notewokousinsita	release noteを更新した
+mix,holdout	themewodark modenikaeru	themeをdark modeに変える
+cap,holdout	ChromedeURLwohiraku	ChromeでURLを開く
+cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
+prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して

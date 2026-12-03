@@ -1,0 +1,49 @@
+# 改善サイクル 1 回分の手順（サブエージェントに渡す）
+
+あなたは azooKey-Desktop の「日本語と英語の混在入力」の英字の見分けを、1 回分だけ改善する。
+設計は `docs/mixed-input-eval/cycle.md`、答え合わせは `docs/mixed-input-eval/README.md`、全体の決まりは `CLAUDE.md` にある。最初にこの 3 つを読むこと。
+
+この回の番号：{{CYCLE}}
+作業用のフォルダ：{{WORKDIR}}（前と後の JSON などの一時ファイルはここに置く。リポジトリの中には置かない）
+
+## 守ること
+
+- ブランチは `auto/mixed-input-loop`。ほかのブランチに切り替えない。push しない
+- 変えてよいのは次だけ
+  - `docs/mixed-input-eval/corpus.tsv`：行を足す、`fixed` を足す
+  - `docs/mixed-input-eval/loop-log.md`・`human-decisions.md`：行を足す
+  - `Core/Sources/Core/LiveConversionPanel/MixedInputDetector.swift`
+  - `Core/Sources/Core/InputUtils/SegmentsManager.swift` のうち、混在入力の見分けの部分（必要なときだけ）
+- してはいけないこと
+  - 正解の文を書き換える、`fixed` を外す、例文を消す
+  - 答え合わせのテスト（`Core/Tests/CoreTests/MixedInputEvaluationTests/`）、`Tools/mixed_input_eval.sh`、`Tools/mixed_input_eval_compare.py` を変える
+  - 変換エンジン（AzooKeyKanaKanjiConverter / Zenzai）や、ほかのテストを変える
+  - `holdout` の文の外れを見て直す
+- 合否は `Tools/mixed_input_eval_compare.py` の結果だけで決める。自分の判断で合格にしない
+
+## 手順
+
+1. `git status` で作業ツリーがきれいなこと、ブランチが `auto/mixed-input-loop` であることを確かめる。違えば何もせず、そのことを報告して終わる
+2. **例文を足す**：`corpus.tsv` の末尾に、新しい混在文を 4 つ足す。2 つは直す材料（タグは `ja`・`mix`・`cap`・`prefix` から）、2 つは確かめるだけ（タグに `holdout` を足す）
+   - すでにある文と似すぎない、人が実際に打ちそうな自然な文にする（開発・仕事・日常の会話など）
+   - 正解の文を先に決め、そこから打つキーを作る。打つキーの決まりはファイルの先頭にある（空白は Shift+Space、`-` は長音、文末の「ん」は `nn`）
+   - 足したら `git add docs/mixed-input-eval/corpus.tsv && git commit -m "改善サイクル {{CYCLE}}：例文を足す"`
+3. **測る（前）**：`Tools/mixed_input_eval.sh {{WORKDIR}}/before.json --all`。報告は `{{WORKDIR}}/before.md`
+4. **外れを選ぶ**：`holdout` でも `fixed` でもない外れから 1 種類を選ぶ
+   - 英語とも日本語とも読める語（`kite`＝来て / kite）のように、規則を足すと別の文を壊すしかないもの、正解の文そのものが怪しいものは直さない。`human-decisions.md` に 1 行書き、別の外れを選ぶ
+   - 直せる外れがなければ、5.〜8. を飛ばして 9. へ（合否は「直すものなし」）
+5. **直す**：守ることの範囲だけを変える。今の規則の考え方（`docs/live-conversion-panel/spec.md` の 10.4）に沿わせ、特定の例文だけに効く書き方（語の一覧への決め打ちなど）は避ける
+6. **確かめる（後）**：`Tools/mixed_input_eval.sh {{WORKDIR}}/after.json --all`
+7. **合否**：`python3 -I Tools/mixed_input_eval_compare.py {{WORKDIR}}/before.json {{WORKDIR}}/after.json`
+8. **合格なら**：「新しく正解と一致した行」すべてのタグに `fixed` を足す。`swiftlint --quiet --strict` が通ることを確かめ、`git add -A Core docs && git commit` する。コミットメッセージには、直した外れと、合否のスクリプトが出した指標の表を書き、最後に `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` を付ける
+   **不合格なら**：`git checkout -- Core` でコードの変更だけを取り消す。直し方を変えて 5. からやり直してよいのは 3 回まで。3 回とも不合格なら、取り消したままにする
+9. **記録する**：`loop-log.md` に 1 行足してコミットする（`git add docs/mixed-input-eval && git commit -m "改善サイクル {{CYCLE}}：記録"`）
+10. **報告する**：最後のメッセージを次の形で 5 行以内にする
+
+```
+回：{{CYCLE}}
+合否：合格 / 不合格 / 直すものなし
+選んだ外れ：…
+指標（前 → 後）：完全一致 a → b、英字一致 c → d、日本語を英語と誤った e → f、holdout 英字一致 g → h
+人に決めてほしいこと：なし / human-decisions.md に n 件足した
+```

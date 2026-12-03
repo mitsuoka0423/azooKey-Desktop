@@ -24,6 +24,9 @@ MIXED_INPUT_EVAL_REPORT=/tmp/mixed_input_eval_report.md \
 | 英字一致 | 半角の英字・記号の並びだけを取り出して比べたときに同じ。漢字の選び方（エンジン次第）に左右されない、英字の見分けそのものの出来 |
 | 日本語の文を英語と誤った | `ja` の文に英字が出た割合。0 にしたい |
 | 英語を含む文の英字一致 | `ja` 以外の文の英字一致 |
+| 直す材料 / holdout | `holdout`（確かめるだけの文）とそれ以外に分けた完全一致・英字一致 |
+
+改善サイクル（[cycle.md](cycle.md)）では、`Tools/mixed_input_eval.sh` で指標を JSON に書き出し、`Tools/mixed_input_eval_compare.py` で前と後を比べて合否を決める。
 
 ## テストを落とすとき
 

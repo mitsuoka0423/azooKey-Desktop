@@ -95,6 +95,8 @@ struct MixedInputEvaluationTests {
         }
         let ja = results.filter { $0.testCase.tags.contains("ja") }
         let others = results.filter { !$0.testCase.tags.contains("ja") }
+        let holdout = results.filter { $0.testCase.tags.contains("holdout") }
+        let training = results.filter { !$0.testCase.tags.contains("holdout") }
         var lines = [
             "# 混在入力の答え合わせ",
             "",
@@ -104,6 +106,8 @@ struct MixedInputEvaluationTests {
             "| 英字一致 | \(rate(results.filter(\.isASCIIMatch).count, results.count)) |",
             "| 日本語の文を英語と誤った | \(rate(ja.filter(\.isFalseEnglish).count, ja.count)) |",
             "| 英語を含む文の英字一致 | \(rate(others.filter(\.isASCIIMatch).count, others.count)) |",
+            "| 直す材料の完全一致 / 英字一致 | \(rate(training.filter(\.isExactMatch).count, training.count)) / \(rate(training.filter(\.isASCIIMatch).count, training.count)) |",
+            "| 確かめるだけ（holdout）の完全一致 / 英字一致 | \(rate(holdout.filter(\.isExactMatch).count, holdout.count)) / \(rate(holdout.filter(\.isASCIIMatch).count, holdout.count)) |",
             "",
             "| 行 | タグ | 打つキー | 正解 | 結果 | 完全 | 英字 |",
             "| --- | --- | --- | --- | --- | --- | --- |"
@@ -118,6 +122,23 @@ struct MixedInputEvaluationTests {
         return lines.joined(separator: "\n") + "\n"
     }
 
+    /// 合否のスクリプト（Tools/mixed_input_eval_compare.py）が読む JSON
+    static func json(_ results: [Result]) throws -> Data {
+        let cases: [[String: Any]] = results.map { result in
+            [
+                "line": result.testCase.line,
+                "tags": result.testCase.tags.sorted(),
+                "typed": result.testCase.typed,
+                "expected": result.testCase.expected,
+                "output": result.output,
+                "exact": result.isExactMatch,
+                "ascii": result.isASCIIMatch,
+                "falseEnglish": result.isFalseEnglish
+            ]
+        }
+        return try JSONSerialization.data(withJSONObject: ["cases": cases], options: [.prettyPrinted, .sortedKeys])
+    }
+
     @Test("例文を打って正解と比べ、報告を書き出す")
     func evaluate() throws {
         let cases = try Self.loadCases()
@@ -129,6 +150,9 @@ struct MixedInputEvaluationTests {
             ?? NSTemporaryDirectory() + "mixed_input_eval_report.md"
         try report.write(toFile: path, atomically: true, encoding: .utf8)
         print("混在入力の答え合わせ：\(path)")
+        if let jsonPath = ProcessInfo.processInfo.environment["MIXED_INPUT_EVAL_JSON"] {
+            try Self.json(results).write(to: URL(fileURLWithPath: jsonPath))
+        }
 
         for result in results where result.testCase.tags.contains("fixed") && !result.isExactMatch {
             Issue.record("壊してはいけない文が変わった（\(result.testCase.line) 行目）：\(result.testCase.typed) → \(result.output)（正解：\(result.testCase.expected)）")
