@@ -618,7 +618,7 @@
     "output": "都県を更新する",
     "exact": false,
     "ascii": false,
-    "tags": "holdout,mix"
+    "tags": "mix"
   },
   {
     "line": 94,
@@ -771,7 +771,7 @@
     "output": "GitHub Actionsのworkfぉwが落ちた",
     "exact": false,
     "ascii": false,
-    "tags": "cap,holdout"
+    "tags": "cap"
   },
   {
     "line": 113,
@@ -804,10 +804,10 @@
     "line": 116,
     "typed": "CIgatoottaramergesimasu",
     "expected": "CIが通ったらmergeします",
-    "output": "CIg後おったらmergeします",
+    "output": "CIgatoおったらmergeします",
     "exact": false,
     "ascii": false,
-    "tags": "cap,holdout"
+    "tags": "cap"
   },
   {
     "line": 117,
@@ -825,7 +825,7 @@
     "output": "Dependあbotのalertを確認する",
     "exact": false,
     "ascii": false,
-    "tags": "cap,holdout"
+    "tags": "cap"
   },
   {
     "line": 119,
@@ -948,10 +948,10 @@
     "line": 133,
     "typed": "CIdeworkflowwoyarinaosu",
     "expected": "CIでworkflowをやり直す",
-    "output": "CId重workflowをやり直す",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap,holdout"
+    "output": "CIでworkflowをやり直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 134,
@@ -1095,7 +1095,7 @@
     "output": "異OSのbuildを通す",
     "exact": false,
     "ascii": false,
-    "tags": "cap,holdout"
+    "tags": "cap"
   },
   {
     "line": 156,
@@ -1293,7 +1293,7 @@
     "output": "GitLabのCIg青地た",
     "exact": false,
     "ascii": false,
-    "tags": "cap,holdout"
+    "tags": "cap"
   },
   {
     "line": 186,
@@ -1330,5 +1330,113 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,mix"
+  },
+  {
+    "line": 192,
+    "typed": "SlacknoDMdetutaeru",
+    "expected": "SlackのDMで伝える",
+    "output": "SlackのDMd絵伝える",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 193,
+    "typed": "VPNgakirete",
+    "expected": "VPNが切れて",
+    "output": "VPNが切れて",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 194,
+    "typed": "macBooknoSSDgaippai",
+    "expected": "macBookのSSDがいっぱい",
+    "output": "macBookのSSDがいっぱい",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 195,
+    "typed": "TypeScriptnotypewonaosu",
+    "expected": "TypeScriptのtypeを直す",
+    "output": "TypeScriptのtypeを直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 196,
+    "typed": "pagewoscrollsuru",
+    "expected": "pageをscrollする",
+    "output": "パげをscrollする",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 197,
+    "typed": "makefilewokaku",
+    "expected": "makefileを書く",
+    "output": "makefileを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 198,
+    "typed": "APInokeywokousinsuru",
+    "expected": "APIのkeyを更新する",
+    "output": "APInokeyを更新する",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 199,
+    "typed": "FigmadeUIwotukuru",
+    "expected": "FigmaでUIを作る",
+    "output": "FigまでUIを作る",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 202,
+    "typed": "gRPCnoreviewwoonegaisuru",
+    "expected": "gRPCのreviewをお願いする",
+    "output": "gRPCのreviewをお願いする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 203,
+    "typed": "release tagwopushsitekaraworkflowwokakuninsuru",
+    "expected": "release tagをpushしてからworkflowを確認する",
+    "output": "release tagをpushしてからworkflowを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 204,
+    "typed": "GitHubnoPRnilabelwotukeru",
+    "expected": "GitHubのPRにlabelを付ける",
+    "output": "GitHubのPRにlabelをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 205,
+    "typed": "CInostatuswomitekaramergesuru",
+    "expected": "CIのstatusを見てからmergeする",
+    "output": "CIのstatusを見てからmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   }
 ]

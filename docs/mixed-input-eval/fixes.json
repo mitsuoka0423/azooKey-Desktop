@@ -178,5 +178,14 @@
     "expected": "YouTubeのlinkを貼る",
     "beforeOutput": "YouTubenoliンクォはる",
     "holdout": false
+  },
+  {
+    "cycle": 16,
+    "line": 133,
+    "tags": "cap,fixed",
+    "typed": "CIdeworkflowwoyarinaosu",
+    "expected": "CIでworkflowをやり直す",
+    "beforeOutput": "CId重workflowをやり直す",
+    "holdout": false
   }
 ]

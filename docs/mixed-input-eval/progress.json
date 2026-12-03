@@ -382,5 +382,29 @@
     "detectorLines": 793,
     "minutes": 9.0,
     "tokens": 0
+  },
+  {
+    "cycle": 16,
+    "at": "2026-12-03T20:27",
+    "verdict": "合格",
+    "picked": "略語＋助詞＋小文字の英単語（CI＋de＋workflow が CId重）",
+    "commit": "add25d7",
+    "sentences": 160,
+    "exact": 139,
+    "ascii": 148,
+    "exactRate": 86.9,
+    "asciiRate": 92.5,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 107,
+    "trainingExact": 94,
+    "holdoutSentences": 53,
+    "holdoutExact": 45,
+    "holdoutAscii": 49,
+    "holdoutAsciiRate": 92.5,
+    "fixed": 139,
+    "detectorLines": 803,
+    "minutes": 6.8,
+    "tokens": 94918
   }
 ]
