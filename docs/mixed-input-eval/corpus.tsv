@@ -241,7 +241,7 @@ cap,holdout,fixed	GitHubPagesnodeploywokakuninsuru	GitHubPagesのdeployを確認
 mix,holdout,fixed	forkwomain branchnisyncsite	forkをmain branchにsyncして
 
 # 改善サイクル 24
-cap	SlackdePRnoreviewwoonegaisuru	SlackでPRのreviewをお願いする
-mix	reviewerwoassignsitekaraapprovesuru	reviewerをassignしてからapproveする
-mix,holdout	releasenotagwopushsuru	releaseのtagをpushする
-cap,holdout	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
+cap,fixed	SlackdePRnoreviewwoonegaisuru	SlackでPRのreviewをお願いする
+mix,fixed	reviewerwoassignsitekaraapprovesuru	reviewerをassignしてからapproveする
+mix,holdout,fixed	releasenotagwopushsuru	releaseのtagをpushする
+cap,holdout,fixed	Dockernoimagewobuildsuru	Dockerのimageをbuildする
