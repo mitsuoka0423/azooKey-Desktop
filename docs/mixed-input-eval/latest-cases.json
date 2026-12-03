@@ -2184,7 +2184,7 @@
     "output": "moduleのissueを立てる",
     "exact": true,
     "ascii": true,
-    "tags": "holdout,mix"
+    "tags": "fixed,holdout,mix"
   },
   {
     "line": 321,
@@ -2193,7 +2193,7 @@
     "output": "toolのPRをmergeする",
     "exact": true,
     "ascii": true,
-    "tags": "cap,holdout,mix"
+    "tags": "cap,fixed,holdout,mix"
   },
   {
     "line": 324,
@@ -2284,5 +2284,374 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,ja"
+  },
+  {
+    "line": 340,
+    "typed": "sainwosuru",
+    "expected": "サインをする",
+    "output": "サインをする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 341,
+    "typed": "toreinwomatu",
+    "expected": "トレインを待つ",
+    "output": "トレインを待つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 342,
+    "typed": "pannwokau",
+    "expected": "パンを買う",
+    "output": "パンを買う",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 343,
+    "typed": "dezainwokaeru",
+    "expected": "デザインを変える",
+    "output": "デザインを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 344,
+    "typed": "tonnwohakaru",
+    "expected": "トンを量る",
+    "output": "東を図る",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 345,
+    "typed": "kaiginisankasuru",
+    "expected": "会議に参加する",
+    "output": "会議に参加する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 346,
+    "typed": "masukuwotukeru",
+    "expected": "マスクを付ける",
+    "output": "マスクをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 347,
+    "typed": "tesutowoukeru",
+    "expected": "テストを受ける",
+    "output": "テストを受ける",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 348,
+    "typed": "kotobawonoberu",
+    "expected": "言葉を述べる",
+    "output": "言葉を述べる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 349,
+    "typed": "kitehosii",
+    "expected": "来てほしい",
+    "output": "来て欲しい",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 350,
+    "typed": "hoterunitomaru",
+    "expected": "ホテルに泊まる",
+    "output": "ホテルに止まる",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 351,
+    "typed": "taimuwohakaru",
+    "expected": "タイムを計る",
+    "output": "タイムを図る",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 352,
+    "typed": "menyu-womiru",
+    "expected": "メニューを見る",
+    "output": "メニューを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 353,
+    "typed": "gamuwokamu",
+    "expected": "ガムを噛む",
+    "output": "がむをかむ",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 354,
+    "typed": "su-puwonomu",
+    "expected": "スープを飲む",
+    "output": "スープを飲む",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 355,
+    "typed": "matonimeityuusita",
+    "expected": "的に命中した",
+    "output": "的に命中した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 356,
+    "typed": "baiku",
+    "expected": "バイク",
+    "output": "バイク",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 357,
+    "typed": "hanewotobasu",
+    "expected": "羽を飛ばす",
+    "output": "羽根を飛ばす",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 358,
+    "typed": "sakewonomanai",
+    "expected": "酒を飲まない",
+    "output": "酒を飲まない",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 359,
+    "typed": "kokodetomaru",
+    "expected": "ここで止まる",
+    "output": "ここで止まる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 360,
+    "typed": "mainitisanpo",
+    "expected": "毎日散歩",
+    "output": "毎日散歩",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 361,
+    "typed": "riseiwotamotu",
+    "expected": "理性を保つ",
+    "output": "理性を保つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 362,
+    "typed": "do-natuwotaberu",
+    "expected": "ドーナツを食べる",
+    "output": "ドーナツを食べる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 363,
+    "typed": "burandowoerabu",
+    "expected": "ブランドを選ぶ",
+    "output": "ブランドを選ぶ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 364,
+    "typed": "ginkouniiku",
+    "expected": "銀行に行く",
+    "output": "銀行に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 365,
+    "typed": "misosiru",
+    "expected": "味噌汁",
+    "output": "味噌汁",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 368,
+    "typed": "eBaynoAPIdeissuewotateru",
+    "expected": "eBayのAPIでissueを立てる",
+    "output": "eBayのAPIでissueを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 369,
+    "typed": "commit messagenotypowoPRdenaosu",
+    "expected": "commit messageのtypoをPRで直す",
+    "output": "commit messageのtypoをPRで直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 370,
+    "typed": "release branchwomergesuru",
+    "expected": "release branchをmergeする",
+    "output": "release branchをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 371,
+    "typed": "Actionsnologwoworkflowdemiru",
+    "expected": "Actionsのlogをworkflowで見る",
+    "output": "Actionsのlogをworkflowで見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 372,
+    "typed": "koinnwokazoeru",
+    "expected": "コインを数える",
+    "output": "コインを数える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 373,
+    "typed": "be-konnwoyaku",
+    "expected": "ベーコンを焼く",
+    "output": "ベーコンを約",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 374,
+    "typed": "pinnwotateru",
+    "expected": "ピンを立てる",
+    "output": "ピンを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 377,
+    "typed": "Gitnohookgaerrorwodasu",
+    "expected": "Gitのhookがerrorを出す",
+    "output": "Gitのhookがerrorを出す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 378,
+    "typed": "stagingdereleasewotamesu",
+    "expected": "stagingでreleaseを試す",
+    "output": "stagingでreleaseを試す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 379,
+    "typed": "forkwoupstreamnimergesuru",
+    "expected": "forkをupstreamにmergeする",
+    "output": "forkをupstreamにmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 380,
+    "typed": "patchnoversionwotagnisuru",
+    "expected": "patchのversionをtagにする",
+    "output": "patchのversionをtagにする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 383,
+    "typed": "macOSnoiTermdebuildwoyarinaosu",
+    "expected": "macOSのiTermでbuildをやり直す",
+    "output": "macOSのiTermでbuildをやり直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 384,
+    "typed": "forknoreleasebranchwosakuseisitekaraPRwoageru",
+    "expected": "forkのreleasebranchを作成してからPRを上げる",
+    "output": "forkのreleasebranchを作成してからPRを上げる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 385,
+    "typed": "Slacknochannelwopinsuru",
+    "expected": "Slackのchannelをpinする",
+    "output": "Slackのchannelをピンする",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout,mix"
+  },
+  {
+    "line": 386,
+    "typed": "PRnodiffwoissuenikopi-suru",
+    "expected": "PRのdiffをissueにコピーする",
+    "output": "PRのdiffをissueにコピーする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
   }
 ]
