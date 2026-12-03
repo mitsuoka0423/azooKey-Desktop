@@ -29,6 +29,23 @@ final class CachingEnglishWordChecker: EnglishWordChecker, @unchecked Sendable {
     }
 }
 
+/// 利用者が直した見分けを、英単語の判定より先に当てる
+struct OverridingEnglishWordChecker<Base: EnglishWordChecker>: EnglishWordChecker {
+    let base: Base
+    let overrides: MixedInputOverrides
+
+    func isEnglishWord(_ word: String) -> Bool {
+        switch self.overrides.language(of: word) {
+        case .english:
+            true
+        case .japanese:
+            false
+        case nil:
+            self.base.isEnglishWord(word)
+        }
+    }
+}
+
 /// 日本語のローマ字と英単語が混ざった入力から、英字のまま渡す範囲を見つける（仕様の 10.）
 ///
 /// - ローマ字として読めずに英字が残る位置を含み、英単語と認められる部分は英語とする（「stacked」→「sたcけd」）
@@ -70,9 +87,15 @@ public enum MixedInputDetector {
         inputStyle: InputStyle,
         japaneseReading: JapaneseReading? = nil,
         startsAtWordBoundary: Bool = true,
-        checker: some EnglishWordChecker
+        overrides: MixedInputOverrides = .init(),
+        checker baseChecker: some EnglishWordChecker
     ) -> [Range<Int>] {
-        let passthroughRanges = Self.passthroughRanges(in: typed, startsAtWordBoundary: startsAtWordBoundary)
+        // 利用者が「日本語」と直した語は英単語と認めず、「英語」と直した語は英単語と認める
+        let checker = OverridingEnglishWordChecker(base: baseChecker, overrides: overrides)
+        let fixedRanges = Self.passthroughRanges(in: typed, startsAtWordBoundary: startsAtWordBoundary)
+        let passthroughRanges = Self.merged(
+            fixedRanges + Self.learnedEnglishRanges(in: typed, avoiding: fixedRanges, inputStyle: inputStyle, overrides: overrides)
+        )
         let overlapsPassthrough = { (range: Range<Int>) in passthroughRanges.contains { $0.overlaps(range) } }
         let lowercaseRanges = Self.lowercaseEnglishRanges(in: typed, inputStyle: inputStyle, checker: checker)
             .filter { !overlapsPassthrough($0) }
@@ -107,6 +130,100 @@ public enum MixedInputDetector {
             index = end
         }
         return found
+    }
+
+    // MARK: - 利用者が直した見分け
+
+    /// 「英語」と覚えた語を打った範囲。日本語の部分がローマ字として読み切れている位置から始まり、
+    /// 終わりが後ろの文字と音節を組まない（「kite｜ru」の e の後ろは母音でない）ものだけ。長いものを優先する
+    static func learnedEnglishRanges(
+        in chars: [Character],
+        avoiding fixedRanges: [Range<Int>],
+        inputStyle: InputStyle,
+        overrides: MixedInputOverrides
+    ) -> [Range<Int>] {
+        guard !overrides.englishWords.isEmpty else {
+            return []
+        }
+        var found: [Range<Int>] = []
+        var segmentStart = 0
+        var clean = Self.cleanFlags(chars, from: 0, inputStyle: inputStyle)
+        var start = 0
+        while start < chars.count {
+            if let fixed = fixedRanges.first(where: { $0.contains(start) }) {
+                start = fixed.upperBound
+                segmentStart = start
+                clean = start < chars.count ? Self.cleanFlags(chars, from: start, inputStyle: inputStyle) : []
+                continue
+            }
+            let atBoundary = start == 0 || chars[start - 1] == " " || clean[start - segmentStart]
+            let maxEnd = min(chars.count, start + Self.maxWordLength)
+            let end: Int? = if atBoundary, chars[start].isLetter, chars[start].isASCII {
+                stride(from: maxEnd, through: start + 1, by: -1).first { end in
+                    let word = String(chars[start..<end])
+                    return word.allSatisfy { $0.isASCII && $0.isLetter }
+                        && overrides.language(of: word) == .english
+                        && !fixedRanges.contains { $0.overlaps(start..<end) }
+                        && !Self.joinsFollowingSyllable(chars, end: end)
+                }
+            } else {
+                nil
+            }
+            guard let end else {
+                start += 1
+                continue
+            }
+            found.append(start..<end)
+            start = end
+            segmentStart = end
+            clean = end < chars.count ? Self.cleanFlags(chars, from: end, inputStyle: inputStyle) : []
+        }
+        return found
+    }
+
+    /// 変換パネルで選び直した文節から、覚える見分けを決める
+    /// - Parameters:
+    ///   - selectedSurface: 選んだ表記
+    ///   - typed: 文節を打ったキーと、英字のまま渡したか
+    /// - Returns: 覚える語と言語。覚えることがなければ `nil`
+    public static func correction(selectedSurface: String, typed: [(character: Character?, isDirect: Bool)]) -> (word: String, language: InputLanguage)? {
+        let leadingWord = String(selectedSurface.prefix { $0.isASCII && $0.isLetter })
+        if leadingWord.count >= 2, typed.count >= leadingWord.count {
+            // 打ったとおりの英字を選んだ：その部分を日本語として読んでいたなら「英語」と覚える
+            let head = typed.prefix(leadingWord.count)
+            let typedHead = String(head.compactMap(\.character))
+            guard typedHead.lowercased() == leadingWord.lowercased(), !head.allSatisfy(\.isDirect) else {
+                return nil
+            }
+            return (leadingWord.lowercased(), .english)
+        }
+        guard !selectedSurface.contains(where: { $0.isASCII && $0.isLetter }) else {
+            return nil
+        }
+        // 英字を含まない候補を選んだ：英字のまま渡していた英字の並びを「日本語」と覚える
+        let direct = typed.drop { !$0.isDirect }.prefix { $0.isDirect && $0.character.map { $0.isASCII && $0.isLetter } == true }
+        let word = String(direct.compactMap(\.character))
+        guard word.count >= 2 else {
+            return nil
+        }
+        return (word.lowercased(), .japanese)
+    }
+
+    /// `end` の手前の文字が、後ろの文字と組んで 1 つの音節になるか（「kit｜e」「not｜ti」「nod｜hi」）
+    private static func joinsFollowingSyllable(_ chars: [Character], end: Int) -> Bool {
+        guard end < chars.count else {
+            return false
+        }
+        let next = Character(chars[end].lowercased())
+        if !next.isASCII || !next.isLetter {
+            return false
+        }
+        let last = Character(chars[end - 1].lowercased())
+        if "aiueo".contains(last) {
+            // 母音の後ろに子音が続くのは、次の音節の頭（「kite｜kudasai」）
+            return false
+        }
+        return "aiueoy".contains(next) || Self.isSokuonPair(last, next) || (next == "h" && "cdstw".contains(last))
     }
 
     // MARK: - 辞書の当てはまり方による見分け
@@ -299,6 +416,25 @@ public enum MixedInputDetector {
 
     /// 未確定文字列のうち `range`（文字の位置）に当たる部分を打ったときのキーの並び。「来て」の文節なら「kite」
     public static func typedText(forConvertTargetRange range: Range<Int>, in input: [ComposingText.InputElement]) -> String? {
+        guard let inputRange = Self.inputRange(forConvertTargetRange: range, in: input) else {
+            return nil
+        }
+        var typed = ""
+        for element in input[inputRange] {
+            switch element.piece {
+            case .character(let character):
+                typed.append(character)
+            case .key(let intention, let input, _):
+                typed.append(intention ?? input)
+            case .compositionSeparator:
+                return nil
+            }
+        }
+        return typed
+    }
+
+    /// 未確定文字列のうち `range`（文字の位置）に当たる部分を打った入力の範囲
+    public static func inputRange(forConvertTargetRange range: Range<Int>, in input: [ComposingText.InputElement]) -> Range<Int>? {
         var lengths: [Int] = [0]
         var text = ComposingText()
         for element in input {
@@ -311,18 +447,7 @@ public enum MixedInputDetector {
               start < end else {
             return nil
         }
-        var typed = ""
-        for element in input[start..<end] {
-            switch element.piece {
-            case .character(let character):
-                typed.append(character)
-            case .key(let intention, let input, _):
-                typed.append(intention ?? input)
-            case .compositionSeparator:
-                return nil
-            }
-        }
-        return typed
+        return start..<end
     }
 
     // MARK: - 小文字の英単語

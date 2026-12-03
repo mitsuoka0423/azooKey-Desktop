@@ -128,6 +128,7 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
             applicationDirectoryURL: applicationDirectoryURL,
             containerURL: containerURL
         )
+        self.segmentsManager.mixedInputOverridesDirectory = applicationDirectoryURL
 
         self.appMenu = NSMenu(title: "azooKey")
         self.liveConversionToggleMenuItem = NSMenuItem()

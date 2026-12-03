@@ -66,6 +66,52 @@ struct MixedInputDetectorTests {
         #expect(MixedInputDetector.passthroughRanges(in: Array("a /b c")) == [2..<4])
     }
 
+    @Test("「英語」と覚えた語は、ローマ字として読めても英字のまま渡す")
+    func learnedEnglish() {
+        var overrides = MixedInputOverrides()
+        overrides.learn("kite", as: .english)
+        func english(_ typed: String) -> [String] {
+            let chars = Array(typed)
+            return MixedInputDetector.englishRanges(in: chars, inputStyle: .roman2kana, overrides: overrides, checker: WordListChecker())
+                .map { String(chars[$0]) }
+        }
+        #expect(english("kokonikitekudasai") == ["kite"])
+        #expect(english("kite") == ["kite"])
+        // 覚えた語と綴りが違えば効かない
+        #expect(english("kitte").isEmpty)
+        // 後ろの文字と音節を組む切り方（kite｜i の e は前の語の終わりでも、kitei 全体は「きてい」）は、ここでは母音で終わるので切れる
+        #expect(english("kiteru") == ["kite"])
+        // 覚えていない語は今までどおり
+        #expect(english("sakewonomu").isEmpty)
+    }
+
+    @Test("「日本語」と覚えた語は、英単語と認められても英語にしない")
+    func learnedJapanese() {
+        var overrides = MixedInputOverrides()
+        overrides.learn("test", as: .japanese)
+        let chars = Array("testwokaitekudasai")
+        #expect(MixedInputDetector.englishRanges(in: chars, inputStyle: .roman2kana, overrides: overrides, checker: WordListChecker()).isEmpty)
+    }
+
+    @Test("選び直した候補から、覚える見分けを決める")
+    func correction() {
+        func typed(_ text: String, direct: Set<Int> = []) -> [(character: Character?, isDirect: Bool)] {
+            text.enumerated().map { (Character?($0.element), direct.contains($0.offset)) }
+        }
+        // 「来てを」に対して「kiteを」を選んだ
+        let english = MixedInputDetector.correction(selectedSurface: "kiteを", typed: typed("kitewo"))
+        #expect(english?.word == "kite")
+        #expect(english?.language == .english)
+        // もともと英字のまま渡していた語で英字を選んでも、覚えることはない
+        #expect(MixedInputDetector.correction(selectedSurface: "testを", typed: typed("testwo", direct: [0, 1, 2, 3])) == nil)
+        // 英字のまま渡していた語で、かなの候補を選んだ
+        let japanese = MixedInputDetector.correction(selectedSurface: "規律", typed: typed("kiritu", direct: [0, 1, 2, 3]))
+        #expect(japanese?.word == "kiri")
+        #expect(japanese?.language == .japanese)
+        // 日本語として読んでいた文節で、ほかの漢字を選んだだけなら覚えない
+        #expect(MixedInputDetector.correction(selectedSurface: "端を", typed: typed("hasiwo")) == nil)
+    }
+
     @Test("大文字で始まる語は英語にする")
     func capitalizedWords() {
         #expect(Self.english("PRwoStacked PRnisite") == ["PR", "Stacked", "PR"])
@@ -152,6 +198,36 @@ struct MixedInputConversionTests {
         manager.englishWordChecker = nil
         Self.type(manager, "/review")
         #expect(manager.getCurrentMarkedText(inputState: .composing).map(\.content).joined() != "/review")
+    }
+
+    @Test("変換パネルで打ったとおりの英字を選んで確定すると、次から同じ語は英字のまま入る")
+    func learnFromPanelSelection() {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let manager = Self.manager()
+        manager.mixedInputOverridesDirectory = directory
+        Self.type(manager, "sakewo")
+        #expect(manager.getLiveConversionClauses().first?.surface == "酒を")
+        _ = manager.handleLiveConversionPanelKey(.tab)
+        for _ in 0..<10 where manager.getLiveConversionClauses().first?.surface != "sakeを" {
+            _ = manager.handleLiveConversionPanelKey(.down)
+        }
+        #expect(manager.getLiveConversionClauses().first?.surface == "sakeを")
+        _ = manager.commitMarkedText(inputState: .composing)
+        #expect(MixedInputOverrides.load(directory: directory).language(of: "sake") == .english)
+
+        // 別の入力欄（別の SegmentsManager）でも、読み直せば効く
+        let other = Self.manager()
+        other.mixedInputOverridesDirectory = directory
+        Self.type(other, "sakewo")
+        #expect(other.getCurrentMarkedText(inputState: .composing).map(\.content).joined() == "sakeを")
+
+        // 消すと元に戻る
+        try? MixedInputOverrides.reset(directory: directory)
+        let reset = Self.manager()
+        reset.mixedInputOverridesDirectory = directory
+        Self.type(reset, "sakewo")
+        #expect(reset.getCurrentMarkedText(inputState: .composing).map(\.content).joined() == "酒を")
     }
 
     @Test("英語と判定された部分も、区切りを直せば、打ったキーをローマ字として読み直した候補を選べる")

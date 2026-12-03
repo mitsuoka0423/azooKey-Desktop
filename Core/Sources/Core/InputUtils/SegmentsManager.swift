@@ -88,6 +88,14 @@ public final class SegmentsManager {
         }
     }
     private var cachingEnglishWordChecker: CachingEnglishWordChecker?
+    /// 英字の見分けを利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
+    public var mixedInputOverridesDirectory: URL? {
+        didSet {
+            self.reloadMixedInputOverrides()
+        }
+    }
+    /// 英字の見分けを利用者が直した結果
+    private var mixedInputOverrides = MixedInputOverrides()
     /// 打った文字を全部日本語として読んで変換するためのセッション。混在入力の見分けに使う
     private var readingConversionSessionID: KanaKanjiConverter.ConversionSessionID?
     /// 変換パネルのキー操作による状態（選んだ文節の表記など）
@@ -284,6 +292,7 @@ public final class SegmentsManager {
 
     @MainActor
     public func activate() {
+        self.reloadMixedInputOverrides()
         self.shouldShowCandidateWindow = false
         self.backspaceAdjustedPredictionCandidate = nil
         self.backspaceTypoCorrectionLock = nil
@@ -936,6 +945,7 @@ public final class SegmentsManager {
 
     @MainActor
     public func commitMarkedText(inputState: InputState) -> String {
+        self.learnMixedInputCorrections()
         let markedText = self.getCurrentMarkedText(inputState: inputState)
         let text = markedText.reduce(into: "") {$0.append(contentsOf: $1.content)}
         let reading = self.composingText.convertTarget
@@ -1307,6 +1317,7 @@ public final class SegmentsManager {
                 MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
             },
             startsAtWordBoundary: start == 0 || typed[start - 1] == " ",
+            overrides: self.mixedInputOverrides,
             checker: checker
         )
         let styles: [InputStyle] = typed.indices.map { index in
@@ -1321,6 +1332,46 @@ public final class SegmentsManager {
         var rebuilt = ComposingText()
         rebuilt.insertAtCursorPosition(zip(elements, styles).map { .init(piece: $0.piece, inputStyle: $1) })
         self.composingText = rebuilt
+    }
+
+    /// 覚えた見分けを読み直す（ほかの入力欄で覚えたもの・設定画面で消したものを反映する）
+    public func reloadMixedInputOverrides() {
+        self.mixedInputOverrides = self.mixedInputOverridesDirectory.map(MixedInputOverrides.load(directory:)) ?? .init()
+    }
+
+    /// 確定するときに、変換パネルで選び直した文節から、英字の見分けの直しを覚える
+    ///
+    /// - 日本語として読んだ文節で「打ったとおりの英字」を選んだら、その英単語を「英語」と覚える（「来て」→「kite」）
+    /// - 英字のまま渡した文節で英字を含まない候補を選んだら、その英字の並びを「日本語」と覚える（「commit」→「コミット」）
+    private func learnMixedInputCorrections() {
+        guard self.liveConversionPanelEnabled,
+              self.cachingEnglishWordChecker != nil,
+              let directory = self.mixedInputOverridesDirectory else {
+            return
+        }
+        let base = self.baseLiveConversionClauses()
+        let shown = self.liveConversionPanelState.applying(to: base)
+        guard base.count == shown.count else {
+            return
+        }
+        let input = self.composingText.input
+        var overrides = self.mixedInputOverrides
+        var changed = false
+        for (index, start) in LiveConversionPanelState.starts(of: base).enumerated()
+        where self.liveConversionPanelState.isUserSelected(index, in: base) {
+            guard let range = MixedInputDetector.inputRange(forConvertTargetRange: start..<(start + base[index].reading.count), in: input) else {
+                continue
+            }
+            let elements = Array(input[range])
+            if let correction = MixedInputDetector.correction(selectedSurface: shown[index].surface, typed: elements.map { (Self.typedCharacter($0.piece), $0.inputStyle == .direct) }) {
+                changed = overrides.learn(correction.word, as: correction.language) || changed
+            }
+        }
+        guard changed else {
+            return
+        }
+        self.mixedInputOverrides = overrides
+        try? overrides.save(directory: directory)
     }
 
     /// 混在入力の見分けで調べ直す範囲の始まり。英単語は長くても 15 文字ほどなので、末尾の 24 文字を目安にし、
