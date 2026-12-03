@@ -726,7 +726,8 @@ public enum MixedInputDetector {
         at start: Int,
         limit: Int,
         lowercaseRanges: [Range<Int>],
-        inputStyle: InputStyle
+        inputStyle: InputStyle,
+        checker: some EnglishWordChecker
     ) -> Range<Int>? {
         var acronymEnd = start + 1
         while acronymEnd < limit, chars[acronymEnd].isUppercase {
@@ -743,6 +744,13 @@ public enum MixedInputDetector {
               Self.isCleanRomaji(chars[acronymEnd..<particleEnd], inputStyle: inputStyle) else {
             return nil
         }
+        // 略語に小文字が 3 字以上続いて 1 つの英単語になるとき（「VSCode」）は、略語と助詞に分けない
+        let extendsToWord = ((acronymEnd + 3)...max(acronymEnd + 3, particleEnd)).contains { end in
+            end <= particleEnd && checker.isEnglishWord(String(chars[start..<end]).lowercased())
+        }
+        guard !extendsToWord else {
+            return nil
+        }
         return start..<acronymEnd
     }
 
@@ -757,7 +765,7 @@ public enum MixedInputDetector {
         let limit = (start..<chars.count).first { position in
             position > start && (!chars[position].isLetter || !chars[position].isASCII || lowercaseRanges.contains { $0.lowerBound == position })
         } ?? chars.count
-        if let acronym = Self.acronymBeforeParticle(in: chars, at: start, limit: limit, lowercaseRanges: lowercaseRanges, inputStyle: inputStyle) {
+        if let acronym = Self.acronymBeforeParticle(in: chars, at: start, limit: limit, lowercaseRanges: lowercaseRanges, inputStyle: inputStyle, checker: checker) {
             return acronym
         }
         // 語の中の短い部分が先に小文字の英単語（「Swift」の「ft」）と見つかって切られていても、

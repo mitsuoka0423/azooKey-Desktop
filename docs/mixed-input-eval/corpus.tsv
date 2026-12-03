@@ -211,7 +211,7 @@ cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
 # 改善サイクル 18
 cap,fixed	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
 mix,fixed	pull requestnotitlewokaeru	pull requestのtitleを変える
-cap	VSCodedeterminalwohiraku	VSCodeでterminalを開く
+cap,fixed	VSCodedeterminalwohiraku	VSCodeでterminalを開く
 mix,holdout,fixed	approvesitekaramergewomatu	approveしてからmergeを待つ
 
 # 改善サイクル 19
