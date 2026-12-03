@@ -115,7 +115,11 @@ public enum MixedInputDetector {
         let cleanLowercaseRanges = lowercaseRanges.filter { range in
             !capitalizedRanges.contains { $0.overlaps(range) && range.lowerBound > $0.lowerBound && range.upperBound > $0.upperBound }
         }
-        let ruleRanges = Self.merged(passthroughRanges + cleanLowercaseRanges + capitalizedRanges)
+        let ruleRanges = Self.merged(
+            Self.merged(passthroughRanges + cleanLowercaseRanges + capitalizedRanges).map {
+                Self.extendedThroughCamelCase($0, in: typed, inputStyle: inputStyle) ?? $0
+            }
+        )
         guard let japaneseReading else {
             return ruleRanges
         }
@@ -716,6 +720,23 @@ public enum MixedInputDetector {
             acronymEnd += 1
         }
         return acronymEnd - start >= 2 && acronymEnd < end && chars[acronymEnd].isLowercase
+    }
+
+    /// 大文字で始まる英字の範囲（「Post」）のすぐ後ろに、ローマ字として読み切れない小文字（「gre」）が続き、その先が大文字
+    /// （「SQL」）のとき、次の大文字の手前までの範囲。助詞などローマ字として読める小文字（「PRのno＋PR」）は日本語なので延ばさない
+    private static func extendedThroughCamelCase(_ range: Range<Int>, in chars: [Character], inputStyle: InputStyle) -> Range<Int>? {
+        guard chars[range.lowerBound].isUppercase else {
+            return nil
+        }
+        var runEnd = range.upperBound
+        while runEnd < chars.count, chars[runEnd].isLowercase, chars[runEnd].isASCII {
+            runEnd += 1
+        }
+        guard runEnd > range.upperBound, runEnd < chars.count, chars[runEnd].isUppercase, chars[runEnd].isASCII,
+              !Self.isCleanRomaji(chars[range.upperBound..<runEnd], inputStyle: inputStyle) else {
+            return nil
+        }
+        return range.lowerBound..<runEnd
     }
 
     private static func capitalizedWord(
