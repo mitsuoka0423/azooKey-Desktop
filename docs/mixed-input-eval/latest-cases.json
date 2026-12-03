@@ -768,7 +768,7 @@
     "line": 112,
     "typed": "GitHub Actionsnoworkflowgaotita",
     "expected": "GitHub Actionsのworkflowが落ちた",
-    "output": "GitHub Actionsのworkfぉwが落ちた",
+    "output": "GitHub Actionsnoworkfぉwが落ちた",
     "exact": false,
     "ascii": false,
     "tags": "cap"
@@ -804,10 +804,10 @@
     "line": 116,
     "typed": "CIgatoottaramergesimasu",
     "expected": "CIが通ったらmergeします",
-    "output": "CIgatoおったらmergeします",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "CIが通ったらmergeします",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 117,
@@ -822,10 +822,10 @@
     "line": 118,
     "typed": "Dependabotnoalertwokakuninsuru",
     "expected": "Dependabotのalertを確認する",
-    "output": "Dependあbotのalertを確認する",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "Dependabotのalertを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 119,
@@ -1110,10 +1110,10 @@
     "line": 157,
     "typed": "Jenkinsdebuildwokaisisuru",
     "expected": "Jenkinsでbuildを開始する",
-    "output": "J絵nkinsでbuildを開始する",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "Jenkinsでbuildを開始する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 158,
@@ -1380,19 +1380,19 @@
     "line": 197,
     "typed": "APInokeywokousinsuru",
     "expected": "APIのkeyを更新する",
-    "output": "APInokeyを更新する",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap,holdout"
+    "output": "APIのkeyを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 198,
     "typed": "FigmadeUIwotukuru",
     "expected": "FigmaでUIを作る",
-    "output": "FigまでUIを作る",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap,holdout"
+    "output": "FigmaでUIを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 201,

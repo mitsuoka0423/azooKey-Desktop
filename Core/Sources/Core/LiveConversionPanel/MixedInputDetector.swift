@@ -110,16 +110,7 @@ public enum MixedInputDetector {
             .filter { !overlapsPassthrough($0) }
         let capitalizedRanges = Self.capitalizedRanges(in: typed, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)
             .filter { !overlapsPassthrough($0) }
-        // 大文字で始まる語が 1 つの英単語（「Hub」）と認められているときは、その語の途中から始まる小文字の語
-        // （「Hubdetag」の「bd」）で範囲を延ばさない
-        let cleanLowercaseRanges = lowercaseRanges.filter { range in
-            !capitalizedRanges.contains { $0.overlaps(range) && range.lowerBound > $0.lowerBound && range.upperBound > $0.upperBound }
-        }
-        let ruleRanges = Self.merged(
-            Self.merged(passthroughRanges + cleanLowercaseRanges + capitalizedRanges).map {
-                Self.extendedThroughCamelCase($0, in: typed, inputStyle: inputStyle) ?? $0
-            }
-        )
+        let ruleRanges = Self.merged(passthroughRanges + lowercaseRanges + capitalizedRanges)
         guard let japaneseReading else {
             return ruleRanges
         }
@@ -322,8 +313,7 @@ public enum MixedInputDetector {
                 } else if self.chars[start].isLowercase, clean[start - segmentStart],
                           // 全体の読みと位置が合う所からだけ（commit｜site の s は、全体の読みでは「つぃ」の途中）
                           self.alignedPrefixes[start],
-                          let end = self.wordEnd(from: start, avoiding: ruleRanges, isClean: { clean[$0 - segmentStart] }),
-                          !self.isOvershadowedByLongerWord(start..<end, avoiding: ruleRanges, segmentStart: segmentStart, clean: clean) {
+                          let end = self.wordEnd(from: start, avoiding: ruleRanges, isClean: { clean[$0 - segmentStart] }) {
                     found.append(start..<end)
                     start = end
                 } else {
@@ -338,21 +328,6 @@ public enum MixedInputDetector {
             return found
         }
 
-        /// ローマ字としても読める短い英単語（「noli」）が、その途中から始まって後ろへ長く続く英単語（「link」）の頭にすぎないか。
-        /// 途中から始まる語は、そこまでが日本語として読み切れ、全体の読みと位置が合うものだけを見る
-        private func isOvershadowedByLongerWord(_ range: Range<Int>, avoiding ruleRanges: [Range<Int>], segmentStart: Int, clean: [Bool]) -> Bool {
-            guard MixedInputDetector.isCleanRomaji(self.chars[range], inputStyle: self.inputStyle) else {
-                return false
-            }
-            return ((range.lowerBound + 1)..<range.upperBound).contains { inner in
-                guard self.chars[inner].isLowercase, clean[inner - segmentStart], self.alignedPrefixes[inner],
-                      let innerEnd = self.wordEnd(from: inner, avoiding: ruleRanges, isClean: { clean[$0 - segmentStart] }) else {
-                    return false
-                }
-                return innerEnd > range.upperBound
-            }
-        }
-
         /// `start` から始まる英単語の終わり。見つからなければ `nil`
         private func wordEnd(from start: Int, avoiding ruleRanges: [Range<Int>], isClean: (Int) -> Bool) -> Int? {
             for end in stride(from: min(self.chars.count, start + MixedInputDetector.maxWordLength), through: start + 3, by: -1) {
@@ -365,7 +340,7 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      self.isFollowedByParticleWo(end) || self.isFollowedByParticleAfterN(start, end) || self.isFollowedByParticleWoAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
+                      self.readsUnnaturallyWithNext(start, end) || self.isFollowedByParticleAfterN(start, end) || self.isFollowedByParticleWoAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
                       self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
@@ -437,7 +412,7 @@ public enum MixedInputDetector {
             let covering = self.elementRanges.indices.filter { self.elementRanges[$0].range.overlaps(span) }
             guard let first = covering.first, let last = covering.last,
                   self.elementRanges[first].range.lowerBound == span.lowerBound
-                  || self.startsInsideEnglishReading(self.elementRanges[first].range, spanStart: span.lowerBound, englishRanges: englishRanges),
+                    || self.startsInsideEnglishReading(self.elementRanges[first].range, spanStart: span.lowerBound, englishRanges: englishRanges),
                   self.elementRanges[last].range.upperBound >= span.upperBound,
                   covering.allSatisfy({ self.elementRanges[$0].isDictionaryWord }) else {
                 return false
@@ -463,13 +438,14 @@ public enum MixedInputDetector {
             }
         }
 
-        /// 子音で終わる語の直後に「wo」が続くか。日本語のローマ字では子音の直後に「wo」は来ない（「gwo」「kwo」は
-        /// ぐぉ・くぉという稀な音）ので、英単語の後ろの助詞「を」と読む（「bug＋wo」が「ぶぐぉ」と読めても英語のままにする）
-        private func isFollowedByParticleWo(_ end: Int) -> Bool {
-            guard end + 1 < self.chars.count, !"aiueon".contains(self.chars[end - 1]) else {
+        /// 英単語の候補と、そのすぐ後ろの 2 文字を日本語として読むと、日本語にはない並びになるか（`KanaNaturalness`）。
+        /// 「bug＋wo」は「ぶぐぉ」、「tag＋wo」は「たぐぉ」になるので、辞書の語に収まって見えても英単語と読む
+        private func readsUnnaturallyWithNext(_ start: Int, _ end: Int) -> Bool {
+            let upper = min(self.chars.count, end + 2)
+            guard upper > end else {
                 return false
             }
-            return self.chars[end] == "w" && self.chars[end + 1] == "o"
+            return KanaNaturalness.isUnnatural(MixedInputDetector.convert(self.chars[start..<upper], inputStyle: self.inputStyle))
         }
 
         /// 「n」で終わる長めの語の直後に、助詞「の」「に」を打つ「no」「ni」が続くか。日本語のローマ字では「nn」のあとに母音が
@@ -507,6 +483,8 @@ public enum MixedInputDetector {
                 return false
             }
             let position = self.kanaLengths[start]
+            // 読みの頭の 1 文字だけで見る。語の並びでは「の手」が 1 つの語にまとまることがあり、1 文字の語に絞ると見逃す。
+            // そのため「東京」のように助詞と同じ字で始まる語にも当たるが、英単語の候補に当たる語にしか効かない
             guard let index = self.elementRanges.firstIndex(where: { $0.range.lowerBound == position }),
                   let first = self.elements[index].ruby.first else {
                 return false
@@ -720,34 +698,6 @@ public enum MixedInputDetector {
         return start..<acronymEnd
     }
 
-    /// 大文字が 2 つ以上続く略語（「CI」）の直後の小文字までを、1 つの英単語（「cig」）として取ろうとしているか。
-    /// 英単語の大文字は語の頭の 1 字だけ（「Git」）なので、略語のあとの小文字は日本語の助詞など別の部分で、
-    /// 略語の途中までを含めた綴りが英単語に見えても（「CI＋ga」が「cig」）、略語と小文字を 1 語にしない
-    private static func straddlesAcronym(_ chars: [Character], start: Int, end: Int) -> Bool {
-        var acronymEnd = start
-        while acronymEnd < end, chars[acronymEnd].isUppercase {
-            acronymEnd += 1
-        }
-        return acronymEnd - start >= 2 && acronymEnd < end && chars[acronymEnd].isLowercase
-    }
-
-    /// 大文字で始まる英字の範囲（「Post」）のすぐ後ろに、ローマ字として読み切れない小文字（「gre」）が続き、その先が大文字
-    /// （「SQL」）のとき、次の大文字の手前までの範囲。助詞などローマ字として読める小文字（「PRのno＋PR」）は日本語なので延ばさない
-    private static func extendedThroughCamelCase(_ range: Range<Int>, in chars: [Character], inputStyle: InputStyle) -> Range<Int>? {
-        guard chars[range.lowerBound].isUppercase else {
-            return nil
-        }
-        var runEnd = range.upperBound
-        while runEnd < chars.count, chars[runEnd].isLowercase, chars[runEnd].isASCII {
-            runEnd += 1
-        }
-        guard runEnd > range.upperBound, runEnd < chars.count, chars[runEnd].isUppercase, chars[runEnd].isASCII,
-              !Self.isCleanRomaji(chars[range.upperBound..<runEnd], inputStyle: inputStyle) else {
-            return nil
-        }
-        return range.lowerBound..<runEnd
-    }
-
     private static func capitalizedWord(
         in chars: [Character],
         at start: Int,
@@ -769,16 +719,14 @@ public enum MixedInputDetector {
         } ?? chars.count
         if wordLimit > limit {
             for end in stride(from: min(wordLimit, start + Self.maxWordLength), to: limit, by: -1)
-            where !Self.straddlesAcronym(chars, start: start, end: end)
-                && checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
+            where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
                 let range = start..<end
                 return Self.trimmingParticleDe(range, in: chars, checker: checker) ?? range
             }
         }
         // 英単語として認められる最も長い部分（「Stacked」）
         for end in stride(from: min(limit, start + Self.maxWordLength), through: start + 2, by: -1)
-        where !Self.straddlesAcronym(chars, start: start, end: end)
-            && checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
+        where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
             let range = start..<end
             return Self.trimmingParticleDe(range, in: chars, checker: checker) ?? range
         }

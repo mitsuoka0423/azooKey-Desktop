@@ -232,5 +232,50 @@
     "expected": "tokenを更新する",
     "beforeOutput": "都県を更新する",
     "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 116,
+    "tags": "cap,fixed",
+    "typed": "CIgatoottaramergesimasu",
+    "expected": "CIが通ったらmergeします",
+    "beforeOutput": "CIgatoおったらmergeします",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 118,
+    "tags": "cap,fixed",
+    "typed": "Dependabotnoalertwokakuninsuru",
+    "expected": "Dependabotのalertを確認する",
+    "beforeOutput": "Dependあbotのalertを確認する",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 157,
+    "tags": "cap,fixed",
+    "typed": "Jenkinsdebuildwokaisisuru",
+    "expected": "Jenkinsでbuildを開始する",
+    "beforeOutput": "J絵nkinsでbuildを開始する",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 197,
+    "tags": "cap,fixed,holdout",
+    "typed": "APInokeywokousinsuru",
+    "expected": "APIのkeyを更新する",
+    "beforeOutput": "APInokeyを更新する",
+    "holdout": true
+  },
+  {
+    "cycle": 21,
+    "line": 198,
+    "tags": "cap,fixed,holdout",
+    "typed": "FigmadeUIwotukuru",
+    "expected": "FigmaでUIを作る",
+    "beforeOutput": "FigまでUIを作る",
+    "holdout": true
   }
 ]

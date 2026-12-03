@@ -502,5 +502,29 @@
     "detectorLines": 856,
     "minutes": 7.5,
     "tokens": 98582
+  },
+  {
+    "cycle": 21,
+    "at": "2026-12-03T22:06",
+    "verdict": "構造の見直し",
+    "picked": "英単語の判定を語彙＋開発の言葉に替え、要らない規則を消し、不自然さの判定をまとめた",
+    "commit": "",
+    "sentences": 176,
+    "exact": 159,
+    "ascii": 168,
+    "exactRate": 90.3,
+    "asciiRate": 95.5,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 117,
+    "trainingExact": 107,
+    "holdoutSentences": 59,
+    "holdoutExact": 52,
+    "holdoutAscii": 56,
+    "holdoutAsciiRate": 94.9,
+    "fixed": 159,
+    "detectorLines": 804,
+    "minutes": null,
+    "tokens": null
   }
 ]
