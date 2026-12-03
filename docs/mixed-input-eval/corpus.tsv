@@ -192,7 +192,6 @@ mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
 cap,holdout	SlacknoDMdetutaeru	SlackのDMで伝える
 cap,holdout,fixed	VPNgakirete	VPNが切れて
 cap,holdout,fixed	macBooknoSSDgaippai	macBookのSSDがいっぱい
-cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
 mix,holdout	pagewoscrollsuru	pageをscrollする
 mix,holdout,fixed	makefilewokaku	makefileを書く
 cap,holdout	APInokeywokousinsuru	APIのkeyを更新する
@@ -208,4 +207,3 @@ cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmerge�
 cap,fixed	DockerImagewopushsuru	DockerImageをpushする
 mix,fixed	tokennoexpirewokakuninsuru	tokenのexpireを確認する
 cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
-mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
