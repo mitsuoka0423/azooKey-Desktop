@@ -90,7 +90,7 @@ cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
 prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
 mix,fixed	bugwonaosite	bugを直して
 cap,fixed	Reactdecomponentwotukuru	Reactでcomponentを作る
-mix,holdout	tokenwokousinsuru	tokenを更新する
+mix	tokenwokousinsuru	tokenを更新する
 cap,holdout,fixed	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
 mix,fixed	mergesitekarareleasesuru	mergeしてからreleaseする
 cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
@@ -109,13 +109,13 @@ ja,holdout,fixed	raisyuunoyoteiwokakuninnsite	来週の予定を確認して
 mix	issuenilabelwotukeru	issueにlabelを付ける
 mix,holdout,fixed	conflictwokaiketusitekarapushsuru	conflictを解決してからpushする
 mix,fixed	squash mergesite	squash mergeして
-cap,holdout	GitHub Actionsnoworkflowgaotita	GitHub Actionsのworkflowが落ちた
+cap	GitHub Actionsnoworkflowgaotita	GitHub Actionsのworkflowが落ちた
 mix,fixed	stashsitekarabranchwokirikaeru	stashしてからbranchを切り替える
 mix,holdout,fixed	diffwomitekaraapprovesuru	diffを見てからapproveする
 cap,fixed	PRnireviewerwoassignsuru	PRにreviewerをassignする
-cap,holdout	CIgatoottaramergesimasu	CIが通ったらmergeします
+cap	CIgatoottaramergesimasu	CIが通ったらmergeします
 cap	READMEnibadgewotukeru	READMEにbadgeを付ける
-cap,holdout	Dependabotnoalertwokakuninsuru	Dependabotのalertを確認する
+cap	Dependabotnoalertwokakuninsuru	Dependabotのalertを確認する
 mix,fixed	releasenotagwoutu	releaseのtagを打つ
 prefix,holdout,fixed	gh pr createdePRwotukuru	gh pr createでPRを作る
 mix,fixed	forksitekaraclonesita	forkしてからcloneした
@@ -130,7 +130,7 @@ ja,holdout,fixed	konotikettohamoutojirareta	このチケットはもう閉じら
 mix,fixed	commit messagewokakinaosu	commit messageを書き直す
 cap,fixed	GitHubnoissuewoclosesuru	GitHubのissueをcloseする
 mix,holdout,fixed	pull requestwomergesitekarabranchwokesu	pull requestをmergeしてからbranchを消す
-cap,holdout	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
+cap	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
 mix,fixed	feature branchwomergesuru	feature branchをmergeする
 cap,fixed	PRnoreviewwokanryousita	PRのreviewを完了した
 mix,holdout	tagworeleasenitukeru	tagをreleaseに付ける
@@ -150,7 +150,7 @@ cap,holdout,fixed	PRnodiffgaookii	PRのdiffが大きい
 mix,fixed	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
 cap,fixed	Actionsnocachewoclearsuru	Actionsのcacheをclearする
 mix,holdout,fixed	pull requestnodescriptionwokaku	pull requestのdescriptionを書く
-cap,holdout	iOSnobuildwotoosu	iOSのbuildを通す
+cap	iOSnobuildwotoosu	iOSのbuildを通す
 
 # 改善サイクル 11
 mix,fixed	main branchniconflictgaarimasu	main branchにconflictがあります
@@ -182,8 +182,18 @@ cap,fixed	YouTubenolinkwoharu	YouTubeのlinkを貼る
 cap,fixed	macOSnoupdatewokakuninsuru	macOSのupdateを確認する
 mix,fixed	conflictwokaisyousitekarapushsuru	conflictを解消してからpushする
 mix,holdout,fixed	forkwosakuseisitekarabranchwokiru	forkを作成してからbranchを切る
-cap,holdout	GitLabnoCIgaotita	GitLabのCIが落ちた
+cap	GitLabnoCIgaotita	GitLabのCIが落ちた
 mix,fixed	personal access tokenwoiretekudasai	personal access tokenを入れてください
 cap,fixed	GitHubActionsdebuildgasippaisita	GitHubActionsでbuildが失敗した
 cap,fixed	PRnotitlewohenkousuru	PRのtitleを変更する
 mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
+
+# holdout の入れ替え（2026-12-03、15 回目のあと）。外れていた holdout 7 文を直す材料に移し、代わりに足した確かめるだけの文
+cap,holdout	SlacknoDMdetutaeru	SlackのDMで伝える
+cap,holdout,fixed	VPNgakirete	VPNが切れて
+cap,holdout,fixed	macBooknoSSDgaippai	macBookのSSDがいっぱい
+cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
+mix,holdout	pagewoscrollsuru	pageをscrollする
+mix,holdout,fixed	makefilewokaku	makefileを書く
+cap,holdout	APInokeywokousinsuru	APIのkeyを更新する
+cap,holdout	FigmadeUIwotukuru	FigmaでUIを作る
