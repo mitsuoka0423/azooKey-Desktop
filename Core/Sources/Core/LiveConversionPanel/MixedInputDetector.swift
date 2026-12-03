@@ -545,7 +545,8 @@ public enum MixedInputDetector {
             let clean = Self.cleanFlags(chars, from: segmentStart, inputStyle: inputStyle)
             // 英単語は、それより前の日本語の部分がローマ字として読み切れている位置からだけ始める
             for start in stride(from: stray, through: segmentStart, by: -1)
-            where chars[start].isLowercase && clean[start - segmentStart] {
+            where chars[start].isLowercase && clean[start - segmentStart]
+                && !Self.startsInsideCapitalizedEnglishWord(chars, at: start, checker: checker) {
                 for end in stride(from: min(chars.count, start + Self.maxWordLength), through: start + 2, by: -1) {
                     let word = String(chars[start..<end])
                     guard word.allSatisfy(\.isLowercase),
@@ -576,6 +577,27 @@ public enum MixedInputDetector {
             segmentStart = range.upperBound
         }
         return found
+    }
+
+    /// `index` が、大文字で始まる英単語（「Actions」）の途中か。語の途中から小文字の英単語（「Actions」の末尾の s から「snow」）を
+    /// 探すと、大文字で始まる語を取り違えて、その後ろの英単語（「workflow」）を探せなくなる
+    private static func startsInsideCapitalizedEnglishWord(_ chars: [Character], at index: Int, checker: some EnglishWordChecker) -> Bool {
+        var head = index
+        while head > 0, chars[head - 1].isLowercase, chars[head - 1].isASCII {
+            head -= 1
+        }
+        guard head > 0, chars[head - 1].isUppercase, chars[head - 1].isASCII else {
+            return false
+        }
+        let start = head - 1
+        let limit = min(chars.count, start + Self.maxWordLength)
+        guard index + 1 <= limit else {
+            return false
+        }
+        return ((index + 1)...limit).contains { end in
+            chars[(start + 1)..<end].allSatisfy { $0.isLowercase && $0.isASCII }
+                && checker.isEnglishWord(String(chars[start..<end]).lowercased())
+        }
     }
 
     /// 英単語の最後の d と、すぐ後ろの e が「で」になるなら、d を除いた範囲。d を除いても英単語として認められるときだけ

@@ -109,7 +109,7 @@ ja,holdout,fixed	raisyuunoyoteiwokakuninnsite	来週の予定を確認して
 mix	issuenilabelwotukeru	issueにlabelを付ける
 mix,holdout,fixed	conflictwokaiketusitekarapushsuru	conflictを解決してからpushする
 mix,fixed	squash mergesite	squash mergeして
-cap	GitHub Actionsnoworkflowgaotita	GitHub Actionsのworkflowが落ちた
+cap,fixed	GitHub Actionsnoworkflowgaotita	GitHub Actionsのworkflowが落ちた
 mix,fixed	stashsitekarabranchwokirikaeru	stashしてからbranchを切り替える
 mix,holdout,fixed	diffwomitekaraapprovesuru	diffを見てからapproveする
 cap,fixed	PRnireviewerwoassignsuru	PRにreviewerをassignする
