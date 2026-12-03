@@ -67,6 +67,18 @@ struct MixedInputEvaluationTests {
         }
     }
 
+    /// MIXED_INPUT_MODEL に重みの JSON のパスがあれば、規則ではなくそのモデルで見分ける（docs/mixed-input-model/plan.md）。
+    /// MIXED_INPUT_MARGIN で、英語にするときのしきい値を変えられる
+    static let tagger: MixedInputTagger? = {
+        let environment = ProcessInfo.processInfo.environment
+        guard let path = environment["MIXED_INPUT_MODEL"],
+              let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
+              let model = try? JSONDecoder().decode(MixedInputTagger.Model.self, from: data) else {
+            return nil
+        }
+        return MixedInputTagger(model: model, margin: environment["MIXED_INPUT_MARGIN"].flatMap(Double.init) ?? 0)
+    }()
+
     static func convert(_ typed: String) -> String {
         let manager = SegmentsManager(
             kanaKanjiConverter: KanaKanjiConverter.withDefaultDictionary(),
@@ -77,6 +89,7 @@ struct MixedInputEvaluationTests {
         // アプリと同じ判定（よく使われる英単語の語彙＋開発の言葉と製品名）
         manager.englishWordChecker = CommonEnglishWordChecker().map { LayeredEnglishWordChecker(common: $0) as any EnglishWordChecker }
             ?? LayeredEnglishWordChecker(common: SpellCheckerWordChecker())
+        manager.mixedInputTagger = Self.tagger
         for character in typed {
             if character == " " {
                 // 空白は Shift+Space で入れる

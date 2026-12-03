@@ -6,6 +6,7 @@ struct ConfigWindow: View {
     @ConfigState private var liveConversion = Config.LiveConversion()
     @ConfigState private var liveConversionPanel = Config.LiveConversionPanel()
     @ConfigState private var mixedInputDetection = Config.MixedInputDetection()
+    @ConfigState private var mixedInputModel = Config.MixedInputModel()
     @ConfigState private var dateTimeCandidates = Config.DateTimeCandidates()
     @ConfigState private var computedCandidates = Config.ComputedCandidates()
     @ConfigState private var escapeStepBack = Config.EscapeStepBack()
@@ -541,6 +542,9 @@ struct ConfigWindow: View {
                 Toggle("英単語を英字のまま入れる（英字の見分け）", isOn: $mixedInputDetection)
                     .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue)
                     .help("日本語と英語を混ぜて打ったとき、英単語の部分をローマ字にせず英字のまま残します。オフにすると、すべてローマ字として読みます（英字は候補の「打ったままの英字」から選べます）。")
+                Toggle("英字の見分けに学習したモデルを使う（試験中）", isOn: $mixedInputModel)
+                    .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue || !$mixedInputDetection.wrappedValue)
+                    .help("英字の見分けを、規則ではなく、例文から学習したモデルで行います。切り替えたら、入力ソースを切り替え直すと効きます。")
                 HStack {
                     Text("覚えた英字の見分け")
                     if mixedInputOverridesResetDone {

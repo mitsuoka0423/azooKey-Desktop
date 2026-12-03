@@ -892,6 +892,13 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
         } else if !enabled, self.segmentsManager.englishWordChecker != nil {
             self.segmentsManager.englishWordChecker = nil
         }
+        // 英字の見分けに学習したモデルを使う（試験中）
+        let useModel = enabled && Config.MixedInputModel().value
+        if useModel, self.segmentsManager.mixedInputTagger == nil {
+            self.segmentsManager.mixedInputTagger = MixedInputTagger.bundled()
+        } else if !useModel {
+            self.segmentsManager.mixedInputTagger = nil
+        }
     }
 
     @MainActor

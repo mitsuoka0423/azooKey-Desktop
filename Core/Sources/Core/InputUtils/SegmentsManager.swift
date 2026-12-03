@@ -106,6 +106,8 @@ public final class SegmentsManager {
     }
     private var cachingEnglishWordChecker: CachingEnglishWordChecker?
     /// 英字の見分けを利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
+    /// 英字の見分けに使う学習したモデル。`nil` なら規則で見分ける（docs/mixed-input-model/plan.md）
+    public var mixedInputTagger: MixedInputTagger?
     public var mixedInputOverridesDirectory: URL? {
         didSet {
             self.reloadMixedInputOverrides()
@@ -1473,11 +1475,13 @@ public final class SegmentsManager {
         let englishRanges = MixedInputDetector.englishRanges(
             in: window,
             inputStyle: self.lastInputStyle,
-            japaneseReading: self.japaneseReading(of: readingElements).map {
+            // モデルで見分けるときは、日本語としての読み（エンジンでの変換）は使わない
+            japaneseReading: self.mixedInputTagger != nil ? nil : self.japaneseReading(of: readingElements).map {
                 MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
             },
             startsAtWordBoundary: start == 0 || typed[start - 1] == " ",
             overrides: self.mixedInputOverrides,
+            tagger: self.mixedInputTagger,
             checker: checker
         )
         let styles: [InputStyle] = typed.indices.map { index in

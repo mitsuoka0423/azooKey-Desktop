@@ -97,6 +97,7 @@ public enum MixedInputDetector {
         japaneseReading: JapaneseReading? = nil,
         startsAtWordBoundary: Bool = true,
         overrides: MixedInputOverrides = .init(),
+        tagger: MixedInputTagger? = nil,
         checker baseChecker: some EnglishWordChecker
     ) -> [Range<Int>] {
         // 利用者が「日本語」と直した語は英単語と認めず、「英語」と直した語は英単語と認める
@@ -106,6 +107,13 @@ public enum MixedInputDetector {
             fixedRanges + Self.learnedEnglishRanges(in: typed, avoiding: fixedRanges, inputStyle: inputStyle, overrides: overrides)
         )
         let overlapsPassthrough = { (range: Range<Int>) in passthroughRanges.contains { $0.overlaps(range) } }
+        if let tagger {
+            // 学習したモデルで見分ける。前段の決まり（/ $ @ の語・覚えた見分け）はそのまま当て、「日本語」と覚えた語は英語にしない
+            let modelRanges = tagger.englishRanges(in: typed, inputStyle: inputStyle, checker: checker).filter { range in
+                !overlapsPassthrough(range) && overrides.language(of: String(typed[range])) != .japanese
+            }
+            return Self.merged(passthroughRanges + modelRanges)
+        }
         let lowercaseRanges = Self.lowercaseEnglishRanges(in: typed, inputStyle: inputStyle, checker: checker)
             .filter { !overlapsPassthrough($0) }
         let capitalizedRanges = Self.capitalizedRanges(in: typed, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)

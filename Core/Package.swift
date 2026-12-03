@@ -35,10 +35,20 @@ let targets: [Target] = [
             .product(name: "Crypto", package: "swift-crypto"),
             .product(name: "ZIPFoundation", package: "ZIPFoundation")
         ],
+        resources: [.copy("Resources/mixed_input_model.json")],
         swiftSettings: [.interoperabilityMode(.Cxx)],
         plugins: [
             .plugin(name: "GitInfoPlugin")
         ]
+    ),
+    // 英字の見分けのモデルを学習する道具（docs/mixed-input-model/plan.md）
+    .executableTarget(
+        name: "mixed-input-trainer",
+        dependencies: [
+            "Core",
+            .product(name: "KanaKanjiConverterModuleWithDefaultDictionary", package: "AzooKeyKanaKanjiConverter")
+        ],
+        swiftSettings: [.interoperabilityMode(.Cxx)]
     ),
     .testTarget(
         name: "CoreTests",
