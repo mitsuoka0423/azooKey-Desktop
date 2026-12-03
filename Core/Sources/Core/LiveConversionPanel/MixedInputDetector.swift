@@ -341,7 +341,7 @@ public enum MixedInputDetector {
                       self.checker.isEnglishWord(String(word)),
                       self.isFollowedByParticleWo(end) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
-                      !self.isSpelledByDictionaryWords(start, end) else {
+                      !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
                 }
                 // 後ろに母音が続くなら s は日本語の側に回す（commits＋ite → commit＋site）
@@ -395,15 +395,17 @@ public enum MixedInputDetector {
         /// 英単語の範囲が、辞書の語を並べた 1 つの文節としてぴったり読め、ひらがな 1 文字の付属語で終わるか
         /// （「ように＋し＋て」の site、「来＋て」の kite）。文節が分かれる並び（rebase の「レバ｜背」）や、
         /// 付属語で終わらない並び（issue の「いッ＋末」）は英語のまま。
-        /// 終わりが音節の切れ目に合っていないときは、読みの位置がずれるので調べない
-        private func isSpelledByDictionaryWords(_ start: Int, _ end: Int) -> Bool {
+        /// 終わりが音節の切れ目に合っていないときは、読みの位置がずれるので調べない。
+        /// 先頭の語が前の英単語の読みにまたがっていてもよい（merge｜site は「げし｜て」でなく「解し｜て」と読まれる）
+        private func isSpelledByDictionaryWords(_ start: Int, _ end: Int, englishRanges: [Range<Int>]) -> Bool {
             guard self.alignedPrefixes[end] else {
                 return false
             }
             let span = self.kanaLengths[start]..<self.kanaLengths[end]
             let covering = self.elementRanges.indices.filter { self.elementRanges[$0].range.overlaps(span) }
             guard let first = covering.first, let last = covering.last,
-                  self.elementRanges[first].range.lowerBound == span.lowerBound,
+                  self.elementRanges[first].range.lowerBound == span.lowerBound
+                  || self.startsInsideEnglishReading(self.elementRanges[first].range, spanStart: span.lowerBound, englishRanges: englishRanges),
                   self.elementRanges[last].range.upperBound == span.upperBound,
                   covering.allSatisfy({ self.elementRanges[$0].isDictionaryWord }) else {
                 return false
@@ -414,6 +416,14 @@ public enum MixedInputDetector {
                 return false
             }
             return Candidate.makePrefixClauseCandidate(data: words).data.count == words.count
+        }
+
+        /// 語の読みの頭が、すぐ前の英単語を日本語として読んだ読みの中にあり、英単語の後ろの読みの頭（`spanStart`）で
+        /// 語の途中に入るだけか
+        private func startsInsideEnglishReading(_ element: Range<Int>, spanStart: Int, englishRanges: [Range<Int>]) -> Bool {
+            element.lowerBound < spanStart && englishRanges.contains { range in
+                self.kanaLengths[range.lowerBound] <= element.lowerBound && spanStart == self.kanaLengths[range.upperBound]
+            }
         }
 
         /// 子音で終わる語の直後に「wo」が続くか。日本語のローマ字では子音の直後に「wo」は来ない（「gwo」「kwo」は
