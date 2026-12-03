@@ -270,7 +270,7 @@ cap,holdout,fixed	PRnoCIgamadaowaranai	PRのCIがまだ終わらない
 mix,holdout,fixed	dockerfilewokaitekarabuildsuru	dockerfileを書いてからbuildする
 
 # 改善サイクル 27
-cap	GitLabnoMRwoapprovesuru	GitLabのMRをapproveする
-cap	Redisnocachewoclearsite	Redisのcacheをclearして
-mix,cap,holdout	draftPRwoopensuru	draftPRをopenする
-mix,holdout	pull requestnoreviewerwokaeru	pull requestのreviewerを変える
+cap,fixed	GitLabnoMRwoapprovesuru	GitLabのMRをapproveする
+cap,fixed	Redisnocachewoclearsite	Redisのcacheをclearして
+mix,cap,holdout,fixed	draftPRwoopensuru	draftPRをopenする
+mix,holdout,fixed	pull requestnoreviewerwokaeru	pull requestのreviewerを変える
