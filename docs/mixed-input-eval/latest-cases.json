@@ -552,18 +552,18 @@
     "line": 86,
     "typed": "release notewokousinsita",
     "expected": "release noteを更新した",
-    "output": "release の手を更新した",
-    "exact": false,
-    "ascii": false,
-    "tags": "holdout,mix"
+    "output": "release noteを更新した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   },
   {
     "line": 87,
     "typed": "themewodark modenikaeru",
     "expected": "themeをdark modeに変える",
-    "output": "themeをdark も出に帰る",
+    "output": "themeをdark modeに帰る",
     "exact": false,
-    "ascii": false,
+    "ascii": true,
     "tags": "holdout,mix"
   },
   {
@@ -1129,6 +1129,42 @@
     "typed": "Vercelnodeploywokakuninsuru",
     "expected": "Vercelのdeployを確認する",
     "output": "Vercelのdeployを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 162,
+    "typed": "release notewokakuninsuru",
+    "expected": "release noteを確認する",
+    "output": "release noteを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 163,
+    "typed": "GitHubnoActionsgaerrordeochita",
+    "expected": "GitHubのActionsがerrorで落ちた",
+    "output": "GitHubのActionsがerrorで落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 164,
+    "typed": "reviewerniassignsite",
+    "expected": "reviewerにassignして",
+    "output": "reviewerにassignして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 165,
+    "typed": "AWSnoconsoledeloginsuru",
+    "expected": "AWSのconsoleでloginする",
+    "output": "AWSのconsoleでloginする",
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"

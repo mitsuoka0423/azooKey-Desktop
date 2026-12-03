@@ -142,5 +142,23 @@
     "expected": "codeを書く",
     "beforeOutput": "子でを書く",
     "holdout": false
+  },
+  {
+    "cycle": 12,
+    "line": 86,
+    "tags": "fixed,holdout,mix",
+    "typed": "release notewokousinsita",
+    "expected": "release noteを更新した",
+    "beforeOutput": "release の手を更新した",
+    "holdout": true
+  },
+  {
+    "cycle": 12,
+    "line": 162,
+    "tags": "fixed,mix",
+    "typed": "release notewokakuninsuru",
+    "expected": "release noteを確認する",
+    "beforeOutput": "release の手を確認する",
+    "holdout": false
   }
 ]

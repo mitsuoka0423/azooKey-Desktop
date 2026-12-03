@@ -286,5 +286,29 @@
     "detectorLines": 763,
     "minutes": 8.5,
     "tokens": 102441
+  },
+  {
+    "cycle": 12,
+    "at": "2026-12-03T19:46",
+    "verdict": "合格",
+    "picked": "空白の後ろの英単語が助詞から読まれる（release＋note が の手）",
+    "commit": "ef90c00",
+    "sentences": 130,
+    "exact": 115,
+    "ascii": 123,
+    "exactRate": 88.5,
+    "asciiRate": 94.6,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 86,
+    "trainingExact": 80,
+    "holdoutSentences": 44,
+    "holdoutExact": 35,
+    "holdoutAscii": 38,
+    "holdoutAsciiRate": 86.4,
+    "fixed": 115,
+    "detectorLines": 777,
+    "minutes": 10.2,
+    "tokens": 87047
   }
 ]
