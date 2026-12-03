@@ -207,3 +207,9 @@ cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmerge�
 cap,fixed	DockerImagewopushsuru	DockerImageをpushする
 mix,fixed	tokennoexpirewokakuninsuru	tokenのexpireを確認する
 cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
+
+# 改善サイクル 18
+cap	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
+mix	pull requestnotitlewokaeru	pull requestのtitleを変える
+cap,holdout	VSCodedeterminalwohiraku	VSCodeでterminalを開く
+mix,holdout	approvesitekaramergewomatu	approveしてからmergeを待つ
