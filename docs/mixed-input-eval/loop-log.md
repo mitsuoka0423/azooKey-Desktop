@@ -19,3 +19,4 @@
 | 12 | 空白のすぐ後ろで助詞から始まる読み（release＋note が「release の手」になる） | 合格 | 113 → 115 | 120 → 123 | 0 → 0 | 36 → 38 | ef90c00 | 新しい 4 文のうち 3 文は最初から一致（fixed 済み）。holdout の release note も直った。Jenkins＋de は外れのまま（human-decisions 済み） |
 | 13 | （直すものなし。非 holdout の英字の外れは Jenkins＋de のみで human-decisions 済み。残りは holdout か漢字の選び方） | 直すものなし | 119 → 119 | 127 → 127 | 0 → 0 | 40 → 40 | - | 新しい 4 文は最初から一致（fixed 済み） |
 | 14 | ローマ字としても読める短い英単語が、途中から始まる長い英単語の頭にすぎないとき（no＋link の noli が英単語と見つかり noliンクォになる） | 合格 | 122 → 124 | 130 → 132 | 0 → 0 | 42 → 42 | 85d9fd3 | 最初の直す材料は note（入力の先頭の note は「の手」とも読める）で直せず human-decisions に記載し、2 文足し直した。新しい 6 文のうち 3 文は最初から一致（fixed 済み） |
+| 15 | （直すものなし。非 holdout の英字の外れは Jenkins＋de と note＋ni（先頭の note）のみで human-decisions 済み。直す材料を 2 回足し直したが、4 文とも最初から一致） | 直すものなし | 131 → 131 | 139 → 139 | 0 → 0 | 43 → 43 | - | 新しい 8 文のうち 7 文は最初から一致（fixed 済み）。holdout の GitLab＋no＋CI＋ga（GitLabのCIg青地た）は外れのまま |
