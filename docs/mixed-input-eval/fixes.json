@@ -349,5 +349,41 @@
     "expected": "iCloudのbackupをoffにする",
     "beforeOutput": "iCloudのbackupwooffにする",
     "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 175,
+    "tags": "fixed,mix",
+    "typed": "notenipull requestnolinkwoharu",
+    "expected": "noteにpull requestのlinkを貼る",
+    "beforeOutput": "の手にpull requestのlinkを貼る",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 262,
+    "tags": "fixed,mix",
+    "typed": "nodenoversionwoupgradesuru",
+    "expected": "nodeのversionをupgradeする",
+    "beforeOutput": "のでのversionをupgradeする",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 318,
+    "tags": "cap,fixed,mix",
+    "typed": "notenoreviewwoPRniokuru",
+    "expected": "noteのreviewをPRに送る",
+    "beforeOutput": "の手のreviewをPRに送る",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 319,
+    "tags": "cap,fixed,mix",
+    "typed": "nodeniPRwomergesuru",
+    "expected": "nodeにPRをmergeする",
+    "beforeOutput": "のでにPRをmergeする",
+    "holdout": false
   }
 ]

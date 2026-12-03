@@ -742,5 +742,29 @@
     "detectorLines": 885,
     "minutes": 15.0,
     "tokens": 0
+  },
+  {
+    "cycle": 31,
+    "at": "2026-12-04T01:15",
+    "verdict": "合格",
+    "picked": "［規則を広げた］文の頭も助詞「の」から始まらない（note・node が の手・のでの）",
+    "commit": "26aefff",
+    "sentences": 244,
+    "exact": 226,
+    "ascii": 239,
+    "exactRate": 92.6,
+    "asciiRate": 98.0,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 155,
+    "trainingExact": 143,
+    "holdoutSentences": 89,
+    "holdoutExact": 83,
+    "holdoutAscii": 89,
+    "holdoutAsciiRate": 100.0,
+    "fixed": 224,
+    "detectorLines": 886,
+    "minutes": 8.4,
+    "tokens": 77801
   }
 ]

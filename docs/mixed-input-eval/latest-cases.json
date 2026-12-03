@@ -1218,10 +1218,10 @@
     "line": 175,
     "typed": "notenipull requestnolinkwoharu",
     "expected": "noteにpull requestのlinkを貼る",
-    "output": "の手にpull requestのlinkを貼る",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "noteにpull requestのlinkを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 176,
@@ -1785,10 +1785,10 @@
     "line": 262,
     "typed": "nodenoversionwoupgradesuru",
     "expected": "nodeのversionをupgradeする",
-    "output": "のでのversionをupgradeする",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "nodeのversionをupgradeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 263,
@@ -1824,7 +1824,7 @@
     "output": "sidebarのイコンを変える",
     "exact": false,
     "ascii": false,
-    "tags": "holdout,mix"
+    "tags": "mix"
   },
   {
     "line": 269,
@@ -1941,7 +1941,7 @@
     "output": "forksitarエポにpushする",
     "exact": false,
     "ascii": false,
-    "tags": "holdout,mix"
+    "tags": "mix"
   },
   {
     "line": 288,
@@ -2031,7 +2031,7 @@
     "output": "Linearのissueをassignする",
     "exact": true,
     "ascii": true,
-    "tags": "cap,holdout"
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 300,
@@ -2113,5 +2113,86 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 311,
+    "typed": "logwogrepsitesagasu",
+    "expected": "logをgrepして探す",
+    "output": "logをgrepして探す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 312,
+    "typed": "SwiftUInoviewwowakeru",
+    "expected": "SwiftUIのviewを分ける",
+    "output": "SwiftUIのviewを分ける",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 313,
+    "typed": "cachenokeywohenkousuru",
+    "expected": "cacheのkeyを変更する",
+    "output": "cacheのkeyを変更する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 314,
+    "typed": "CIdelintgaotiteiru",
+    "expected": "CIでlintが落ちている",
+    "output": "CIでlintが落ちている",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 315,
+    "typed": "shellnoaliaswotukuru",
+    "expected": "shellのaliasを作る",
+    "output": "shellのaliasを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 318,
+    "typed": "notenoreviewwoPRniokuru",
+    "expected": "noteのreviewをPRに送る",
+    "output": "noteのreviewをPRに送る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 319,
+    "typed": "nodeniPRwomergesuru",
+    "expected": "nodeにPRをmergeする",
+    "output": "nodeにPRをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 320,
+    "typed": "modulenoissuewotateru",
+    "expected": "moduleのissueを立てる",
+    "output": "moduleのissueを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 321,
+    "typed": "toolnoPRwomergesuru",
+    "expected": "toolのPRをmergeする",
+    "output": "toolのPRをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,holdout,mix"
   }
 ]
