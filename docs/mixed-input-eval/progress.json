@@ -574,5 +574,29 @@
     "detectorLines": 828,
     "minutes": 8.9,
     "tokens": 103654
+  },
+  {
+    "cycle": 24,
+    "at": "2026-12-03T23:34",
+    "verdict": "合格",
+    "picked": "［規則を広げた］付属語で終わる読みを助詞・助動詞に限る（page が パげ）",
+    "commit": "f7ed467",
+    "sentences": 188,
+    "exact": 173,
+    "ascii": 184,
+    "exactRate": 92.0,
+    "asciiRate": 97.9,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 123,
+    "trainingExact": 115,
+    "holdoutSentences": 65,
+    "holdoutExact": 58,
+    "holdoutAscii": 63,
+    "holdoutAsciiRate": 96.9,
+    "fixed": 173,
+    "detectorLines": 835,
+    "minutes": 9.8,
+    "tokens": 101296
   }
 ]

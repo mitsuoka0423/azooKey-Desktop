@@ -295,5 +295,23 @@
     "expected": "GitHub Actionsのworkflowが落ちた",
     "beforeOutput": "GitHub Actionsnoworkfぉwが落ちた",
     "holdout": false
+  },
+  {
+    "cycle": 24,
+    "line": 195,
+    "tags": "fixed,holdout,mix",
+    "typed": "pagewoscrollsuru",
+    "expected": "pageをscrollする",
+    "beforeOutput": "パげをscrollする",
+    "holdout": true
+  },
+  {
+    "cycle": 24,
+    "line": 228,
+    "tags": "cap,fixed",
+    "typed": "GitHubnoWikinopagewokaku",
+    "expected": "GitHubのWikiのpageを書く",
+    "beforeOutput": "GitHubのWikiのパげを書く",
+    "holdout": false
   }
 ]

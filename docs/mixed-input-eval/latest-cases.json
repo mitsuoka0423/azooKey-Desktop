@@ -1362,10 +1362,10 @@
     "line": 195,
     "typed": "pagewoscrollsuru",
     "expected": "pageをscrollする",
-    "output": "パげをscrollする",
-    "exact": false,
-    "ascii": false,
-    "tags": "holdout,mix"
+    "output": "pageをscrollする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   },
   {
     "line": 196,
@@ -1569,10 +1569,10 @@
     "line": 228,
     "typed": "GitHubnoWikinopagewokaku",
     "expected": "GitHubのWikiのpageを書く",
-    "output": "GitHubのWikiのパげを書く",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "GitHubのWikiのpageを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 229,
@@ -1654,5 +1654,41 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 244,
+    "typed": "SlackdePRnoreviewwoonegaisuru",
+    "expected": "SlackでPRのreviewをお願いする",
+    "output": "SlackでPRのreviewをお願いする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 245,
+    "typed": "reviewerwoassignsitekaraapprovesuru",
+    "expected": "reviewerをassignしてからapproveする",
+    "output": "reviewerをassignしてからapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 246,
+    "typed": "releasenotagwopushsuru",
+    "expected": "releaseのtagをpushする",
+    "output": "releaseのtagをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 247,
+    "typed": "Dockernoimagewobuildsuru",
+    "expected": "Dockerのimageをbuildする",
+    "output": "Dockerのimageをbuildする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   }
 ]
