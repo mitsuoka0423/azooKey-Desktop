@@ -274,3 +274,9 @@ cap,fixed	GitLabnoMRwoapprovesuru	GitLabのMRをapproveする
 cap,fixed	Redisnocachewoclearsite	Redisのcacheをclearして
 mix,cap,holdout,fixed	draftPRwoopensuru	draftPRをopenする
 mix,holdout,fixed	pull requestnoreviewerwokaeru	pull requestのreviewerを変える
+
+# 改善サイクル 28
+cap	TypeScriptnotypewoPRdereviewsuru	TypeScriptのtypeをPRでreviewする
+cap	Terraformnomodulewoforksuru	Terraformのmoduleをforkする
+mix,holdout	hotfixnotagwopushsuru	hotfixのtagをpushする
+cap,holdout	PRnoreviewcommentworesolvesuru	PRのreviewcommentをresolveする
