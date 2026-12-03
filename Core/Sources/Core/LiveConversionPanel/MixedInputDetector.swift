@@ -726,8 +726,7 @@ public enum MixedInputDetector {
         at start: Int,
         limit: Int,
         lowercaseRanges: [Range<Int>],
-        inputStyle: InputStyle,
-        checker: some EnglishWordChecker
+        inputStyle: InputStyle
     ) -> Range<Int>? {
         var acronymEnd = start + 1
         while acronymEnd < limit, chars[acronymEnd].isUppercase {
@@ -744,14 +743,21 @@ public enum MixedInputDetector {
               Self.isCleanRomaji(chars[acronymEnd..<particleEnd], inputStyle: inputStyle) else {
             return nil
         }
-        // 略語に小文字が 3 字以上続いて 1 つの英単語になるとき（「VSCode」）は、略語と助詞に分けない
-        let extendsToWord = ((acronymEnd + 3)...max(acronymEnd + 3, particleEnd)).contains { end in
-            end <= particleEnd && checker.isEnglishWord(String(chars[start..<end]).lowercased())
-        }
-        guard !extendsToWord else {
-            return nil
-        }
         return start..<acronymEnd
+    }
+
+    /// 略語に小文字が 3 字以上続いて 1 つの英単語になるか（「VSCode」）。なるなら、略語と助詞に分けない
+    private static func extendsToEnglishWord(in chars: [Character], acronym: Range<Int>, limit: Int, checker: some EnglishWordChecker) -> Bool {
+        var particleEnd = acronym.upperBound
+        while particleEnd < limit, chars[particleEnd].isLowercase {
+            particleEnd += 1
+        }
+        guard acronym.upperBound + 3 <= particleEnd else {
+            return false
+        }
+        return ((acronym.upperBound + 3)...particleEnd).contains { end in
+            checker.isEnglishWord(String(chars[acronym.lowerBound..<end]).lowercased())
+        }
     }
 
     private static func capitalizedWord(
@@ -765,7 +771,8 @@ public enum MixedInputDetector {
         let limit = (start..<chars.count).first { position in
             position > start && (!chars[position].isLetter || !chars[position].isASCII || lowercaseRanges.contains { $0.lowerBound == position })
         } ?? chars.count
-        if let acronym = Self.acronymBeforeParticle(in: chars, at: start, limit: limit, lowercaseRanges: lowercaseRanges, inputStyle: inputStyle, checker: checker) {
+        if let acronym = Self.acronymBeforeParticle(in: chars, at: start, limit: limit, lowercaseRanges: lowercaseRanges, inputStyle: inputStyle),
+           !Self.extendsToEnglishWord(in: chars, acronym: acronym, limit: limit, checker: checker) {
             return acronym
         }
         // 語の中の短い部分が先に小文字の英単語（「Swift」の「ft」）と見つかって切られていても、
