@@ -177,3 +177,9 @@ cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
 mix,holdout,fixed	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
 mix,fixed	pull requestnolinkwoharu	pull requestのlinkを貼る
 cap,fixed	YouTubenolinkwoharu	YouTubeのlinkを貼る
+
+# 改善サイクル 15
+cap	macOSnoupdatewokakuninsuru	macOSのupdateを確認する
+mix	conflictwokaisyousitekarapushsuru	conflictを解消してからpushする
+mix,holdout	forkwosakuseisitekarabranchwokiru	forkを作成してからbranchを切る
+cap,holdout	GitLabnoCIgaotita	GitLabのCIが落ちた
