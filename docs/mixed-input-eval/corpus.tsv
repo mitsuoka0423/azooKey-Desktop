@@ -268,3 +268,9 @@ cap,holdout,fixed	OpenAInoAPIdeembeddingwotukuru	OpenAIのAPIでembeddingを作�
 mix,holdout	sidebarnoiconwokaeru	sidebarのiconを変える
 cap,holdout,fixed	PRnoCIgamadaowaranai	PRのCIがまだ終わらない
 mix,holdout,fixed	dockerfilewokaitekarabuildsuru	dockerfileを書いてからbuildする
+
+# 改善サイクル 27
+cap	GitLabnoMRwoapprovesuru	GitLabのMRをapproveする
+cap	Redisnocachewoclearsite	Redisのcacheをclearして
+mix,cap,holdout	draftPRwoopensuru	draftPRをopenする
+mix,holdout	pull requestnoreviewerwokaeru	pull requestのreviewerを変える
