@@ -478,5 +478,29 @@
     "detectorLines": 847,
     "minutes": 7.7,
     "tokens": 90025
+  },
+  {
+    "cycle": 20,
+    "at": "2026-12-03T21:07",
+    "verdict": "合格",
+    "picked": "n で終わる長い英単語の後ろの wo（token＋wo が 都県を）",
+    "commit": "00f9646",
+    "sentences": 176,
+    "exact": 154,
+    "ascii": 163,
+    "exactRate": 87.5,
+    "asciiRate": 92.6,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 117,
+    "trainingExact": 104,
+    "holdoutSentences": 59,
+    "holdoutExact": 50,
+    "holdoutAscii": 54,
+    "holdoutAsciiRate": 91.5,
+    "fixed": 154,
+    "detectorLines": 856,
+    "minutes": 7.5,
+    "tokens": 98582
   }
 ]

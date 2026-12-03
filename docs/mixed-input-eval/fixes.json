@@ -223,5 +223,14 @@
     "expected": "PostgreSQLのindexを貼る",
     "beforeOutput": "PostgれSQLのindexを貼る",
     "holdout": false
+  },
+  {
+    "cycle": 20,
+    "line": 93,
+    "tags": "fixed,mix",
+    "typed": "tokenwokousinsuru",
+    "expected": "tokenを更新する",
+    "beforeOutput": "都県を更新する",
+    "holdout": false
   }
 ]

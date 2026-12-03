@@ -615,10 +615,10 @@
     "line": 93,
     "typed": "tokenwokousinsuru",
     "expected": "tokenを更新する",
-    "output": "都県を更新する",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "tokenを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 94,
@@ -1528,5 +1528,59 @@
     "exact": false,
     "ascii": false,
     "tags": "holdout,mix"
+  },
+  {
+    "line": 224,
+    "typed": "siteniaccesssitekaraissuewoclosesuru",
+    "expected": "siteにaccessしてからissueをcloseする",
+    "output": "シテにaccessしてからissueをcloseする",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 225,
+    "typed": "iPadnoGitHubdePRwomiru",
+    "expected": "iPadのGitHubでPRを見る",
+    "output": "iPadのGitHubでPRを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 226,
+    "typed": "GitHubnoNextJSwoupdatesuru",
+    "expected": "GitHubのNextJSをupdateする",
+    "output": "GitHubのNextJSをupdateする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 227,
+    "typed": "commitnoauthorwokakuninsuru",
+    "expected": "commitのauthorを確認する",
+    "output": "commitのauthorを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 228,
+    "typed": "GitHubnoWikinopagewokaku",
+    "expected": "GitHubのWikiのpageを書く",
+    "output": "GitHubのWikiのパげを書く",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap"
+  },
+  {
+    "line": 229,
+    "typed": "workflowgaotitanodeissuewotateta",
+    "expected": "workflowが落ちたのでissueを立てた",
+    "output": "workflowが落ちたのでissueを立てた",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   }
 ]
