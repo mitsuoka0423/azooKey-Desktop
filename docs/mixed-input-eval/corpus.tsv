@@ -282,7 +282,7 @@ mix,holdout,fixed	hotfixnotagwopushsuru	hotfixのtagをpushする
 cap,holdout,fixed	PRnoreviewcommentworesolvesuru	PRのreviewcommentをresolveする
 
 # 改善サイクル 29
-cap	Firebasenorulesworeviewsuru	Firebaseのrulesをreviewする
-cap	macOSnoVSCodedeconflictwokaiketusuru	macOSのVSCodeでconflictを解決する
+cap,fixed	Firebasenorulesworeviewsuru	Firebaseのrulesをreviewする
+cap,fixed	macOSnoVSCodedeconflictwokaiketusuru	macOSのVSCodeでconflictを解決する
 mix,holdout	forksitareponipushsuru	forkしたrepoにpushする
-cap,holdout	Dependabotnopull requestwoapprovesuru	Dependabotのpull requestをapproveする
+cap,holdout,fixed	Dependabotnopull requestwoapprovesuru	Dependabotのpull requestをapproveする
