@@ -498,10 +498,10 @@ public enum MixedInputDetector {
             return self.chars[end + 1] == "o" || self.chars[end + 1] == "i"
         }
 
-        /// 「n」で終わる長い語（5 文字以上）の直後に、助詞「を」を打つ「wo」が続くか。英単語の後ろの助詞「を」と読む
-        /// （「token＋wo」が「都県を」）。短い語（「kenwo」「honwo」）は日本語の「…んを」と区別がつかないので 5 文字から
+        /// 「n」で終わる長い語（4 文字以上）の直後に、助詞「を」を打つ「wo」が続くか。英単語の後ろの助詞「を」と読む
+        /// （「token＋wo」が「都県を」、「icon＋wo」が「遺恨を」）。短い語（「kenwo」「honwo」）は日本語の「…んを」と区別がつかないので 4 文字から
         private func isFollowedByParticleWoAfterN(_ start: Int, _ end: Int) -> Bool {
-            guard end - start >= 5, end + 1 < self.chars.count, self.chars[end - 1] == "n" else {
+            guard end - start >= 4, end + 1 < self.chars.count, self.chars[end - 1] == "n" else {
                 return false
             }
             return self.chars[end] == "w" && self.chars[end + 1] == "o"
