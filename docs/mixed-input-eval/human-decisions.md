@@ -11,3 +11,4 @@
 | 20 | `siteniaccesssitekaraissuewoclosesuru` | シテにaccessしてからissueをcloseする | siteにaccessしてからissueをcloseする | 入力の先頭の site は「して＋に」とも読めるため、規則では英語にできない（kite・note と同じ形。空白の後ろなら助詞始まりで見分けられる） | |
 | 26 | `nodenoversionwoupgradesuru` | のでのversionをupgradeする | nodeのversionをupgradeする | 入力の先頭の node は「の＋で」とも読め、後ろの no を合わせた「のでの」も日本語として自然に読めるため、規則では英語にできない（kite・note・site と同じ形。空白の後ろなら助詞始まりで見分けられる） | |
 | 29 | `codenonotewoPRnikaku` | 子でのの手をPRに書く | codeのnoteをPRに書く | 入力の先頭の code は「子で」とも読め、後ろの no を合わせた「子での」も日本語として自然に読めるため、規則では英語にできない（node・note・site と同じ形。「code＋wo」は「でを」が日本語にならないので直せたが、「での」は日本語にある） | |
+| 30 | `tokenganakunattanodelogoutsuru` | 都県がなくなったnodelogoutする | tokenがなくなったのでlogoutする | 入力の先頭の token は「と＋けん」とも読め、後ろの ga を合わせた「都県が」も日本語として自然に読めるため、規則では英語にできない（code・node・note と同じ形。「のので」の node も、直前の「なくなった」と合わせて日本語に読める） | |
