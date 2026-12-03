@@ -424,3 +424,9 @@ mix,fixed	reviewerniapprovewomorattemergesuru	reviewerにapproveをもらってm
 cap,holdout	Notionnopagewosharesuru	Notionのpageをshareする
 mix,holdout,fixed	bugwoissuenikiroku	bugをissueに記録
 ja,holdout,fixed	sinkansennnoseki	新幹線の席
+
+# 改善サイクル 37
+cap,mix	GitHub Actionsnoworkflowgasippaisita	GitHub Actionsのworkflowが失敗した
+mix	tagwopushsitereleasewopublishsuru	tagをpushしてreleaseをpublishする
+mix,holdout	mergesitabranchwodeletesuru	mergeしたbranchをdeleteする
+ja,holdout	hisasiburiniuminiiku	久しぶりに海に行く
