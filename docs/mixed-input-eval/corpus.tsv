@@ -153,7 +153,7 @@ mix,holdout,fixed	pull requestnodescriptionwokaku	pull requestのdescriptionを�
 cap,holdout	iOSnobuildwotoosu	iOSのbuildを通す
 
 # 改善サイクル 11
-mix	main branchniconflictgaarimasu	main branchにconflictがあります
+mix,fixed	main branchniconflictgaarimasu	main branchにconflictがあります
 cap	Jenkinsdebuildwokaisisuru	Jenkinsでbuildを開始する
-mix,holdout	commitwoamendsitekarapushsuru	commitをamendしてからpushする
-cap,holdout	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
+mix,holdout,fixed	commitwoamendsitekarapushsuru	commitをamendしてからpushする
+cap,holdout,fixed	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
