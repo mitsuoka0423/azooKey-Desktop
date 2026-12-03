@@ -139,3 +139,9 @@ mix,fixed	review commentworesolvesuru	review commentをresolveする
 cap,fixed	GitHubnoreleasewopublishsuru	GitHubのreleaseをpublishする
 mix,holdout,fixed	forkwosyncsuru	forkをsyncする
 cap,holdout,fixed	Slacknothreadnireplysuru	Slackのthreadにreplyする
+
+# 改善サイクル 9
+mix	approvewomorattekaramergesuru	approveをもらってからmergeする
+cap	GitHubdetagwopushsuru	GitHubでtagをpushする
+mix,holdout	workflownologwodownloadsuru	workflowのlogをdownloadする
+cap,holdout	PRnodiffgaookii	PRのdiffが大きい
