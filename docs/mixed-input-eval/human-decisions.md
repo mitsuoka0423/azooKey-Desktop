@@ -14,3 +14,4 @@
 | 30 | `tokenganakunattanodelogoutsuru` | 都県がなくなったnodelogoutする | tokenがなくなったのでlogoutする | 入力の先頭の token は「と＋けん」とも読め、後ろの ga を合わせた「都県が」も日本語として自然に読めるため、規則では英語にできない（code・node・note と同じ形。「のので」の node も、直前の「なくなった」と合わせて日本語に読める） | |
 | 34 | `sidebarnoiconwokaeru` | sidebarのイコンを変える | sidebarのiconを変える | 「icon＋wo」は「遺恨を」とも読め、「rain＋wo」（ラインを）と同じ形。33 回目に「n で終わる 4 文字の語＋を」を英語にしたら「ラインを引く」が rain を引く になって取り消した。ほかに見分ける手がかりがない | |
 | 34 | `forksitareponipushsuru` | forkしたれぽにpushする | forkしたrepoにpushする | 「sita＋repo」は「したれぽ」と日本語として読み切れ、sitar を切る規則は「test＋o」の確認（末尾の子音）を壊す。repo の前の「sita」と「sitar」のどちらが日本語かは、規則では決められない | |
+| 37 | `Slacknochannelwopinsuru` | Slackのchannelをピンする | Slackのchannelをpinする | 「pin＋suru」は「ピンする」とも読め、「pin＋wo」（ピンを抜く。ja・例文あり）と同じ形。pin を英単語にすると「ピンを抜く」が pinを抜く になる。ほかに見分ける手がかりがない | |
