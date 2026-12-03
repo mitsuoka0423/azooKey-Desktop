@@ -118,7 +118,7 @@ ls -lh azooKeyMac/Resources/zenz-v3.1-small-gguf/ggml-model-Q5_K_M.gguf
 ./install.sh
 ```
 
-`install.sh`は`sudo`で`/Library/Input Methods`にインストールします（`.pkg`はホームの`~/Library/Input Methods`です）。`sudo`を使わずにホームへ入れ直す場合は`Tools/dev_install_user.sh`を使ってください。どちらも、その後に上記の「リリース版インストール」の手順（ログアウト→入力ソース追加）を行ってください。両方の場所に残っているとどちらが使われるか定まらないので、片方だけにしてください。
+`install.sh`は`sudo`を使わずに、ホームの`~/Library/Input Methods`にインストールします（`.pkg`と同じ場所です）。初めて入れたときは、上記の「リリース版インストール」の手順（ログアウト→入力ソース追加）を行ってください。`/Library/Input Methods`に同じアプリが残っているとどちらが使われるか定まらないので、`install.sh`は止まります。表示されるとおり`sudo rm -rf '/Library/Input Methods/azooKeyMac.app'`で消してから実行してください。`Tools/dev_install_user.sh`は`install.sh`を呼ぶだけです。
 
 開発中はazooKeyのプロセスをkillすることで最新版を反映することが出来ます。また、必要に応じて入力ソースからazooKeyを削除して再度追加する、macOSからログアウトして再ログインするなど、リセットが必要になる場合があります。
 
