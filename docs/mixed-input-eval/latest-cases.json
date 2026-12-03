@@ -609,7 +609,7 @@
     "output": "Reactでcomponentを作る",
     "exact": true,
     "ascii": true,
-    "tags": "cap"
+    "tags": "cap,fixed"
   },
   {
     "line": 93,
@@ -636,7 +636,7 @@
     "output": "mergeしてからreleaseする",
     "exact": true,
     "ascii": true,
-    "tags": "mix"
+    "tags": "fixed,mix"
   },
   {
     "line": 96,
@@ -654,7 +654,7 @@
     "output": "commentを消して",
     "exact": true,
     "ascii": true,
-    "tags": "holdout,mix"
+    "tags": "fixed,holdout,mix"
   },
   {
     "line": 98,
@@ -663,7 +663,7 @@
     "output": "Pythonでscriptを書く",
     "exact": true,
     "ascii": true,
-    "tags": "cap,holdout"
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 99,
@@ -672,7 +672,7 @@
     "output": "昨日は友達と映画を見た",
     "exact": true,
     "ascii": true,
-    "tags": "ja"
+    "tags": "fixed,ja"
   },
   {
     "line": 100,
@@ -681,7 +681,7 @@
     "output": "tabを閉じる",
     "exact": true,
     "ascii": true,
-    "tags": "mix"
+    "tags": "fixed,mix"
   },
   {
     "line": 101,
@@ -690,7 +690,7 @@
     "output": "databaseのindexを作る",
     "exact": true,
     "ascii": true,
-    "tags": "holdout,mix"
+    "tags": "fixed,holdout,mix"
   },
   {
     "line": 102,
@@ -699,7 +699,7 @@
     "output": "Gitのhistoryを見る",
     "exact": true,
     "ascii": true,
-    "tags": "cap,holdout"
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 103,
@@ -708,7 +708,7 @@
     "output": "loginに失敗した",
     "exact": true,
     "ascii": true,
-    "tags": "mix"
+    "tags": "fixed,mix"
   },
   {
     "line": 104,
@@ -717,7 +717,7 @@
     "output": "Notionでメモを取る",
     "exact": true,
     "ascii": true,
-    "tags": "cap"
+    "tags": "cap,fixed"
   },
   {
     "line": 105,
@@ -726,7 +726,7 @@
     "output": "queueにjobを入れる",
     "exact": true,
     "ascii": true,
-    "tags": "holdout,mix"
+    "tags": "fixed,holdout,mix"
   },
   {
     "line": 106,
@@ -735,6 +735,186 @@
     "output": "来週の予定を確認して",
     "exact": true,
     "ascii": true,
-    "tags": "holdout,ja"
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 109,
+    "typed": "issuenilabelwotukeru",
+    "expected": "issueにlabelを付ける",
+    "output": "issueにlabelをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 110,
+    "typed": "conflictwokaiketusitekarapushsuru",
+    "expected": "conflictを解決してからpushする",
+    "output": "conflictを解決してからpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 111,
+    "typed": "squash mergesite",
+    "expected": "squash mergeして",
+    "output": "squash mergeして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 112,
+    "typed": "GitHub Actionsnoworkflowgaotita",
+    "expected": "GitHub Actionsのworkflowが落ちた",
+    "output": "GitHub Actionsnoworkfぉwが落ちた",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 113,
+    "typed": "stashsitekarabranchwokirikaeru",
+    "expected": "stashしてからbranchを切り替える",
+    "output": "stashしてからbranchを切り替える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 114,
+    "typed": "diffwomitekaraapprovesuru",
+    "expected": "diffを見てからapproveする",
+    "output": "diffを見てからapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 115,
+    "typed": "PRnireviewerwoassignsuru",
+    "expected": "PRにreviewerをassignする",
+    "output": "PRにreviewerをassignする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 116,
+    "typed": "CIgatoottaramergesimasu",
+    "expected": "CIが通ったらmergeします",
+    "output": "CIg後おったらmergeします",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 117,
+    "typed": "READMEnibadgewotukeru",
+    "expected": "READMEにbadgeを付ける",
+    "output": "READMEにbadgeをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap"
+  },
+  {
+    "line": 118,
+    "typed": "Dependabotnoalertwokakuninsuru",
+    "expected": "Dependabotのalertを確認する",
+    "output": "Dependあbotのalertを確認する",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 119,
+    "typed": "releasenotagwoutu",
+    "expected": "releaseのtagを打つ",
+    "output": "releaseのtagを打つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 120,
+    "typed": "gh pr createdePRwotukuru",
+    "expected": "gh pr createでPRを作る",
+    "output": "gh pr createでPRを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,prefix"
+  },
+  {
+    "line": 121,
+    "typed": "forksitekaraclonesita",
+    "expected": "forkしてからcloneした",
+    "output": "forkしてからcloneした",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 122,
+    "typed": "milestonewosetteisita",
+    "expected": "milestoneを設定した",
+    "output": "milestoneを設定した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 123,
+    "typed": "Copilotnisuggestionwomoratta",
+    "expected": "Copilotにsuggestionをもらった",
+    "output": "Copilotにsuggestionをもらった",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 124,
+    "typed": "rebasesitekaraforce pushsuru",
+    "expected": "rebaseしてからforce pushする",
+    "output": "rebaseしてからforce pushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 126,
+    "typed": "reviewnocommentnireplysuru",
+    "expected": "reviewのcommentにreplyする",
+    "output": "reviewのcommentにreplyする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 127,
+    "typed": "Draft PRwoReadynisuru",
+    "expected": "Draft PRをReadyにする",
+    "output": "Draft PRをReadyにする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 128,
+    "typed": "pull requestnotitlewohensyuusuru",
+    "expected": "pull requestのtitleを編集する",
+    "output": "pull requestのtitleを編集する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 129,
+    "typed": "konotikettohamoutojirareta",
+    "expected": "このチケットはもう閉じられた",
+    "output": "このチケットはもう閉じられた",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
   }
 ]

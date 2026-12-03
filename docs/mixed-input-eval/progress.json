@@ -118,5 +118,29 @@
     "detectorLines": 678,
     "minutes": 4.4,
     "tokens": 96709
+  },
+  {
+    "cycle": 5,
+    "at": "2026-12-03T18:34",
+    "verdict": "合格",
+    "picked": "直前の英単語にまたがる付属語（squash merge＋site が変換されない）",
+    "commit": "4c00a10",
+    "sentences": 102,
+    "exact": 84,
+    "ascii": 88,
+    "exactRate": 82.4,
+    "asciiRate": 86.3,
+    "jaSentences": 26,
+    "jaFalseEnglish": 2,
+    "trainingSentences": 72,
+    "trainingExact": 62,
+    "holdoutSentences": 30,
+    "holdoutExact": 22,
+    "holdoutAscii": 23,
+    "holdoutAsciiRate": 76.7,
+    "fixed": 84,
+    "detectorLines": 688,
+    "minutes": 6.8,
+    "tokens": 107867
   }
 ]
