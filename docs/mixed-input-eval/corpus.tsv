@@ -205,7 +205,7 @@ cap,holdout	GitHubnoPRnilabelwotukeru	GitHubのPRにlabelを付ける
 cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmergeする
 
 # 改善サイクル 17
-cap	DockerImagewopushsuru	DockerImageをpushする
+cap,fixed	DockerImagewopushsuru	DockerImageをpushする
 mix	tokennoexpirewokakuninsuru	tokenのexpireを確認する
-cap,holdout	Notionnoissuewokyouyuusuru	Notionのissueを共有する
-mix,holdout	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
+cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
+mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
