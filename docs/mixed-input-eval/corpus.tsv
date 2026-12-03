@@ -382,7 +382,7 @@ mix,holdout,fixed	patchnoversionwotagnisuru	patchのversionをtagにする
 # 改善サイクル 34（直す材料を足し直した 2 回目）
 cap,mix,fixed	macOSnoiTermdebuildwoyarinaosu	macOSのiTermでbuildをやり直す
 mix,cap,fixed	forknoreleasebranchwosakuseisitekaraPRwoageru	forkのreleasebranchを作成してからPRを上げる
-cap,mix,holdout	Slacknochannelwopinsuru	Slackのchannelをpinする
+cap,mix	Slacknochannelwopinsuru	Slackのchannelをpinする
 cap,mix,holdout,fixed	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
 
 # 改善サイクル 35
@@ -419,3 +419,8 @@ cap,mix,fixed	ReactnohookwoPRdenaosu	ReactのhookをPRで直す
 # 改善サイクル 36（直す材料を足し直した 2 回目）
 cap,mix,fixed	iOSnoappwobuildsiteCIgapasssurukakakuninsuru	iOSのappをbuildしてCIがpassするか確認する
 mix,fixed	reviewerniapprovewomorattemergesuru	reviewerにapproveをもらってmergeする
+
+# holdout の入れ替え（4 回目、2026-12-04、36 回目のあと）
+cap,holdout	Notionnopagewosharesuru	Notionのpageをshareする
+mix,holdout,fixed	bugwoissuenikiroku	bugをissueに記録
+ja,holdout	sinkansennoseki	新幹線の席
