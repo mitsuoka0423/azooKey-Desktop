@@ -45,7 +45,7 @@ mix,fixed	buildgasippaisita	buildが失敗した
 mix,fixed	errorgadeta	errorが出た
 mix	serverniaccesssuru	serverにaccessする
 mix,fixed	main branchnimergesuru	main branchにmergeする
-mix	kyouhagoogledekensaku	今日はgoogleで検索
+mix,fixed	kyouhagoogledekensaku	今日はgoogleで検索
 mix,fixed	asitanomeetingwotuika	明日のmeetingを追加
 mix,fixed	configwokousinsuru	configを更新する
 mix	codewokaku	codeを書く
@@ -93,6 +93,6 @@ cap	Reactdecomponentwotukuru	Reactでcomponentを作る
 mix,holdout	tokenwokousinsuru	tokenを更新する
 cap,holdout	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
 mix	mergesitekarareleasesuru	mergeしてからreleaseする
-cap	GoogledeAPIwosagasu	GoogleでAPIを探す
+cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
 mix,holdout	commentwokesite	commentを消して
 cap,holdout	Pythondescriptwokaku	Pythonでscriptを書く

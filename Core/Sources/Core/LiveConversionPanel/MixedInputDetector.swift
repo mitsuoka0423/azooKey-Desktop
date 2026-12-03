@@ -492,10 +492,25 @@ public enum MixedInputDetector {
                checker.isEnglishWord(String(chars[range.lowerBound..<(range.upperBound - 1)])) {
                 range = range.lowerBound..<(range.upperBound - 1)
             }
+            // 「googled＋e」より「google＋de」：語の最後の d と、後ろの e で「で」になるときは d を日本語の側に回す
+            if let trimmed = Self.trimmingParticleDe(range, in: chars, checker: checker) {
+                range = trimmed
+            }
             found.append(range)
             segmentStart = range.upperBound
         }
         return found
+    }
+
+    /// 英単語の最後の d と、すぐ後ろの e が「で」になるなら、d を除いた範囲。d を除いても英単語として認められるときだけ
+    private static func trimmingParticleDe(_ range: Range<Int>, in chars: [Character], checker: some EnglishWordChecker) -> Range<Int>? {
+        guard range.count > 3,
+              chars[range.upperBound - 1] == "d",
+              range.upperBound < chars.count, chars[range.upperBound] == "e" else {
+            return nil
+        }
+        let trimmed = range.lowerBound..<(range.upperBound - 1)
+        return checker.isEnglishWord(String(chars[trimmed]).lowercased()) ? trimmed : nil
     }
 
     /// ローマ字として読めずに英字が残り、もう読み直されない位置（その時点までの入力の長さ - 1）。
@@ -565,7 +580,8 @@ public enum MixedInputDetector {
         // 英単語として認められる最も長い部分（「Stacked」）
         for end in stride(from: min(limit, start + Self.maxWordLength), through: start + 2, by: -1)
         where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
-            return start..<end
+            let range = start..<end
+            return Self.trimmingParticleDe(range, in: chars, checker: checker) ?? range
         }
         // 大文字が続く間（「PR」）と、そのあとの小文字のうち、後ろがローマ字としてきれいに読めるところまで（「GitHub」）
         var upper = start + 1
