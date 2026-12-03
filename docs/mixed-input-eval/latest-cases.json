@@ -1690,5 +1690,41 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 250,
+    "typed": "LaTeXderonbunwokaku",
+    "expected": "LaTeXで論文を書く",
+    "output": "LaTeXで論文を書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 251,
+    "typed": "mergequeuenipull requestwoireru",
+    "expected": "mergequeueにpull requestを入れる",
+    "output": "mergequeueにpull requestを入れる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 252,
+    "typed": "Actionsnosecretwokousinsuru",
+    "expected": "Actionsのsecretを更新する",
+    "output": "Actionsのsecretを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 253,
+    "typed": "branchnoprefixwokimeru",
+    "expected": "branchのprefixを決める",
+    "output": "branchのprefixを決める",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   }
 ]

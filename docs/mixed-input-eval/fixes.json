@@ -313,5 +313,14 @@
     "expected": "GitHubのWikiのpageを書く",
     "beforeOutput": "GitHubのWikiのパげを書く",
     "holdout": false
+  },
+  {
+    "cycle": 25,
+    "line": 251,
+    "tags": "fixed,mix",
+    "typed": "mergequeuenipull requestwoireru",
+    "expected": "mergequeueにpull requestを入れる",
+    "beforeOutput": "mergequeueにpull requestをireる",
+    "holdout": false
   }
 ]

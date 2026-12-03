@@ -598,5 +598,29 @@
     "detectorLines": 835,
     "minutes": 9.8,
     "tokens": 101296
+  },
+  {
+    "cycle": 25,
+    "at": "2026-12-03T23:46",
+    "verdict": "合格",
+    "picked": "［個別の規則・理由あり］英単語の終わりがひらがなの語の途中（request＋wo＋ireru）",
+    "commit": "8c69a7a",
+    "sentences": 192,
+    "exact": 177,
+    "ascii": 188,
+    "exactRate": 92.2,
+    "asciiRate": 97.9,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 125,
+    "trainingExact": 117,
+    "holdoutSentences": 67,
+    "holdoutExact": 60,
+    "holdoutAscii": 65,
+    "holdoutAsciiRate": 97.0,
+    "fixed": 177,
+    "detectorLines": 852,
+    "minutes": 9.2,
+    "tokens": 106676
   }
 ]
