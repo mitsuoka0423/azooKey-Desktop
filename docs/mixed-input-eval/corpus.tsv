@@ -92,3 +92,7 @@ mix,fixed	bugwonaosite	bugを直して
 cap	Reactdecomponentwotukuru	Reactでcomponentを作る
 mix,holdout	tokenwokousinsuru	tokenを更新する
 cap,holdout	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
+mix	mergesitekarareleasesuru	mergeしてからreleaseする
+cap	GoogledeAPIwosagasu	GoogleでAPIを探す
+mix,holdout	commentwokesite	commentを消して
+cap,holdout	Pythondescriptwokaku	Pythonでscriptを書く
