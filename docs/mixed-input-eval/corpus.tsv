@@ -209,7 +209,7 @@ mix,fixed	tokennoexpirewokakuninsuru	tokenのexpireを確認する
 cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
 
 # 改善サイクル 18
-cap	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
-mix	pull requestnotitlewokaeru	pull requestのtitleを変える
+cap,fixed	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
+mix,fixed	pull requestnotitlewokaeru	pull requestのtitleを変える
 cap,holdout	VSCodedeterminalwohiraku	VSCodeでterminalを開く
-mix,holdout	approvesitekaramergewomatu	approveしてからmergeを待つ
+mix,holdout,fixed	approvesitekaramergewomatu	approveしてからmergeを待つ
