@@ -1,0 +1,74 @@
+# 日本語と英語の混在入力の答え合わせの例文
+#
+# 1 行に「タグ<TAB>打つキー<TAB>正解の文」を書く。# で始まる行と空行は読み飛ばす。
+# - 打つキーの半角空白は Shift+Space（空白をそのまま入れる）として打つ
+# - タグはカンマ区切り
+#   - ja：日本語だけの文。英字が 1 文字でも出たら「英語と誤った」として数える
+#   - mix：小文字の英単語を含む文
+#   - cap：大文字で始まる語を含む文
+#   - prefix：/ $ @ で始まる語を含む文
+#   - fixed：今の実装で正解と一致していて、壊してはいけない文。一致しなくなったらテストを落とす
+#     （直して一致するようになった文には fixed を足す）
+# - 正解の文の漢字の選び方はエンジン（Zenzai なし）次第なので、英字の部分だけの一致（英字一致）も別に数える
+
+# 日本語だけの文
+ja,fixed	watasihagakuseidesu	私は学生です
+ja,fixed	kyouhaiitenkidesune	今日はいい天気ですね
+ja,fixed	kokonikitekudasai	ここに来てください
+ja,fixed	sakewonomu	酒を飲む
+ja,fixed	tomatowokau	トマトを買う
+ja,fixed	kodomonotamenisiteageru	子供のためにしてあげる
+ja,fixed	nanisiteruno	何してるの
+ja,fixed	waribikiritu	割引率
+ja,fixed	asitanokaiginisankasimasu	明日の会議に参加します
+ja,fixed	konohonnhaomosiroi	この本は面白い
+ja,fixed	kanojohatenisugajouzudesu	彼女はテニスが上手です
+ja,fixed	sinkansendetoukyouniiku	新幹線で東京に行く
+ja,fixed	mainitiko-hi-wonomu	毎日コーヒーを飲む
+ja	sumimasenngamousukosimattekudasai	すみませんがもう少し待ってください
+ja,fixed	komanndohaninninodhirekutoridejikkoudekiruyounisite	コマンドは任意のディレクトリで実行できるようにして
+ja,fixed	notti	のっち
+ja	kitesimatta	来てしまった
+ja	sitenotennkennwosuru	支店の点検をする
+ja,fixed	ninnsikinomokuhyou	認識の目標
+
+# 小文字の英単語を含む文
+mix,fixed	commitsite	commitして
+mix,fixed	asitanokaigidehabranchwokittekaracommitsitereviewwoonegaisimasu	明日の会議ではbranchを切ってからcommitしてreviewをお願いします
+mix,fixed	sonofilewoeditsite	そのfileをeditして
+mix,fixed	rebasesuru	rebaseする
+mix,fixed	konotoolwodeploysuru	このtoolをdeployする
+mix,fixed	testwokaitekudasai	testを書いてください
+mix,fixed	buildgasippaisita	buildが失敗した
+mix,fixed	errorgadeta	errorが出た
+mix	serverniaccesssuru	serverにaccessする
+mix,fixed	main branchnimergesuru	main branchにmergeする
+mix	kyouhagoogledekensaku	今日はgoogleで検索
+mix,fixed	asitanomeetingwotuika	明日のmeetingを追加
+mix	configwokousinsuru	configを更新する
+mix	codewokaku	codeを書く
+mix	nodewokidousuru	nodeを起動する
+mix,fixed	pull requestwotukuru	pull requestを作る
+mix,fixed	issuewotateru	issueを立てる
+mix,fixed	reviewwoonegaisimasu	reviewをお願いします
+mix,fixed	logwomiru	logを見る
+mix,fixed	versionwoageru	versionを上げる
+mix,fixed	databasenimigrationwokakeru	databaseにmigrationをかける
+mix,fixed	cachewoclearsite	cacheをclearして
+mix	terminaldecommandwojikkousuru	terminalでcommandを実行する
+mix,fixed	responsegaosoi	responseが遅い
+
+# 大文字で始まる語を含む文
+cap,fixed	PRwoStacked PRnisite	PRをStacked PRにして
+cap,fixed	korehaGitHubnopull requestdesu	これはGitHubのpull requestです
+cap,fixed	Slackdesoudansuru	Slackで相談する
+cap,fixed	macOSnoIMEwotukuru	macOSのIMEを作る
+cap	iPhonedetesutosuru	iPhoneでテストする
+cap	Swiftdekaku	Swiftで書く
+cap	AWSnoS3niupload suru	AWSのS3にupload する
+
+# / $ @ で始まる語を含む文
+prefix,fixed	/review	/review
+prefix,fixed	@src/app.ts womite	@src/app.ts を見て
+prefix,fixed	$skill wotukau	$skill を使う
+prefix,fixed	kore /review site	これ /review して
