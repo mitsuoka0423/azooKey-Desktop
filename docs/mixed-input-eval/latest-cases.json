@@ -2779,5 +2779,86 @@
     "exact": false,
     "ascii": true,
     "tags": "ja"
+  },
+  {
+    "line": 409,
+    "typed": "GitHubnoissue templatewokaeru",
+    "expected": "GitHubのissue templateを変える",
+    "output": "GitHubのissue templateを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 410,
+    "typed": "VSCodenoextensionwoinstallsuru",
+    "expected": "VSCodeのextensionをinstallする",
+    "output": "VSCodeのextensionをinstallする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 411,
+    "typed": "rebasesitabranchwoforce pushsuru",
+    "expected": "rebaseしたbranchをforce pushする",
+    "output": "rebase下branchをforce pushする",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 412,
+    "typed": "reviewgaowattaPRwomergesuru",
+    "expected": "reviewが終わったPRをmergeする",
+    "output": "reviewが終わったPRをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 413,
+    "typed": "pinwonuku",
+    "expected": "ピンを抜く",
+    "output": "ピンを貫く",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 416,
+    "typed": "maintainernireviewwoiraisuru",
+    "expected": "maintainerにreviewを依頼する",
+    "output": "maintainerにreviewを依頼する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 417,
+    "typed": "ReactnohookwoPRdenaosu",
+    "expected": "ReactのhookをPRで直す",
+    "output": "ReactのhookをPRで直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 420,
+    "typed": "iOSnoappwobuildsiteCIgapasssurukakakuninsuru",
+    "expected": "iOSのappをbuildしてCIがpassするか確認する",
+    "output": "iOSのappをbuildしてCIがpassするか確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 421,
+    "typed": "reviewerniapprovewomorattemergesuru",
+    "expected": "reviewerにapproveをもらってmergeする",
+    "output": "reviewerにapproveをもらってmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   }
 ]

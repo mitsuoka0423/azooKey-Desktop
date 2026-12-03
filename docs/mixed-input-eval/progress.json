@@ -862,5 +862,29 @@
     "detectorLines": 921,
     "minutes": 19.6,
     "tokens": 109720
+  },
+  {
+    "cycle": 36,
+    "at": "2026-12-04T02:58",
+    "verdict": "直すものなし",
+    "picked": "（直す材料の外れは人の判断待ちの 5 件だけ）",
+    "commit": "",
+    "sentences": 318,
+    "exact": 281,
+    "ascii": 312,
+    "exactRate": 88.4,
+    "asciiRate": 98.1,
+    "jaSentences": 65,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 215,
+    "trainingExact": 188,
+    "holdoutSentences": 103,
+    "holdoutExact": 93,
+    "holdoutAscii": 102,
+    "holdoutAsciiRate": 99.0,
+    "fixed": 281,
+    "detectorLines": 921,
+    "minutes": 16.0,
+    "tokens": 0
   }
 ]
