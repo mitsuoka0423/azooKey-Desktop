@@ -470,6 +470,22 @@ public enum MixedInputDetector {
                 return false
             }
             return KanaNaturalness.isUnnatural(MixedInputDetector.convert(self.chars[start..<upper], inputStyle: self.inputStyle))
+                || self.isFollowedByNonRomajiConsonants(end)
+        }
+
+        /// 英単語の候補のすぐ後ろに、母音を足しても日本語のローマ字にならない子音が 2 つ続くか（「main＋br」の br）。
+        /// 日本語の音節はこの並びでは始まらないので、後ろは別の英単語の頭と読み、候補で切る（「main＋branch」）
+        private func isFollowedByNonRomajiConsonants(_ end: Int) -> Bool {
+            guard end + 1 < self.chars.count else {
+                return false
+            }
+            let tail = self.chars[end...(end + 1)]
+            guard tail.allSatisfy({ $0.isLowercase && $0.isASCII && !"aiueo".contains($0) }) else {
+                return false
+            }
+            return !"aiueo".contains { vowel in
+                MixedInputDetector.isCleanRomaji(tail + [vowel], inputStyle: self.inputStyle)
+            }
         }
 
         /// 「n」で終わる長めの語の直後に、助詞「の」「に」を打つ「no」「ni」が続くか。日本語のローマ字では「nn」のあとに母音が

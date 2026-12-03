@@ -218,7 +218,7 @@ mix,holdout,fixed	approvesitekaramergewomatu	approveしてからmergeを待つ
 mix,fixed	npmnopackagewoinstallsuru	npmのpackageをinstallする
 cap,fixed	PostgreSQLnoindexwoharu	PostgreSQLのindexを貼る
 cap,holdout,fixed	Reactnocomponentwokaku	Reactのcomponentを書く
-mix	mainbranchnomergewomatu	mainbranchのmergeを待つ
+mix,fixed	mainbranchnomergewomatu	mainbranchのmergeを待つ
 
 # 改善サイクル 20
 mix	siteniaccesssitekaraissuewoclosesuru	siteにaccessしてからissueをcloseする
