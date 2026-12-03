@@ -294,7 +294,15 @@ mix	tokenganakunattanodelogoutsuru	tokenがなくなったのでlogoutする
 cap,fixed	iCloudnobackupwooffnisuru	iCloudのbackupをoffにする
 
 # 改善サイクル 30
-cap	ChatGPTdePRnodescriptionwokaku	ChatGPTでPRのdescriptionを書く
-mix	workflowdetaskworetrysuru	workflowでtaskをretryする
+cap,fixed	ChatGPTdePRnodescriptionwokaku	ChatGPTでPRのdescriptionを書く
+mix,fixed	workflowdetaskworetrysuru	workflowでtaskをretryする
 cap,holdout	Linearnoissuewoassignsuru	Linearのissueをassignする
 cap,mix,holdout	mergesitaPRnotitlewokaeru	mergeしたPRのtitleを変える
+mix,fixed	sessionnitokenwoiretekudasai	sessionにtokenを入れてください
+cap,mix,fixed	merge commitwoPRniireru	merge commitをPRに入れる
+cap,holdout,fixed	GitHubnoUIdeSHAwokopi-suru	GitHubのUIでSHAをコピーする
+cap,mix,holdout,fixed	repositorynoURLwoPRniharu	repositoryのURLをPRに貼る
+mix,fixed	rubynogemwoupdatesuru	rubyのgemをupdateする
+cap,mix,fixed	nginxnoconfigwoPRdereviewsuru	nginxのconfigをPRでreviewする
+cap,mix,holdout,fixed	monorepodeCIwoyarinaosu	monorepoでCIをやり直す
+cap,mix,holdout,fixed	sandboxnoPRwoclosesuru	sandboxのPRをcloseする
