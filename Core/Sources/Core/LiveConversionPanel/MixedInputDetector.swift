@@ -345,9 +345,9 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      self.isFollowedByParticleWo(end) || !self.isCoveredByDictionaryWord(start, end),
+                      self.isFollowedByParticleWo(end) || self.endsWithDeBeforeWo(start, end) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
-                      !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
+                      self.endsWithDeBeforeWo(start, end) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
                 }
                 // 後ろに母音が続くなら s は日本語の側に回す（commits＋ite → commit＋site）
@@ -450,6 +450,15 @@ public enum MixedInputDetector {
                 return false
             }
             return self.chars[end] == "w" && self.chars[end + 1] == "o"
+        }
+
+        /// 「で」で終わる語の直後に「wo」が続くか。助詞「で」のすぐ後ろに「を」は来ない（「でを」とは言わない）ので、
+        /// 「で」で終わる語は日本語の「…で」ではなく、英単語（「code＋wo」が「子でを」、「node＋wo」が「のでを」）と読む
+        private func endsWithDeBeforeWo(_ start: Int, _ end: Int) -> Bool {
+            guard end - start >= 3, end + 1 < self.chars.count else {
+                return false
+            }
+            return self.chars[end - 2] == "d" && self.chars[end - 1] == "e" && self.chars[end] == "w" && self.chars[end + 1] == "o"
         }
 
         private func isCoveredByDictionaryWord(_ start: Int, _ end: Int) -> Bool {

@@ -48,7 +48,7 @@ mix,fixed	main branchnimergesuru	main branchにmergeする
 mix,fixed	kyouhagoogledekensaku	今日はgoogleで検索
 mix,fixed	asitanomeetingwotuika	明日のmeetingを追加
 mix,fixed	configwokousinsuru	configを更新する
-mix	codewokaku	codeを書く
+mix,fixed	codewokaku	codeを書く
 mix	nodewokidousuru	nodeを起動する
 mix,fixed	pull requestwotukuru	pull requestを作る
 mix,fixed	issuewotateru	issueを立てる
