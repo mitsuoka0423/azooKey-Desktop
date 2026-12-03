@@ -54,7 +54,49 @@ public struct MixedInputTagger: Sendable {
     /// 文字ごとの印（`true` が英語）
     public func labels(for typed: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [Bool] {
         let features = MixedInputFeatures.extract(typed, inputStyle: inputStyle, checker: checker)
-        return Self.viterbi(features: features, model: self.model, margin: self.margin)
+        let labels = Self.viterbi(features: features, model: self.model, margin: self.margin)
+        return Self.snapToWords(labels, typed: typed, checker: checker)
+    }
+
+    /// モデルの印を英単語の範囲にそろえる。モデルは 1 文字ずつ印を付けるので、英単語の途中で日本語に切り替わる
+    /// ことがある（「retry」の re だけ日本語で「れtry」）。英単語と認められる範囲の半分以上が英語なら、範囲の頭から
+    /// 範囲の中の最後の英語の印までを英語にし（頭の欠けと途中の穴を埋める）、
+    /// どの英単語の範囲にも入らない小文字の英語の印は日本語に戻す。長い範囲から先にそろえる
+    static func snapToWords(_ labels: [Bool], typed: [Character], checker: some EnglishWordChecker) -> [Bool] {
+        let spans = MixedInputFeatures.englishSpans(typed, checker: checker).sorted { $0.count > $1.count }
+        var result = labels
+        var decided = Array(repeating: false, count: typed.count)
+        // 範囲の頭が音節の切れ目にあるか（前が子音なら、助詞などの音節の途中から始まる語。「wo＋push」の中の opus）
+        func startsAtSyllableBoundary(_ span: Range<Int>) -> Bool {
+            guard span.lowerBound > 0 else {
+                return true
+            }
+            let previous = typed[span.lowerBound - 1]
+            return !(previous.isLowercase && previous.isASCII && !"aiueo".contains(previous))
+        }
+        for span in spans where !span.contains(where: { decided[$0] }) && startsAtSyllableBoundary(span) {
+            let english = span.filter { labels[$0] }.count
+            // 後ろには延ばさない（「commit」の印に「commits」をそろえると、後ろの s が助詞の頭から取られる）
+            guard english * 2 >= span.count, let last = span.last(where: { labels[$0] }) else {
+                continue
+            }
+            for index in span.lowerBound...last {
+                result[index] = true
+                decided[index] = true
+            }
+        }
+        for index in typed.indices where result[index] && !decided[index] && typed[index].isLowercase {
+            // 大文字に続く小文字（「GitHub」の itHub など、英単語の判定にない名前）は残す
+            let previous = index > 0 ? typed[index - 1] : " "
+            let next = index + 1 < typed.count ? typed[index + 1] : " "
+            // 大文字に続く小文字（「GitHub」の itHub）と、大文字の直前の小文字 1 字（「eBay」の e）は残す
+            let followsEnglishLetter = previous.isLetter && previous.isASCII && result[index - 1]
+            let precedesCapital = next.isUppercase && next.isASCII && result[index + 1]
+            if !followsEnglishLetter && !precedesCapital {
+                result[index] = false
+            }
+        }
+        return result
     }
 
     /// Core に同梱した重みで作る。重みがない・読めないときは `nil`
@@ -276,11 +318,10 @@ enum MixedInputFeatures {
     /// 英単語として探す長さ
     static let wordLengths = 3...12
 
-    static func extract(_ chars: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [[String]] {
+    /// 英単語と認められる範囲（小文字にして見る）
+    static func englishSpans(_ chars: [Character], checker: some EnglishWordChecker) -> [Range<Int>] {
         let lower = chars.map { Character($0.lowercased()) }
-        let classes = chars.map(Self.charClass)
-        // 英単語と認められる範囲（小文字にして見る）
-        var englishSpans: [Range<Int>] = []
+        var spans: [Range<Int>] = []
         for start in chars.indices where chars[start].isLetter && chars[start].isASCII {
             for length in Self.wordLengths where start + length <= chars.count {
                 let span = start..<(start + length)
@@ -288,10 +329,17 @@ enum MixedInputFeatures {
                     break
                 }
                 if checker.isEnglishWord(String(lower[span])) {
-                    englishSpans.append(span)
+                    spans.append(span)
                 }
             }
         }
+        return spans
+    }
+
+    static func extract(_ chars: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [[String]] {
+        let lower = chars.map { Character($0.lowercased()) }
+        let classes = chars.map(Self.charClass)
+        let englishSpans = Self.englishSpans(chars, checker: checker)
         var cleanCache: [String: Bool] = [:]
         func isClean(_ slice: ArraySlice<Character>) -> Bool {
             let key = String(slice)
