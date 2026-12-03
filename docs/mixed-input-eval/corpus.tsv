@@ -131,3 +131,7 @@ mix,fixed	commit messagewokakinaosu	commit messageを書き直す
 cap,fixed	GitHubnoissuewoclosesuru	GitHubのissueをcloseする
 mix,holdout,fixed	pull requestwomergesitekarabranchwokesu	pull requestをmergeしてからbranchを消す
 cap,holdout	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
+mix	feature branchwomergesuru	feature branchをmergeする
+cap	PRnoreviewwokanryousita	PRのreviewを完了した
+mix,holdout	tagworeleasenitukeru	tagをreleaseに付ける
+mix,holdout	issuenoassigneewokimeru	issueのassigneeを決める
