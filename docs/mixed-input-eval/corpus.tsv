@@ -322,6 +322,6 @@ mix,cap,holdout	toolnoPRwomergesuru	toolのPRをmergeする
 
 # 改善サイクル 32
 ja	notaritositaumiwomiru	のたりとした海を見る
-mix,cap	GitHubActionsnoworkflowgakowareta	GitHubActionsのworkflowが壊れた
+mix,cap,fixed	GitHubActionsnoworkflowgakowareta	GitHubActionsのworkflowが壊れた
 mix,holdout	branchnoconflictwokaisyousita	branchのconflictを解消した
-mix,holdout	tagwopushsitekararelease	tagをpushしてからrelease
+mix,holdout,fixed	tagwopushsitekararelease	tagをpushしてからrelease
