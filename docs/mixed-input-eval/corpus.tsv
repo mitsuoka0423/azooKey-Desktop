@@ -245,3 +245,9 @@ cap,fixed	SlackdePRnoreviewwoonegaisuru	SlackでPRのreviewをお願いする
 mix,fixed	reviewerwoassignsitekaraapprovesuru	reviewerをassignしてからapproveする
 mix,holdout,fixed	releasenotagwopushsuru	releaseのtagをpushする
 cap,holdout,fixed	Dockernoimagewobuildsuru	Dockerのimageをbuildする
+
+# 改善サイクル 25
+cap	LaTeXderonbunwokaku	LaTeXで論文を書く
+mix	mergequeuenipull requestwoireru	mergequeueにpull requestを入れる
+cap,holdout	Actionsnosecretwokousinsuru	Actionsのsecretを更新する
+mix,holdout	branchnoprefixwokimeru	branchのprefixを決める
