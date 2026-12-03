@@ -171,7 +171,7 @@ mix,holdout,fixed	branchwodeletesitekaraclosesuru	branchをdeleteしてからclo
 cap,holdout,fixed	GitHubnoissuewoclosesita	GitHubのissueをcloseした
 
 # 改善サイクル 14
-cap	OpenAInoAPIwotukau	OpenAIのAPIを使う
+cap,fixed	OpenAInoAPIwotukau	OpenAIのAPIを使う
 mix	notenipull requestnolinkwoharu	noteにpull requestのlinkを貼る
-cap,holdout	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
-mix,holdout	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
+cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
+mix,holdout,fixed	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
