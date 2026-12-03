@@ -165,7 +165,7 @@ mix,holdout,fixed	reviewerniassignsite	reviewerにassignして
 cap,holdout,fixed	AWSnoconsoledeloginsuru	AWSのconsoleでloginする
 
 # 改善サイクル 13
-mix	workflowworetrysuru	workflowをretryする
-cap	Reactnocomponentwosplitsuru	Reactのcomponentをsplitする
-mix,holdout	branchwodeletesitekaraclosesuru	branchをdeleteしてからcloseする
-cap,holdout	GitHubnoissuewoclosesita	GitHubのissueをcloseした
+mix,fixed	workflowworetrysuru	workflowをretryする
+cap,fixed	Reactnocomponentwosplitsuru	Reactのcomponentをsplitする
+mix,holdout,fixed	branchwodeletesitekaraclosesuru	branchをdeleteしてからcloseする
+cap,holdout,fixed	GitHubnoissuewoclosesita	GitHubのissueをcloseした
