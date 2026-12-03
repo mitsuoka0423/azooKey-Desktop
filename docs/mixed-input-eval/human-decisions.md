@@ -7,8 +7,8 @@
 | --- | --- | --- | --- | --- | --- |
 | 0 | `kitesimatta` | kiteシマッタ | 来てしまった | kite は英単語としても「来て」としても読める。英語にする規則は、kite と打ちたい人を壊す | |
 | 11 | `Jenkinsdebuildwokaisisuru` | J絵nkinsでbuildを開始する | Jenkinsでbuildを開始する | 「J＋en＋kins」と「PR＋ni＋site」は形が同じで、kins が英単語（複数形）と認められるため、規則では分けられない || 構造の見直し（2026-12-03）で解決：英単語の判定に開発の言葉と製品名の一覧を足し、jenkins を英単語と認めるようにした |
-| 14 | `notenipull requestnolinkwoharu` | の手にpull requestnoliンクォはる | noteにpull requestのlinkを貼る | 入力の先頭の note は「の手」とも読めるため、規則では英語にできない（kite と同じ形。空白の後ろなら助詞始まりで見分けられるが、先頭には使えない） | |
+| 14 | `notenipull requestnolinkwoharu` | の手にpull requestnoliンクォはる | noteにpull requestのlinkを貼る | 入力の先頭の note は「の手」とも読めるため、規則では英語にできない（kite と同じ形。空白の後ろなら助詞始まりで見分けられるが、先頭には使えない） | 31 回で解決：入力の先頭が「の」で始まる読みなら英単語と読む（規則を広げた） |
 | 20 | `siteniaccesssitekaraissuewoclosesuru` | シテにaccessしてからissueをcloseする | siteにaccessしてからissueをcloseする | 入力の先頭の site は「して＋に」とも読めるため、規則では英語にできない（kite・note と同じ形。空白の後ろなら助詞始まりで見分けられる） | |
-| 26 | `nodenoversionwoupgradesuru` | のでのversionをupgradeする | nodeのversionをupgradeする | 入力の先頭の node は「の＋で」とも読め、後ろの no を合わせた「のでの」も日本語として自然に読めるため、規則では英語にできない（kite・note・site と同じ形。空白の後ろなら助詞始まりで見分けられる） | |
+| 26 | `nodenoversionwoupgradesuru` | のでのversionをupgradeする | nodeのversionをupgradeする | 入力の先頭の node は「の＋で」とも読め、後ろの no を合わせた「のでの」も日本語として自然に読めるため、規則では英語にできない（kite・note・site と同じ形。空白の後ろなら助詞始まりで見分けられる） | 31 回で解決：入力の先頭が「の」で始まる読みなら英単語と読む（規則を広げた） |
 | 29 | `codenonotewoPRnikaku` | 子でのの手をPRに書く | codeのnoteをPRに書く | 入力の先頭の code は「子で」とも読め、後ろの no を合わせた「子での」も日本語として自然に読めるため、規則では英語にできない（node・note・site と同じ形。「code＋wo」は「でを」が日本語にならないので直せたが、「での」は日本語にある） | |
 | 30 | `tokenganakunattanodelogoutsuru` | 都県がなくなったnodelogoutする | tokenがなくなったのでlogoutする | 入力の先頭の token は「と＋けん」とも読め、後ろの ga を合わせた「都県が」も日本語として自然に読めるため、規則では英語にできない（code・node・note と同じ形。「のので」の node も、直前の「なくなった」と合わせて日本語に読める） | |

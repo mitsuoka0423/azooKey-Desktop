@@ -172,7 +172,7 @@ cap,holdout,fixed	GitHubnoissuewoclosesita	GitHubのissueをcloseした
 
 # 改善サイクル 14
 cap,fixed	OpenAInoAPIwotukau	OpenAIのAPIを使う
-mix	notenipull requestnolinkwoharu	noteにpull requestのlinkを貼る
+mix,fixed	notenipull requestnolinkwoharu	noteにpull requestのlinkを貼る
 cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
 mix,holdout,fixed	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
 mix,fixed	pull requestnolinkwoharu	pull requestのlinkを貼る
@@ -259,7 +259,7 @@ cap,holdout,fixed	Notionnotemplatewocopysite	Notionのtemplateをcopyして
 mix,holdout,fixed	stashsitekarapullsuru	stashしてからpullする
 cap,fixed	iPhonenoSafaridePRwomiru	iPhoneのSafariでPRを見る
 cap,fixed	macOSnoXcodedeCIwomiru	macOSのXcodeでCIを見る
-mix	nodenoversionwoupgradesuru	nodeのversionをupgradeする
+mix,fixed	nodenoversionwoupgradesuru	nodeのversionをupgradeする
 cap,fixed	GitHubnotokennoscopewokakuninsuru	GitHubのtokenのscopeを確認する
 
 # holdout の入れ替え（2 回目、2026-12-04、26 回目のあと）。外れていた holdout 2 文を直す材料に移し、代わりに足した確かめるだけの文
@@ -315,7 +315,7 @@ cap,holdout,fixed	CIdelintgaotiteiru	CIでlintが落ちている
 mix,holdout,fixed	shellnoaliaswotukuru	shellのaliasを作る
 
 # 改善サイクル 31
-mix,cap	notenoreviewwoPRniokuru	noteのreviewをPRに送る
-mix,cap	nodeniPRwomergesuru	nodeにPRをmergeする
+mix,cap,fixed	notenoreviewwoPRniokuru	noteのreviewをPRに送る
+mix,cap,fixed	nodeniPRwomergesuru	nodeにPRをmergeする
 mix,holdout	modulenoissuewotateru	moduleのissueを立てる
 mix,cap,holdout	toolnoPRwomergesuru	toolのPRをmergeする

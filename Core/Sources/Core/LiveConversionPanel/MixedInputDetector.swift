@@ -516,10 +516,10 @@ public enum MixedInputDetector {
             return self.chars[end - 2] == "d" && self.chars[end - 1] == "e" && self.chars[end] == "w" && self.chars[end + 1] == "o"
         }
 
-        /// 空白のすぐ後ろが、助詞 1 文字で始まる読みか。助詞は前の語につくもので、空白のあとの語の頭には来ないので、
+        /// 入力の先頭か空白のすぐ後ろが、助詞 1 文字で始まる読みか。助詞は前の語につくもので、文や空白のあとの語の頭には来ないので、
         /// 日本語の「の＋手」ではなく英単語（「release＋ note」の note が「の手」）と読む
         private func startsWithParticleAfterSpace(_ start: Int) -> Bool {
-            guard start > 0, self.chars[start - 1] == " ", self.alignedPrefixes[start] else {
+            guard start == 0 || self.chars[start - 1] == " ", self.alignedPrefixes[start] else {
                 return false
             }
             let position = self.kanaLengths[start]
@@ -529,7 +529,8 @@ public enum MixedInputDetector {
                   let first = self.elements[index].ruby.first else {
                 return false
             }
-            return "ノハガヲニデトモヘ".contains(first)
+            // 入力の先頭では、文の頭に来る語と見分けられない助詞（トマトの「と」など）を除き、「の」だけで見る
+            return (start == 0 ? "ノ" : "ノハガヲニデトモヘ").contains(first)
         }
 
         private func isCoveredByDictionaryWord(_ start: Int, _ end: Int) -> Bool {
