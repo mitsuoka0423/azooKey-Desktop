@@ -358,5 +358,29 @@
     "detectorLines": 793,
     "minutes": 8.8,
     "tokens": 102751
+  },
+  {
+    "cycle": 15,
+    "at": "2026-12-03T20:13",
+    "verdict": "直すものなし",
+    "picked": "（足し直した直す材料もすべて最初から一致）",
+    "commit": "",
+    "sentences": 148,
+    "exact": 131,
+    "ascii": 139,
+    "exactRate": 88.5,
+    "asciiRate": 93.9,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 98,
+    "trainingExact": 91,
+    "holdoutSentences": 50,
+    "holdoutExact": 40,
+    "holdoutAscii": 43,
+    "holdoutAsciiRate": 86.0,
+    "fixed": 131,
+    "detectorLines": 793,
+    "minutes": 9.0,
+    "tokens": 0
   }
 ]

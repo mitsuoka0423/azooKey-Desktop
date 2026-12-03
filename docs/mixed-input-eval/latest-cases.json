@@ -1258,5 +1258,77 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed"
+  },
+  {
+    "line": 182,
+    "typed": "macOSnoupdatewokakuninsuru",
+    "expected": "macOSのupdateを確認する",
+    "output": "macOSのupdateを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 183,
+    "typed": "conflictwokaisyousitekarapushsuru",
+    "expected": "conflictを解消してからpushする",
+    "output": "conflictを解消してからpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 184,
+    "typed": "forkwosakuseisitekarabranchwokiru",
+    "expected": "forkを作成してからbranchを切る",
+    "output": "forkを作成してからbranchを切る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 185,
+    "typed": "GitLabnoCIgaotita",
+    "expected": "GitLabのCIが落ちた",
+    "output": "GitLabのCIg青地た",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 186,
+    "typed": "personal access tokenwoiretekudasai",
+    "expected": "personal access tokenを入れてください",
+    "output": "personal access tokenを入れてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 187,
+    "typed": "GitHubActionsdebuildgasippaisita",
+    "expected": "GitHubActionsでbuildが失敗した",
+    "output": "GitHubActionsでbuildが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 188,
+    "typed": "PRnotitlewohenkousuru",
+    "expected": "PRのtitleを変更する",
+    "output": "PRのtitleを変更する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 189,
+    "typed": "gitignorenienvwoiretekudasai",
+    "expected": "gitignoreにenvを入れてください",
+    "output": "gitignoreにenvを入れてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   }
 ]
