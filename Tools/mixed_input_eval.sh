@@ -14,6 +14,7 @@ fi
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 REPORT="${OUT%.json}.md"
+# macOS の bash 3.2 では、set -u で空の配列を "${FILTER[@]}" と書くと unbound になるので、使うときは ${FILTER[@]+…} で書く
 FILTER=(--filter MixedInputEvaluationTests)
 if [ "${2:-}" = "--all" ]; then
     FILTER=()
@@ -23,7 +24,7 @@ cd "${REPO_ROOT}"
 rm -f "${OUT}"
 LOG="${OUT%.json}.log"
 MIXED_INPUT_EVAL_JSON="${OUT}" MIXED_INPUT_EVAL_REPORT="${REPORT}" \
-    swift test --package-path Core "${FILTER[@]}" > "${LOG}" 2>&1
+    swift test --package-path Core ${FILTER[@]+"${FILTER[@]}"} > "${LOG}" 2>&1
 STATUS=$?
 
 if [ ! -f "${OUT}" ]; then
