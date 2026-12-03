@@ -386,8 +386,12 @@ cap,mix,holdout	Slacknochannelwopinsuru	Slackのchannelをpinする
 cap,mix,holdout,fixed	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
 
 # 改善サイクル 35
-cap,mix	GitLabnoCIgaerrorninaru	GitLabのCIがerrorになる
+cap,mix,fixed	GitLabnoCIgaerrorninaru	GitLabのCIがerrorになる
 mix,cap	approvesitapull requestwomergesuru	approveしたpull requestをmergeする
-mix,holdout	review commentworesolvesuru	review commentをresolveする
-cap,mix,holdout	conflictgaokitaPRwoclosesuru	conflictが起きたPRをcloseする
+cap,mix,holdout,fixed	conflictgaokitaPRwoclosesuru	conflictが起きたPRをcloseする
 ja	tokeiwokaeru	時計を替える
+mix,holdout	stashsitadiffwomodosu	stashしたdiffを戻す
+
+# 改善サイクル 35（直す材料を足し直した）
+cap,mix	Chromedepdfwohiraku	Chromeでpdfを開く
+cap,mix	Dockerfilenobuildgasippaisita	Dockerfileのbuildが失敗した
