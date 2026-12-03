@@ -166,5 +166,29 @@
     "detectorLines": 695,
     "minutes": 7.2,
     "tokens": 102185
+  },
+  {
+    "cycle": 7,
+    "at": "2026-12-03T18:55",
+    "verdict": "合格",
+    "picked": "略語の中の短い英単語で切れる（AWS＋no＋S3）",
+    "commit": "294adff",
+    "sentences": 110,
+    "exact": 92,
+    "ascii": 97,
+    "exactRate": 83.6,
+    "asciiRate": 88.2,
+    "jaSentences": 26,
+    "jaFalseEnglish": 2,
+    "trainingSentences": 76,
+    "trainingExact": 68,
+    "holdoutSentences": 34,
+    "holdoutExact": 24,
+    "holdoutAscii": 26,
+    "holdoutAsciiRate": 76.5,
+    "fixed": 92,
+    "detectorLines": 716,
+    "minutes": 10.3,
+    "tokens": 99833
   }
 ]

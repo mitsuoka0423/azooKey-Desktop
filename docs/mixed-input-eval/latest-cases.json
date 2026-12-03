@@ -444,10 +444,10 @@
     "line": 70,
     "typed": "AWSnoS3niupload suru",
     "expected": "AWSのS3にupload する",
-    "output": "AWSnoS3にupload する",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "AWSのS3にupload する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 73,
@@ -952,5 +952,41 @@
     "exact": false,
     "ascii": false,
     "tags": "cap,holdout"
+  },
+  {
+    "line": 134,
+    "typed": "feature branchwomergesuru",
+    "expected": "feature branchをmergeする",
+    "output": "feature branchをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 135,
+    "typed": "PRnoreviewwokanryousita",
+    "expected": "PRのreviewを完了した",
+    "output": "PRのreviewを完了した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 136,
+    "typed": "tagworeleasenitukeru",
+    "expected": "tagをreleaseに付ける",
+    "output": "tagをreleaseにつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 137,
+    "typed": "issuenoassigneewokimeru",
+    "expected": "issueのassigneeを決める",
+    "output": "issueのassigneeを決める",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   }
 ]
