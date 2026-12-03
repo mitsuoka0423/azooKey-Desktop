@@ -175,3 +175,5 @@ cap,fixed	OpenAInoAPIwotukau	OpenAIのAPIを使う
 mix	notenipull requestnolinkwoharu	noteにpull requestのlinkを貼る
 cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
 mix,holdout,fixed	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
+mix	pull requestnolinkwoharu	pull requestのlinkを貼る
+cap	YouTubenolinkwoharu	YouTubeのlinkを貼る
