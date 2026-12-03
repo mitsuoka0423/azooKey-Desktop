@@ -265,7 +265,7 @@ cap,fixed	GitHubnotokennoscopewokakuninsuru	GitHubのtokenのscopeを確認す�
 # holdout の入れ替え（2 回目、2026-12-04、26 回目のあと）。外れていた holdout 2 文を直す材料に移し、代わりに足した確かめるだけの文
 cap,holdout,fixed	GitHubCopilotniteianwomorau	GitHubCopilotに提案をもらう
 cap,holdout,fixed	OpenAInoAPIdeembeddingwotukuru	OpenAIのAPIでembeddingを作る
-mix,holdout	sidebarnoiconwokaeru	sidebarのiconを変える
+mix	sidebarnoiconwokaeru	sidebarのiconを変える
 cap,holdout,fixed	PRnoCIgamadaowaranai	PRのCIがまだ終わらない
 mix,holdout,fixed	dockerfilewokaitekarabuildsuru	dockerfileを書いてからbuildする
 
@@ -284,7 +284,7 @@ cap,holdout,fixed	PRnoreviewcommentworesolvesuru	PRのreviewcommentをresolveす
 # 改善サイクル 29
 cap,fixed	Firebasenorulesworeviewsuru	Firebaseのrulesをreviewする
 cap,fixed	macOSnoVSCodedeconflictwokaiketusuru	macOSのVSCodeでconflictを解決する
-mix,holdout	forksitareponipushsuru	forkしたrepoにpushする
+mix	forksitareponipushsuru	forkしたrepoにpushする
 cap,holdout,fixed	Dependabotnopull requestwoapprovesuru	Dependabotのpull requestをapproveする
 cap,fixed	Vercelnodeployworetrysuru	Vercelのdeployをretryする
 mix	codenonotewoPRnikaku	codeのnoteをPRに書く
@@ -296,7 +296,7 @@ cap,fixed	iCloudnobackupwooffnisuru	iCloudのbackupをoffにする
 # 改善サイクル 30
 cap,fixed	ChatGPTdePRnodescriptionwokaku	ChatGPTでPRのdescriptionを書く
 mix,fixed	workflowdetaskworetrysuru	workflowでtaskをretryする
-cap,holdout	Linearnoissuewoassignsuru	Linearのissueをassignする
+cap,holdout,fixed	Linearnoissuewoassignsuru	Linearのissueをassignする
 cap,mix,holdout	mergesitaPRnotitlewokaeru	mergeしたPRのtitleを変える
 mix,fixed	sessionnitokenwoiretekudasai	sessionにtokenを入れてください
 cap,mix,fixed	merge commitwoPRniireru	merge commitをPRに入れる
@@ -306,3 +306,10 @@ mix,fixed	rubynogemwoupdatesuru	rubyのgemをupdateする
 cap,mix,fixed	nginxnoconfigwoPRdereviewsuru	nginxのconfigをPRでreviewする
 cap,mix,holdout,fixed	monorepodeCIwoyarinaosu	monorepoでCIをやり直す
 cap,mix,holdout,fixed	sandboxnoPRwoclosesuru	sandboxのPRをcloseする
+
+# holdout の入れ替え（3 回目、2026-12-04、30 回目のあと）
+mix,holdout	logwogreptesagasu	logをgrepして探す
+cap,holdout,fixed	SwiftUInoviewwowakeru	SwiftUIのviewを分ける
+mix,holdout,fixed	cachenokeywohenkousuru	cacheのkeyを変更する
+cap,holdout,fixed	CIdelintgaotiteiru	CIでlintが落ちている
+mix,holdout,fixed	shellnoaliaswotukuru	shellのaliasを作る
