@@ -292,3 +292,9 @@ cap,fixed	TailwindCSSnoclasswoPRdereviewsuru	TailwindCSSのclassをPRでreview�
 mix,fixed	webhookgakirenainoderetrysuru	webhookが切れないのでretryする
 mix	tokenganakunattanodelogoutsuru	tokenがなくなったのでlogoutする
 cap,fixed	iCloudnobackupwooffnisuru	iCloudのbackupをoffにする
+
+# 改善サイクル 30
+cap	ChatGPTdePRnodescriptionwokaku	ChatGPTでPRのdescriptionを書く
+mix	workflowdetaskworetrysuru	workflowでtaskをretryする
+cap,holdout	Linearnoissuewoassignsuru	Linearのissueをassignする
+cap,mix,holdout	mergesitaPRnotitlewokaeru	mergeしたPRのtitleを変える
