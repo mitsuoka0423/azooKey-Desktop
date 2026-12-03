@@ -160,5 +160,23 @@
     "expected": "release noteを確認する",
     "beforeOutput": "release の手を確認する",
     "holdout": false
+  },
+  {
+    "cycle": 14,
+    "line": 178,
+    "tags": "fixed,mix",
+    "typed": "pull requestnolinkwoharu",
+    "expected": "pull requestのlinkを貼る",
+    "beforeOutput": "pull requestnoliンクォはる",
+    "holdout": false
+  },
+  {
+    "cycle": 14,
+    "line": 179,
+    "tags": "cap,fixed",
+    "typed": "YouTubenolinkwoharu",
+    "expected": "YouTubeのlinkを貼る",
+    "beforeOutput": "YouTubenoliンクォはる",
+    "holdout": false
   }
 ]

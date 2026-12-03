@@ -1204,5 +1204,59 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 174,
+    "typed": "OpenAInoAPIwotukau",
+    "expected": "OpenAIのAPIを使う",
+    "output": "OpenAIのAPIを使う",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 175,
+    "typed": "notenipull requestnolinkwoharu",
+    "expected": "noteにpull requestのlinkを貼る",
+    "output": "の手にpull requestのlinkを貼る",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 176,
+    "typed": "TypeScriptnotypewonaosu",
+    "expected": "TypeScriptのtypeを直す",
+    "output": "TypeScriptのtypeを直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 177,
+    "typed": "pull requestworeviewsitekaraapprovesuru",
+    "expected": "pull requestをreviewしてからapproveする",
+    "output": "pull requestをreviewしてからapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 178,
+    "typed": "pull requestnolinkwoharu",
+    "expected": "pull requestのlinkを貼る",
+    "output": "pull requestのlinkを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 179,
+    "typed": "YouTubenolinkwoharu",
+    "expected": "YouTubeのlinkを貼る",
+    "output": "YouTubeのlinkを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   }
 ]

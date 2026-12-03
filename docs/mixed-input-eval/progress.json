@@ -334,5 +334,29 @@
     "detectorLines": 777,
     "minutes": 5.0,
     "tokens": 0
+  },
+  {
+    "cycle": 14,
+    "at": "2026-12-03T20:03",
+    "verdict": "合格",
+    "picked": "短い英単語が後ろの長い英単語の頭にすぎない（no＋link の noli）",
+    "commit": "85d9fd3",
+    "sentences": 140,
+    "exact": 124,
+    "ascii": 132,
+    "exactRate": 88.6,
+    "asciiRate": 94.3,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 92,
+    "trainingExact": 85,
+    "holdoutSentences": 48,
+    "holdoutExact": 39,
+    "holdoutAscii": 42,
+    "holdoutAsciiRate": 87.5,
+    "fixed": 124,
+    "detectorLines": 793,
+    "minutes": 8.8,
+    "tokens": 102751
   }
 ]
