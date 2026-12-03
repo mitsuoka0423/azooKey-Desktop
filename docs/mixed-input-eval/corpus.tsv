@@ -222,6 +222,6 @@ mix,holdout	mainbranchnomergewomatu	mainbranchのmergeを待つ
 
 # 改善サイクル 20
 mix	siteniaccesssitekaraissuewoclosesuru	siteにaccessしてからissueをcloseする
-cap	iPadnoGitHubdePRwomiru	iPadのGitHubでPRを見る
-cap,holdout	GitHubnoNextJSwoupdatesuru	GitHubのNextJSをupdateする
-mix,holdout	commitnoauthorwokakuninsuru	commitのauthorを確認する
+cap,fixed	iPadnoGitHubdePRwomiru	iPadのGitHubでPRを見る
+cap,holdout,fixed	GitHubnoNextJSwoupdatesuru	GitHubのNextJSをupdateする
+mix,holdout,fixed	commitnoauthorwokakuninsuru	commitのauthorを確認する
