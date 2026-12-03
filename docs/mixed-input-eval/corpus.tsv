@@ -233,3 +233,9 @@ cap,fixed	MongoDBnobackupwotoru	MongoDBのbackupを取る
 mix,fixed	merge conflictwokaisyousuru	merge conflictを解消する
 cap,holdout,fixed	GitHubnoCODEOWNERSwokousinsuru	GitHubのCODEOWNERSを更新する
 mix,holdout	branch protectionwoonnisuru	branch protectionをオンにする
+
+# 改善サイクル 23
+cap	iCloudnosyncwokakuninsuru	iCloudのsyncを確認する
+mix	mergesitekaraissuegaclosesaretakakuninsuru	mergeしてからissueがcloseされたか確認する
+cap,holdout	GitHubPagesnodeploywokakuninsuru	GitHubPagesのdeployを確認する
+mix,holdout	forkwomain branchnisyncsite	forkをmain branchにsyncして
