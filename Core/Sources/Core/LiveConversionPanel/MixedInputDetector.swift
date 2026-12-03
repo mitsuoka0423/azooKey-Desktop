@@ -330,7 +330,7 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      !self.isCoveredByDictionaryWord(start, end),
+                      self.isFollowedByParticleWo(end) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
                       !self.isSpelledByDictionaryWords(start, end) else {
                     continue
@@ -405,6 +405,15 @@ public enum MixedInputDetector {
                 return false
             }
             return Candidate.makePrefixClauseCandidate(data: words).data.count == words.count
+        }
+
+        /// 子音で終わる語の直後に「wo」が続くか。日本語のローマ字では子音の直後に「wo」は来ない（「gwo」「kwo」は
+        /// ぐぉ・くぉという稀な音）ので、英単語の後ろの助詞「を」と読む（「bug＋wo」が「ぶぐぉ」と読めても英語のままにする）
+        private func isFollowedByParticleWo(_ end: Int) -> Bool {
+            guard end + 1 < self.chars.count, !"aiueon".contains(self.chars[end - 1]) else {
+                return false
+            }
+            return self.chars[end] == "w" && self.chars[end + 1] == "o"
         }
 
         private func isCoveredByDictionaryWord(_ start: Int, _ end: Int) -> Bool {

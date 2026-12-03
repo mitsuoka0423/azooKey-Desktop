@@ -47,7 +47,7 @@ mix	serverniaccesssuru	serverにaccessする
 mix,fixed	main branchnimergesuru	main branchにmergeする
 mix	kyouhagoogledekensaku	今日はgoogleで検索
 mix,fixed	asitanomeetingwotuika	明日のmeetingを追加
-mix	configwokousinsuru	configを更新する
+mix,fixed	configwokousinsuru	configを更新する
 mix	codewokaku	codeを書く
 mix	nodewokidousuru	nodeを起動する
 mix,fixed	pull requestwotukuru	pull requestを作る
@@ -88,7 +88,7 @@ mix,holdout	themewodark modenikaeru	themeをdark modeに変える
 cap,holdout	ChromedeURLwohiraku	ChromeでURLを開く
 cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
 prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
-mix	bugwonaosite	bugを直して
+mix,fixed	bugwonaosite	bugを直して
 cap	Reactdecomponentwotukuru	Reactでcomponentを作る
 mix,holdout	tokenwokousinsuru	tokenを更新する
 cap,holdout	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
