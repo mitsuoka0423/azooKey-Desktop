@@ -363,3 +363,12 @@ ja,fixed	do-natuwotaberu	ドーナツを食べる
 ja,fixed	burandowoerabu	ブランドを選ぶ
 ja,fixed	ginkouniiku	銀行に行く
 ja,fixed	misosiru	味噌汁
+
+# 改善サイクル 34
+mix,cap	eBaynoAPIdeissuewotateru	eBayのAPIでissueを立てる
+mix	commit messagenotypowoPRdenaosu	commit messageのtypoをPRで直す
+mix,holdout	release branchwomergesuru	release branchをmergeする
+cap,mix,holdout	Actionsnologwoworkflowdemiru	Actionsのlogをworkflowで見る
+ja	koinnwokazoeru	コインを数える
+ja	be-konnwoyaku	ベーコンを焼く
+ja	pinnwotateru	ピンを立てる
