@@ -169,3 +169,9 @@ mix,fixed	workflowworetrysuru	workflowをretryする
 cap,fixed	Reactnocomponentwosplitsuru	Reactのcomponentをsplitする
 mix,holdout,fixed	branchwodeletesitekaraclosesuru	branchをdeleteしてからcloseする
 cap,holdout,fixed	GitHubnoissuewoclosesita	GitHubのissueをcloseした
+
+# 改善サイクル 14
+cap	OpenAInoAPIwotukau	OpenAIのAPIを使う
+mix	notenipull requestnolinkwoharu	noteにpull requestのlinkを貼る
+cap,holdout	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
+mix,holdout	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
