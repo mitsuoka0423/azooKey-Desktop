@@ -7,7 +7,7 @@ import Testing
 
 /// 日本語と英語の混在入力の答え合わせ
 ///
-/// `docs/mixed-input-eval/corpus.tsv` の例文を、アプリと同じ英単語の判定（macOS のスペルチェッカー）で打って変換し、
+/// `docs/mixed-input-eval/corpus.tsv` の例文を、アプリと同じ英単語の判定（英単語の語彙＋開発の言葉と製品名）で打って変換し、
 /// 正解の文と比べる。結果は `MIXED_INPUT_EVAL_REPORT` に書いたパス（なければ一時ディレクトリ）に Markdown で書き出す。
 ///
 /// テストを落とすのは、壊してはいけない文（fixed）が正解と一致しなくなったときだけ。
@@ -74,7 +74,9 @@ struct MixedInputEvaluationTests {
             containerURL: nil,
             context: .init(useZenzai: false, forceLiveConversionPanel: true)
         )
-        manager.englishWordChecker = SpellCheckerWordChecker()
+        // アプリと同じ判定（よく使われる英単語の語彙＋開発の言葉と製品名）
+        manager.englishWordChecker = CommonEnglishWordChecker().map { LayeredEnglishWordChecker(common: $0) as any EnglishWordChecker }
+            ?? LayeredEnglishWordChecker(common: SpellCheckerWordChecker())
         for character in typed {
             if character == " " {
                 // 空白は Shift+Space で入れる

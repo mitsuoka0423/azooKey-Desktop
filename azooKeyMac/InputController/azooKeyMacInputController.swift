@@ -886,7 +886,9 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
     private func updateEnglishWordChecker() {
         let enabled = Config.MixedInputDetection().value
         if enabled, self.segmentsManager.englishWordChecker == nil {
-            self.segmentsManager.englishWordChecker = SpellCheckerEnglishWordChecker()
+            // よく使われる英単語の語彙に、開発の言葉と製品名を足して判定する。語彙を読めないときはスペルチェッカーで代える
+            self.segmentsManager.englishWordChecker = CommonEnglishWordChecker().map { LayeredEnglishWordChecker(common: $0) as any EnglishWordChecker }
+                ?? LayeredEnglishWordChecker(common: SpellCheckerEnglishWordChecker())
         } else if !enabled, self.segmentsManager.englishWordChecker != nil {
             self.segmentsManager.englishWordChecker = nil
         }
