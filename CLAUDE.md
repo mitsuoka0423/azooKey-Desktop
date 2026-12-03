@@ -9,6 +9,7 @@
 - `docs/live-conversion-panel/tasks.md` … 段階ごとの作業と完了条件。作業はこの順に進める
 - `docs/live-conversion-panel/mockup.html` … 仕様の元になった操作できるモックアップ（ブラウザで開ける）
 - `plans/segment_edit.md` … 本家の文節編集に関する設計メモ（エンジンの制約の背景）
+- `docs/meltype-essence/spec.md`・`tasks.md` … Meltype の考え方を取り込む作業の仕様と段階（Meltype は GPL-3.0 なのでコードは写さない）
 
 ## 守ること
 
