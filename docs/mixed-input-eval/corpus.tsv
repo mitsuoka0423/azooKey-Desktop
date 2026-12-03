@@ -145,3 +145,9 @@ mix,fixed	approvewomorattekaramergesuru	approveをもらってからmergeする
 cap,fixed	GitHubdetagwopushsuru	GitHubでtagをpushする
 mix,holdout,fixed	workflownologwodownloadsuru	workflowのlogをdownloadする
 cap,holdout,fixed	PRnodiffgaookii	PRのdiffが大きい
+
+# 改善サイクル 10
+mix	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
+cap	Actionsnocachewoclearsuru	Actionsのcacheをclearする
+mix,holdout	pull requestnodescriptionwokaku	pull requestのdescriptionを書く
+cap,holdout	iOSnobuildwotoosu	iOSのbuildを通す
