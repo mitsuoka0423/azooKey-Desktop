@@ -133,5 +133,14 @@
     "expected": "hotfixをmergeしてからdeployする",
     "beforeOutput": "hotfixをmergesiteからdeployする",
     "holdout": false
+  },
+  {
+    "cycle": 11,
+    "line": 51,
+    "tags": "fixed,mix",
+    "typed": "codewokaku",
+    "expected": "codeを書く",
+    "beforeOutput": "子でを書く",
+    "holdout": false
   }
 ]

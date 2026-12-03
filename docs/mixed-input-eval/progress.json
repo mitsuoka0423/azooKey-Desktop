@@ -262,5 +262,29 @@
     "detectorLines": 754,
     "minutes": 8.3,
     "tokens": 94451
+  },
+  {
+    "cycle": 11,
+    "at": "2026-12-03T19:34",
+    "verdict": "合格",
+    "picked": "「で」で終わる英単語の後ろの wo（code＋wo が 子でを）",
+    "commit": "9618a12",
+    "sentences": 126,
+    "exact": 110,
+    "ascii": 117,
+    "exactRate": 87.3,
+    "asciiRate": 92.9,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 84,
+    "trainingExact": 78,
+    "holdoutSentences": 42,
+    "holdoutExact": 32,
+    "holdoutAscii": 34,
+    "holdoutAsciiRate": 81.0,
+    "fixed": 110,
+    "detectorLines": 763,
+    "minutes": 8.5,
+    "tokens": 102441
   }
 ]

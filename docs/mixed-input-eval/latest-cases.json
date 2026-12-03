@@ -291,18 +291,18 @@
     "line": 51,
     "typed": "codewokaku",
     "expected": "codeを書く",
-    "output": "子でを書く",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "codeを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 52,
     "typed": "nodewokidousuru",
     "expected": "nodeを起動する",
-    "output": "のでを機どうする",
+    "output": "nodeを機どうする",
     "exact": false,
-    "ascii": false,
+    "ascii": true,
     "tags": "mix"
   },
   {
@@ -1096,5 +1096,41 @@
     "exact": false,
     "ascii": false,
     "tags": "cap,holdout"
+  },
+  {
+    "line": 156,
+    "typed": "main branchniconflictgaarimasu",
+    "expected": "main branchにconflictがあります",
+    "output": "main branchにconflictがあります",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 157,
+    "typed": "Jenkinsdebuildwokaisisuru",
+    "expected": "Jenkinsでbuildを開始する",
+    "output": "J絵nkinsでbuildを開始する",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap"
+  },
+  {
+    "line": 158,
+    "typed": "commitwoamendsitekarapushsuru",
+    "expected": "commitをamendしてからpushする",
+    "output": "commitをamendしてからpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 159,
+    "typed": "Vercelnodeploywokakuninsuru",
+    "expected": "Vercelのdeployを確認する",
+    "output": "Vercelのdeployを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   }
 ]
