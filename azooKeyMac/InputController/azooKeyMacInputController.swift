@@ -332,6 +332,11 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
 
         let userAction = UserAction.getUserAction(eventCore: event.keyEventCore, inputLanguage: inputLanguage)
 
+        // コード用のアプリで、カーソルがコードの上にあるときは、キーをそのままアプリに渡す
+        if self.shouldPassThroughForCode(userAction: userAction, modifiers: eventModifiers, client: client) {
+            return false
+        }
+
         // 英数キー（keyCode 102）の処理
         if event.keyCode == 102 {
             let isDoubleTap = checkAndUpdateDoubleTap(keyCode: 102)
@@ -409,6 +414,31 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
             enableSuggestion: aiBackendEnabled
         )
         return handleClientAction(clientAction, clientActionCallback: clientActionCallback, client: client)
+    }
+
+    /// コード用のアプリ別モード：入力していないときに文字を打ったら、カーソルの前の行を読み、コードの上ならキーを
+    /// そのままアプリに渡す（エディターの補完などが働く）。前の文字を読めないアプリでは今までどおり日本語入力にする
+    private func shouldPassThroughForCode(userAction: UserAction, modifiers: KeyEventCore.ModifierFlag, client: IMKTextInput) -> Bool {
+        guard Config.CodeInputMode().value,
+              self.inputState == .none,
+              self.inputLanguage == .japanese,
+              modifiers.isDisjoint(with: [.command, .option, .control]) else {
+            return false
+        }
+        switch userAction {
+        case .input, .number, .space:
+            break
+        default:
+            return false
+        }
+        guard let bundleID = client.bundleIdentifier(),
+              CodeInputContext.codeApps(setting: Config.CodeInputApps().value).contains(bundleID) else {
+            return false
+        }
+        let context = self.getLeftSideContext(maxCount: 1_000)
+        let passThrough = CodeInputContext.shouldPassThrough(textBeforeCursor: context)
+        self.segmentsManager.appendDebugMessage("\(#function): \(bundleID) context=\(context == nil ? "nil" : "read") passThrough=\(passThrough)")
+        return passThrough
     }
 
     /// 変換パネルがキー操作を受け持つか。設定がオフのときは本家と同じキー処理にする
