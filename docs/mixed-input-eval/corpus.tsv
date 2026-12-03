@@ -384,3 +384,10 @@ cap,mix,fixed	macOSnoiTermdebuildwoyarinaosu	macOSのiTermでbuildをやり直�
 mix,cap,fixed	forknoreleasebranchwosakuseisitekaraPRwoageru	forkのreleasebranchを作成してからPRを上げる
 cap,mix,holdout	Slacknochannelwopinsuru	Slackのchannelをpinする
 cap,mix,holdout,fixed	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
+
+# 改善サイクル 35
+cap,mix	GitLabnoCIgaerrorninaru	GitLabのCIがerrorになる
+mix,cap	approvesitapull requestwomergesuru	approveしたpull requestをmergeする
+mix,holdout	review commentworesolvesuru	review commentをresolveする
+cap,mix,holdout	conflictgaokitaPRwoclosesuru	conflictが起きたPRをcloseする
+ja	tokeiwokaeru	時計を替える
