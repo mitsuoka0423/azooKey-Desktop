@@ -196,5 +196,23 @@
     "expected": "tokenのexpireを確認する",
     "beforeOutput": "都県おexpireを確認する",
     "holdout": false
+  },
+  {
+    "cycle": 18,
+    "line": 185,
+    "tags": "cap,fixed",
+    "typed": "GitLabnoCIgaotita",
+    "expected": "GitLabのCIが落ちた",
+    "beforeOutput": "GitLabのCIg青地た",
+    "holdout": false
+  },
+  {
+    "cycle": 18,
+    "line": 192,
+    "tags": "cap,fixed,holdout",
+    "typed": "SlacknoDMdetutaeru",
+    "expected": "SlackのDMで伝える",
+    "beforeOutput": "SlackのDMd絵伝える",
+    "holdout": true
   }
 ]

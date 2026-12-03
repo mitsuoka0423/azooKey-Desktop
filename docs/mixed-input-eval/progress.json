@@ -430,5 +430,29 @@
     "detectorLines": 813,
     "minutes": 8.1,
     "tokens": 103228
+  },
+  {
+    "cycle": 18,
+    "at": "2026-12-03T20:47",
+    "verdict": "合格",
+    "picked": "略語＋小文字を 1 語の英単語にしない（CI＋ga が cig）",
+    "commit": "6ff056a",
+    "sentences": 166,
+    "exact": 146,
+    "ascii": 155,
+    "exactRate": 88.0,
+    "asciiRate": 93.4,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 111,
+    "trainingExact": 99,
+    "holdoutSentences": 55,
+    "holdoutExact": 47,
+    "holdoutAscii": 51,
+    "holdoutAsciiRate": 92.7,
+    "fixed": 146,
+    "detectorLines": 826,
+    "minutes": 8.0,
+    "tokens": 107203
   }
 ]
