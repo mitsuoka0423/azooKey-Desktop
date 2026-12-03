@@ -190,5 +190,29 @@
     "detectorLines": 716,
     "minutes": 10.3,
     "tokens": 99833
+  },
+  {
+    "cycle": 8,
+    "at": "2026-12-03T19:02",
+    "verdict": "合格",
+    "picked": "語の頭の小文字 1 字＋大文字の語（iPhone が 異Phone）",
+    "commit": "514f0b0",
+    "sentences": 114,
+    "exact": 97,
+    "ascii": 102,
+    "exactRate": 85.1,
+    "asciiRate": 89.5,
+    "jaSentences": 26,
+    "jaFalseEnglish": 2,
+    "trainingSentences": 78,
+    "trainingExact": 71,
+    "holdoutSentences": 36,
+    "holdoutExact": 26,
+    "holdoutAscii": 28,
+    "holdoutAsciiRate": 77.8,
+    "fixed": 97,
+    "detectorLines": 744,
+    "minutes": 5.3,
+    "tokens": 81363
   }
 ]

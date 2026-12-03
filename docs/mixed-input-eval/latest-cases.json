@@ -426,10 +426,10 @@
     "line": 68,
     "typed": "iPhonedetesutosuru",
     "expected": "iPhoneでテストする",
-    "output": "異Phoneでテストする",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "iPhoneでテストする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 69,
@@ -988,5 +988,41 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 138,
+    "typed": "review commentworesolvesuru",
+    "expected": "review commentをresolveする",
+    "output": "review commentをresolveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 139,
+    "typed": "GitHubnoreleasewopublishsuru",
+    "expected": "GitHubのreleaseをpublishする",
+    "output": "GitHubのreleaseをpublishする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 140,
+    "typed": "forkwosyncsuru",
+    "expected": "forkをsyncする",
+    "output": "forkをsyncする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 141,
+    "typed": "Slacknothreadnireplysuru",
+    "expected": "Slackのthreadにreplyする",
+    "output": "Slackのthreadにreplyする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   }
 ]
