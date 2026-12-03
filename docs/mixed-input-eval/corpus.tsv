@@ -374,7 +374,13 @@ ja	be-konnwoyaku	ベーコンを焼く
 ja,fixed	pinnwotateru	ピンを立てる
 
 # 改善サイクル 34（直す材料を足し直した）
-cap,mix	Gitnohookgaerrorwodasu	Gitのhookがerrorを出す
-mix	stagingdereleasewotamesu	stagingでreleaseを試す
-mix,holdout	forkwoupstreamnimergesuru	forkをupstreamにmergeする
-mix,holdout	patchnoversionwotagnisuru	patchのversionをtagにする
+cap,mix,fixed	Gitnohookgaerrorwodasu	Gitのhookがerrorを出す
+mix,fixed	stagingdereleasewotamesu	stagingでreleaseを試す
+mix,holdout,fixed	forkwoupstreamnimergesuru	forkをupstreamにmergeする
+mix,holdout,fixed	patchnoversionwotagnisuru	patchのversionをtagにする
+
+# 改善サイクル 34（直す材料を足し直した 2 回目）
+cap,mix	macOSnoiTermdebuildwoyarinaosu	macOSのiTermでbuildをやり直す
+mix,cap	forknoreleasebranchwosakuseisitekaraPRwoageru	forkのreleasebranchを作成してからPRを上げる
+cap,mix,holdout	Slacknochannelwopinsuru	Slackのchannelをpinする
+cap,mix,holdout	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
