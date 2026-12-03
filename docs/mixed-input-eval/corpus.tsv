@@ -313,3 +313,9 @@ cap,holdout,fixed	SwiftUInoviewwowakeru	SwiftUIのviewを分ける
 mix,holdout,fixed	cachenokeywohenkousuru	cacheのkeyを変更する
 cap,holdout,fixed	CIdelintgaotiteiru	CIでlintが落ちている
 mix,holdout,fixed	shellnoaliaswotukuru	shellのaliasを作る
+
+# 改善サイクル 31
+mix,cap	notenoreviewwoPRniokuru	noteのreviewをPRに送る
+mix,cap	nodeniPRwomergesuru	nodeにPRをmergeする
+mix,holdout	modulenoissuewotateru	moduleのissueを立てる
+mix,cap,holdout	toolnoPRwomergesuru	toolのPRをmergeする
