@@ -404,3 +404,10 @@ ja,fixed	kodomodetesutowoukeru	子供でテストを受ける
 ja,fixed	mokkudetesutosuru	モックでテストする
 ja	kotaedeshiganaide	答えでしかない
 ja	konpyu-tadekakuninsuru	コンピューターで確認する
+
+# 改善サイクル 36
+cap,mix	GitHubnoissue templatewokaeru	GitHubのissue templateを変える
+cap,mix	VSCodenoextensionwoinstallsuru	VSCodeのextensionをinstallする
+mix,holdout	rebasesitabranchwoforce pushsuru	rebaseしたbranchをforce pushする
+cap,mix,holdout	reviewgaowattaPRwomergesuru	reviewが終わったPRをmergeする
+ja	pinwonuku	ピンを抜く
