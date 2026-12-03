@@ -2919,9 +2919,9 @@
     "line": 432,
     "typed": "hisasiburiniuminiiku",
     "expected": "久しぶりに海に行く",
-    "output": "久しぶりに有mini行く",
-    "exact": false,
-    "ascii": false,
+    "output": "久しぶりに海に行く",
+    "exact": true,
+    "ascii": true,
     "tags": "holdout,ja"
   },
   {
@@ -2959,5 +2959,32 @@
     "exact": true,
     "ascii": true,
     "tags": "mix"
+  },
+  {
+    "line": 443,
+    "typed": "uminiiku",
+    "expected": "海に行く",
+    "output": "海に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 444,
+    "typed": "tominiiku",
+    "expected": "富に行く",
+    "output": "富に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 445,
+    "typed": "kyouhauminiiku",
+    "expected": "今日は海に行く",
+    "output": "今日は海に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "ja"
   }
 ]

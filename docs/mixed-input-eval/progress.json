@@ -910,5 +910,29 @@
     "detectorLines": 921,
     "minutes": 15.0,
     "tokens": 0
+  },
+  {
+    "cycle": 38,
+    "at": "2026-12-04T04:36",
+    "verdict": "人の手で直した",
+    "picked": "［規則を絞った］表記が 1 文字の語の読みの途中から英単語を始めない（海に行く が 有mini行く）",
+    "commit": "bff18fc",
+    "sentences": 332,
+    "exact": 293,
+    "ascii": 324,
+    "exactRate": 88.3,
+    "asciiRate": 97.6,
+    "jaSentences": 70,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 225,
+    "trainingExact": 197,
+    "holdoutSentences": 107,
+    "holdoutExact": 96,
+    "holdoutAscii": 105,
+    "holdoutAsciiRate": 98.1,
+    "fixed": 285,
+    "detectorLines": 935,
+    "minutes": null,
+    "tokens": null
   }
 ]

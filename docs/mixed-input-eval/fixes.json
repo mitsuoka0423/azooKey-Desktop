@@ -412,5 +412,14 @@
     "expected": "mockでtestを書く",
     "beforeOutput": "mockdetestを書く",
     "holdout": false
+  },
+  {
+    "cycle": 38,
+    "line": 432,
+    "tags": "holdout,ja",
+    "typed": "hisasiburiniuminiiku",
+    "expected": "久しぶりに海に行く",
+    "beforeOutput": "久しぶりに有mini行く",
+    "holdout": true
   }
 ]
