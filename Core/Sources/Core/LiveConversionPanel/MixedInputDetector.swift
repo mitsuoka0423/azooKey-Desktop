@@ -64,6 +64,15 @@ public enum MixedInputDetector {
         previous == next && "bcdfghjkmprstz".contains(next)
     }
 
+    /// `end` の前後の文字が、促音（っ）を作る重ねた子音の組か。前の文字がすでに前の文字と組んで促音になっているとき
+    /// （access｜suru の ss｜s は、ss が「っ」になったあとの s が 1 つ余る）は、後ろとは組まない
+    static func joinsAsSokuon(_ chars: [Character], end: Int) -> Bool {
+        guard end >= 1, end < chars.count, Self.isSokuonPair(chars[end - 1], chars[end]) else {
+            return false
+        }
+        return !(end >= 2 && chars[end - 2] == chars[end - 1])
+    }
+
     /// 打った文字を全部日本語として読んで変換したときの 1 位の語の並び
     public struct JapaneseReading: Sendable {
         public var elements: [DicdataElement]
@@ -223,7 +232,7 @@ public enum MixedInputDetector {
             // 母音の後ろに子音が続くのは、次の音節の頭（「kite｜kudasai」）
             return false
         }
-        return "aiueoy".contains(next) || Self.isSokuonPair(last, next) || (next == "h" && "cdstw".contains(last))
+        return "aiueoy".contains(next) || Self.joinsAsSokuon(chars, end: end) || (next == "h" && "cdstw".contains(last))
     }
 
     // MARK: - 辞書の当てはまり方による見分け
@@ -354,7 +363,7 @@ public enum MixedInputDetector {
             if "aiueoy".contains(self.chars[end]) {
                 return true
             }
-            if MixedInputDetector.isSokuonPair(self.chars[end - 1], self.chars[end]) {
+            if MixedInputDetector.joinsAsSokuon(self.chars, end: end) {
                 return true
             }
             return self.chars[end] == "h" && "cdstw".contains(self.chars[end - 1])

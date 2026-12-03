@@ -43,7 +43,7 @@ mix,fixed	konotoolwodeploysuru	このtoolをdeployする
 mix,fixed	testwokaitekudasai	testを書いてください
 mix,fixed	buildgasippaisita	buildが失敗した
 mix,fixed	errorgadeta	errorが出た
-mix	serverniaccesssuru	serverにaccessする
+mix,fixed	serverniaccesssuru	serverにaccessする
 mix,fixed	main branchnimergesuru	main branchにmergeする
 mix,fixed	kyouhagoogledekensaku	今日はgoogleで検索
 mix,fixed	asitanomeetingwotuika	明日のmeetingを追加
