@@ -120,10 +120,10 @@
     "line": 30,
     "typed": "sumimasenngamousukosimattekudasai",
     "expected": "すみませんがもう少し待ってください",
-    "output": "すみませんがもう少しmatteください",
-    "exact": false,
-    "ascii": false,
-    "tags": "ja"
+    "output": "すみませんがもう少し待ってください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
   },
   {
     "line": 31,
@@ -147,9 +147,9 @@
     "line": 33,
     "typed": "kitesimatta",
     "expected": "来てしまった",
-    "output": "kiteシマッタ",
+    "output": "きてしまった",
     "exact": false,
-    "ascii": false,
+    "ascii": true,
     "tags": "ja"
   },
   {
@@ -1060,5 +1060,41 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 150,
+    "typed": "hotfixwomergesitekaradeploysuru",
+    "expected": "hotfixをmergeしてからdeployする",
+    "output": "hotfixをmergeしてからdeployする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 151,
+    "typed": "Actionsnocachewoclearsuru",
+    "expected": "Actionsのcacheをclearする",
+    "output": "Actionsのcacheをclearする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 152,
+    "typed": "pull requestnodescriptionwokaku",
+    "expected": "pull requestのdescriptionを書く",
+    "output": "pull requestのdescriptionを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 153,
+    "typed": "iOSnobuildwotoosu",
+    "expected": "iOSのbuildを通す",
+    "output": "異OSのbuildを通す",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
   }
 ]

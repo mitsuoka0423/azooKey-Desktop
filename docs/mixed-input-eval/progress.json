@@ -238,5 +238,29 @@
     "detectorLines": 749,
     "minutes": 6.7,
     "tokens": 89575
+  },
+  {
+    "cycle": 10,
+    "at": "2026-12-03T19:23",
+    "verdict": "合格",
+    "picked": "英単語の後ろの付属語が次の語とつながる（merge＋site＋kara）",
+    "commit": "e35928f",
+    "sentences": 122,
+    "exact": 106,
+    "ascii": 112,
+    "exactRate": 86.9,
+    "asciiRate": 91.8,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 82,
+    "trainingExact": 76,
+    "holdoutSentences": 40,
+    "holdoutExact": 30,
+    "holdoutAscii": 32,
+    "holdoutAsciiRate": 80.0,
+    "fixed": 106,
+    "detectorLines": 754,
+    "minutes": 8.3,
+    "tokens": 94451
   }
 ]

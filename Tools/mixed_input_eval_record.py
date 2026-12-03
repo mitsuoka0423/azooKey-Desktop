@@ -27,6 +27,7 @@ def main():
     parser.add_argument("--tokens", type=int)
     parser.add_argument("--lines", type=int)
     parser.add_argument("--at")
+    parser.add_argument("--before", help="この回の前の JSON。あれば、この回で正解と一致するようになった文を fixes.json に書き足す")
     args = parser.parse_args()
 
     cases = json.load(open(args.json))["cases"]
@@ -64,6 +65,23 @@ def main():
     with open(PROGRESS, "w") as f:
         json.dump(rows, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    # この回で直った文（前は正解と一致せず、後は一致した文）
+    if args.before:
+        fixes_path = os.path.join(ROOT, "docs/mixed-input-eval/fixes.json")
+        fixes = json.load(open(fixes_path)) if os.path.exists(fixes_path) else []
+        fixes = [f for f in fixes if f["cycle"] != args.cycle]
+        before = {(c["typed"], c["expected"]): c for c in json.load(open(args.before))["cases"]}
+        for c in cases:
+            b = before.get((c["typed"], c["expected"]))
+            if b and not b["exact"] and c["exact"]:
+                fixes.append({
+                    "cycle": args.cycle, "line": c["line"], "tags": ",".join(c["tags"]), "typed": c["typed"],
+                    "expected": c["expected"], "beforeOutput": b["output"], "holdout": "holdout" in c["tags"],
+                })
+        fixes.sort(key=lambda f: (f["cycle"], f["line"]))
+        with open(fixes_path, "w") as f:
+            json.dump(fixes, f, ensure_ascii=False, indent=2)
+            f.write("\n")
     # 最新の例文ごとの結果（ページの「今の外れ」の表に使う）
     latest = [{k: c[k] for k in ("line", "typed", "expected", "output", "exact", "ascii")} | {"tags": ",".join(c["tags"])} for c in cases]
     with open(os.path.join(ROOT, "docs/mixed-input-eval/latest-cases.json"), "w") as f:

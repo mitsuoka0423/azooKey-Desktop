@@ -1,0 +1,137 @@
+[
+  {
+    "cycle": 1,
+    "line": 50,
+    "tags": "mix",
+    "typed": "configwokousinsuru",
+    "expected": "configを更新する",
+    "beforeOutput": "configォ更新する",
+    "holdout": false
+  },
+  {
+    "cycle": 1,
+    "line": 91,
+    "tags": "mix",
+    "typed": "bugwonaosite",
+    "expected": "bugを直して",
+    "beforeOutput": "ぶぐォ直して",
+    "holdout": false
+  },
+  {
+    "cycle": 2,
+    "line": 48,
+    "tags": "mix",
+    "typed": "kyouhagoogledekensaku",
+    "expected": "今日はgoogleで検索",
+    "beforeOutput": "今日はgoogled重検索",
+    "holdout": false
+  },
+  {
+    "cycle": 2,
+    "line": 96,
+    "tags": "cap",
+    "typed": "GoogledeAPIwosagasu",
+    "expected": "GoogleでAPIを探す",
+    "beforeOutput": "Googled重APIを探す",
+    "holdout": false
+  },
+  {
+    "cycle": 3,
+    "line": 69,
+    "tags": "cap",
+    "typed": "Swiftdekaku",
+    "expected": "Swiftで書く",
+    "beforeOutput": "Sウィftで書く",
+    "holdout": false
+  },
+  {
+    "cycle": 3,
+    "line": 88,
+    "tags": "cap,holdout",
+    "typed": "ChromedeURLwohiraku",
+    "expected": "ChromeでURLを開く",
+    "beforeOutput": "ChrおmedeURLを開く",
+    "holdout": true
+  },
+  {
+    "cycle": 4,
+    "line": 46,
+    "tags": "fixed,mix",
+    "typed": "serverniaccesssuru",
+    "expected": "serverにaccessする",
+    "beforeOutput": "serverにacceっっする",
+    "holdout": false
+  },
+  {
+    "cycle": 5,
+    "line": 111,
+    "tags": "fixed,mix",
+    "typed": "squash mergesite",
+    "expected": "squash mergeして",
+    "beforeOutput": "squash mergesite",
+    "holdout": false
+  },
+  {
+    "cycle": 6,
+    "line": 60,
+    "tags": "fixed,mix",
+    "typed": "terminaldecommandwojikkousuru",
+    "expected": "terminalでcommandを実行する",
+    "beforeOutput": "terminaldecoッマンどぉ実行する",
+    "holdout": false
+  },
+  {
+    "cycle": 7,
+    "line": 70,
+    "tags": "cap,fixed",
+    "typed": "AWSnoS3niupload suru",
+    "expected": "AWSのS3にupload する",
+    "beforeOutput": "AWSnoS3にupload する",
+    "holdout": false
+  },
+  {
+    "cycle": 8,
+    "line": 68,
+    "tags": "cap,fixed",
+    "typed": "iPhonedetesutosuru",
+    "expected": "iPhoneでテストする",
+    "beforeOutput": "異Phoneでテストする",
+    "holdout": false
+  },
+  {
+    "cycle": 9,
+    "line": 94,
+    "tags": "cap,fixed,holdout",
+    "typed": "Dockerdeimagewobuildsuru",
+    "expected": "Dockerでimageをbuildする",
+    "beforeOutput": "Dockerd重imageをbuildする",
+    "holdout": true
+  },
+  {
+    "cycle": 9,
+    "line": 145,
+    "tags": "cap,fixed",
+    "typed": "GitHubdetagwopushsuru",
+    "expected": "GitHubでtagをpushする",
+    "beforeOutput": "GitHubd重tagをpushする",
+    "holdout": false
+  },
+  {
+    "cycle": 10,
+    "line": 30,
+    "tags": "fixed,ja",
+    "typed": "sumimasenngamousukosimattekudasai",
+    "expected": "すみませんがもう少し待ってください",
+    "beforeOutput": "すみませんがもう少しmatteください",
+    "holdout": false
+  },
+  {
+    "cycle": 10,
+    "line": 150,
+    "tags": "fixed,mix",
+    "typed": "hotfixwomergesitekaradeploysuru",
+    "expected": "hotfixをmergeしてからdeployする",
+    "beforeOutput": "hotfixをmergesiteからdeployする",
+    "holdout": false
+  }
+]
