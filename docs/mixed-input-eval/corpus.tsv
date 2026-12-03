@@ -225,3 +225,5 @@ mix	siteniaccesssitekaraissuewoclosesuru	siteにaccessしてからissueをclose�
 cap,fixed	iPadnoGitHubdePRwomiru	iPadのGitHubでPRを見る
 cap,holdout,fixed	GitHubnoNextJSwoupdatesuru	GitHubのNextJSをupdateする
 mix,holdout,fixed	commitnoauthorwokakuninsuru	commitのauthorを確認する
+cap	GitHubnoWikinopagewokaku	GitHubのWikiのpageを書く
+mix	workflowgaotitanodeissuewotateta	workflowが落ちたのでissueを立てた
