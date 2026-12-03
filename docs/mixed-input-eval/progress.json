@@ -310,5 +310,29 @@
     "detectorLines": 777,
     "minutes": 10.2,
     "tokens": 87047
+  },
+  {
+    "cycle": 13,
+    "at": "2026-12-03T19:52",
+    "verdict": "直すものなし",
+    "picked": "（直す材料の外れが人の判断待ちと漢字の選び方だけ）",
+    "commit": "",
+    "sentences": 134,
+    "exact": 119,
+    "ascii": 127,
+    "exactRate": 88.8,
+    "asciiRate": 94.8,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 88,
+    "trainingExact": 82,
+    "holdoutSentences": 46,
+    "holdoutExact": 37,
+    "holdoutAscii": 40,
+    "holdoutAsciiRate": 87.0,
+    "fixed": 119,
+    "detectorLines": 777,
+    "minutes": 5.0,
+    "tokens": 0
   }
 ]

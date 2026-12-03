@@ -1168,5 +1168,41 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 168,
+    "typed": "workflowworetrysuru",
+    "expected": "workflowをretryする",
+    "output": "workflowをretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 169,
+    "typed": "Reactnocomponentwosplitsuru",
+    "expected": "Reactのcomponentをsplitする",
+    "output": "Reactのcomponentをsplitする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 170,
+    "typed": "branchwodeletesitekaraclosesuru",
+    "expected": "branchをdeleteしてからcloseする",
+    "output": "branchをdeleteしてからcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 171,
+    "typed": "GitHubnoissuewoclosesita",
+    "expected": "GitHubのissueをcloseした",
+    "output": "GitHubのissueをcloseした",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   }
 ]
