@@ -239,3 +239,9 @@ cap,fixed	iCloudnosyncwokakuninsuru	iCloudのsyncを確認する
 mix	mergesitekaraissuegaclosesaretakakuninsuru	mergeしてからissueがcloseされたか確認する
 cap,holdout,fixed	GitHubPagesnodeploywokakuninsuru	GitHubPagesのdeployを確認する
 mix,holdout,fixed	forkwomain branchnisyncsite	forkをmain branchにsyncして
+
+# 改善サイクル 24
+cap	SlackdePRnoreviewwoonegaisuru	SlackでPRのreviewをお願いする
+mix	reviewerwoassignsitekaraapprovesuru	reviewerをassignしてからapproveする
+mix,holdout	releasenotagwopushsuru	releaseのtagをpushする
+cap,holdout	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
