@@ -365,7 +365,7 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      self.isFollowedByParticleWo(end) || self.isFollowedByParticleAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
+                      self.isFollowedByParticleWo(end) || self.isFollowedByParticleAfterN(start, end) || self.isFollowedByParticleWoAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
                       self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
@@ -480,6 +480,15 @@ public enum MixedInputDetector {
                 return false
             }
             return self.chars[end + 1] == "o" || self.chars[end + 1] == "i"
+        }
+
+        /// 「n」で終わる長い語（5 文字以上）の直後に、助詞「を」を打つ「wo」が続くか。英単語の後ろの助詞「を」と読む
+        /// （「token＋wo」が「都県を」）。短い語（「kenwo」「honwo」）は日本語の「…んを」と区別がつかないので 5 文字から
+        private func isFollowedByParticleWoAfterN(_ start: Int, _ end: Int) -> Bool {
+            guard end - start >= 5, end + 1 < self.chars.count, self.chars[end - 1] == "n" else {
+                return false
+            }
+            return self.chars[end] == "w" && self.chars[end + 1] == "o"
         }
 
         /// 「で」で終わる語の直後に「wo」が続くか。助詞「で」のすぐ後ろに「を」は来ない（「でを」とは言わない）ので、

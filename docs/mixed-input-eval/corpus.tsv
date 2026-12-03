@@ -90,7 +90,7 @@ cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
 prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
 mix,fixed	bugwonaosite	bugを直して
 cap,fixed	Reactdecomponentwotukuru	Reactでcomponentを作る
-mix	tokenwokousinsuru	tokenを更新する
+mix,fixed	tokenwokousinsuru	tokenを更新する
 cap,holdout,fixed	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
 mix,fixed	mergesitekarareleasesuru	mergeしてからreleaseする
 cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
