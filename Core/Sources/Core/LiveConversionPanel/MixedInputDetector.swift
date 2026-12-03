@@ -318,7 +318,8 @@ public enum MixedInputDetector {
                 } else if self.chars[start].isLowercase, clean[start - segmentStart],
                           // 全体の読みと位置が合う所からだけ（commit｜site の s は、全体の読みでは「つぃ」の途中）
                           self.alignedPrefixes[start],
-                          let end = self.wordEnd(from: start, avoiding: ruleRanges, isClean: { clean[$0 - segmentStart] }) {
+                          let end = self.wordEnd(from: start, avoiding: ruleRanges, isClean: { clean[$0 - segmentStart] }),
+                          !self.isOvershadowedByLongerWord(start..<end, avoiding: ruleRanges, segmentStart: segmentStart, clean: clean) {
                     found.append(start..<end)
                     start = end
                 } else {
@@ -331,6 +332,21 @@ public enum MixedInputDetector {
                 }
             }
             return found
+        }
+
+        /// ローマ字としても読める短い英単語（「noli」）が、その途中から始まって後ろへ長く続く英単語（「link」）の頭にすぎないか。
+        /// 途中から始まる語は、そこまでが日本語として読み切れ、全体の読みと位置が合うものだけを見る
+        private func isOvershadowedByLongerWord(_ range: Range<Int>, avoiding ruleRanges: [Range<Int>], segmentStart: Int, clean: [Bool]) -> Bool {
+            guard MixedInputDetector.isCleanRomaji(self.chars[range], inputStyle: self.inputStyle) else {
+                return false
+            }
+            return ((range.lowerBound + 1)..<range.upperBound).contains { inner in
+                guard self.chars[inner].isLowercase, clean[inner - segmentStart], self.alignedPrefixes[inner],
+                      let innerEnd = self.wordEnd(from: inner, avoiding: ruleRanges, isClean: { clean[$0 - segmentStart] }) else {
+                    return false
+                }
+                return innerEnd > range.upperBound
+            }
         }
 
         /// `start` から始まる英単語の終わり。見つからなければ `nil`
