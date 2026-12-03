@@ -2005,5 +2005,113 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed"
+  },
+  {
+    "line": 297,
+    "typed": "ChatGPTdePRnodescriptionwokaku",
+    "expected": "ChatGPTでPRのdescriptionを書く",
+    "output": "ChatGPTでPRのdescriptionを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 298,
+    "typed": "workflowdetaskworetrysuru",
+    "expected": "workflowでtaskをretryする",
+    "output": "workflowでtaskをretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 299,
+    "typed": "Linearnoissuewoassignsuru",
+    "expected": "Linearのissueをassignする",
+    "output": "Linearのissueをassignする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 300,
+    "typed": "mergesitaPRnotitlewokaeru",
+    "expected": "mergeしたPRのtitleを変える",
+    "output": "merge下PRのtitleを変える",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,holdout,mix"
+  },
+  {
+    "line": 301,
+    "typed": "sessionnitokenwoiretekudasai",
+    "expected": "sessionにtokenを入れてください",
+    "output": "sessionにtokenを入れてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 302,
+    "typed": "merge commitwoPRniireru",
+    "expected": "merge commitをPRに入れる",
+    "output": "merge commitをPRに入れる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 303,
+    "typed": "GitHubnoUIdeSHAwokopi-suru",
+    "expected": "GitHubのUIでSHAをコピーする",
+    "output": "GitHubのUIでSHAをコピーする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 304,
+    "typed": "repositorynoURLwoPRniharu",
+    "expected": "repositoryのURLをPRに貼る",
+    "output": "repositoryのURLをPRに貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 305,
+    "typed": "rubynogemwoupdatesuru",
+    "expected": "rubyのgemをupdateする",
+    "output": "rubyのgemをupdateする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 306,
+    "typed": "nginxnoconfigwoPRdereviewsuru",
+    "expected": "nginxのconfigをPRでreviewする",
+    "output": "nginxのconfigをPRでreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 307,
+    "typed": "monorepodeCIwoyarinaosu",
+    "expected": "monorepoでCIをやり直す",
+    "output": "monorepoでCIをやり直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 308,
+    "typed": "sandboxnoPRwoclosesuru",
+    "expected": "sandboxのPRをcloseする",
+    "output": "sandboxのPRをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
   }
 ]

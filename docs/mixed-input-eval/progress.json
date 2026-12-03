@@ -718,5 +718,29 @@
     "detectorLines": 885,
     "minutes": 16.3,
     "tokens": 105401
+  },
+  {
+    "cycle": 30,
+    "at": "2026-12-04T00:58",
+    "verdict": "直すものなし",
+    "picked": "（直す材料の外れは文の頭の英単語だけで、すべて人の判断待ち）",
+    "commit": "",
+    "sentences": 235,
+    "exact": 215,
+    "ascii": 228,
+    "exactRate": 91.5,
+    "asciiRate": 97.0,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 151,
+    "trainingExact": 139,
+    "holdoutSentences": 84,
+    "holdoutExact": 76,
+    "holdoutAscii": 82,
+    "holdoutAsciiRate": 97.6,
+    "fixed": 214,
+    "detectorLines": 885,
+    "minutes": 15.0,
+    "tokens": 0
   }
 ]
