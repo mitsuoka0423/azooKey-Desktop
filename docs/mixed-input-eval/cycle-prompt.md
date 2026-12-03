@@ -27,13 +27,17 @@
 2. **例文を足す**：`corpus.tsv` の末尾に、新しい混在文を 4 つ足す。2 つは直す材料（タグは `ja`・`mix`・`cap`・`prefix` から）、2 つは確かめるだけ（タグに `holdout` を足す）
    - すでにある文と似すぎない、人が実際に打ちそうな自然な文にする（開発・仕事・日常の会話など）
    - 4 文のうち少なくとも 2 文は、GitHub の言葉（pull request・PR・issue・merge・rebase・commit・push・fork・branch・review・approve・CI・Actions・workflow・conflict・release・tag など）を含む文にする。`-` を含む語（cherry-pick）は長音として打たれるので使わない
+   - 直す材料の 2 文は、今の実装で外れそうな文をねらって作る。規則（`MixedInputDetector.swift`）を読み、見分けにくそうな形を選ぶ。たとえば次のような形（holdout の文は見ない）
+     - 大文字と小文字が混ざる名前（CamelCase の製品名・サービス名、小文字 1 字で始まる名前）や、大文字の略語のすぐ後ろに助詞が続く形
+     - ローマ字としても読める英単語（token・note・made・site・kite のような形）や、英単語の終わりと助詞がつながって別の音節になる形
+     - 英単語が 2 つ以上続く形、空白をはさむ形、英単語のあとに長い日本語が続く形
    - 正解の文を先に決め、そこから打つキーを作る。打つキーの決まりはファイルの先頭にある（空白は Shift+Space、`-` は長音、文末の「ん」は `nn`）
    - 足したら `git add docs/mixed-input-eval/corpus.tsv && git commit -m "改善サイクル {{CYCLE}}：例文を足す"`
 3. **測る（前）**：`Tools/mixed_input_eval.sh {{WORKDIR}}/before.json --all`。報告は `{{WORKDIR}}/before.md`
    - 2. で足した文のうち、ここですでに正解と一致した文には `fixed` を足し、`git commit -m "改善サイクル {{CYCLE}}：一致した例文を固定する"` してから、もう一度この 3. で測り直す（最初から一致している文も、あとの回で崩れないように守るため）
 4. **外れを選ぶ**：`holdout` でも `fixed` でもない外れから 1 種類を選ぶ
    - 英語とも日本語とも読める語（`kite`＝来て / kite）のように、規則を足すと別の文を壊すしかないもの、正解の文そのものが怪しいものは直さない。`human-decisions.md` に 1 行書き、別の外れを選ぶ
-   - 直せる外れがなければ、5.〜8. を飛ばして 9. へ（合否は「直すものなし」）
+   - 直せる外れがなければ、2. に戻って直す材料の文を 2 つ足し（これも外れそうな形をねらう）、3. から測り直す。これを 2 回まで繰り返し、それでも直せる外れがなければ、5.〜8. を飛ばして 9. へ（合否は「直すものなし」）
 5. **直す**：守ることの範囲だけを変える。今の規則の考え方（`docs/live-conversion-panel/spec.md` の 10.4）に沿わせ、特定の例文だけに効く書き方（語の一覧への決め打ちなど）は避ける
 6. **確かめる（後）**：`Tools/mixed_input_eval.sh {{WORKDIR}}/after.json --all`
 7. **合否**：`python3 -I Tools/mixed_input_eval_compare.py {{WORKDIR}}/before.json {{WORKDIR}}/after.json`
