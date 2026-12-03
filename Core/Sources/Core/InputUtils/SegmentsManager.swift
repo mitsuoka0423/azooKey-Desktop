@@ -20,19 +20,32 @@ public final class SegmentsManager {
     /// テストなどの設定注入のための型。外部には設定を露出させない。
     public struct Context {
         public init() {}
-        public init(useZenzai: Bool, resourcesDirectoryURL: URL? = nil, forceLiveConversionPanel: Bool = false, now: @escaping () -> Date = Date.init) {
+        public init(
+            useZenzai: Bool,
+            resourcesDirectoryURL: URL? = nil,
+            forceLiveConversionPanel: Bool = false,
+            forceComputedCandidates: Bool = false,
+            now: @escaping () -> Date = Date.init,
+            makeUUID: @escaping () -> UUID = UUID.init
+        ) {
             self.useZenzai = useZenzai
             self.resourcesDirectoryURL = resourcesDirectoryURL
             self.forceLiveConversionPanel = forceLiveConversionPanel
+            self.forceComputedCandidates = forceComputedCandidates
             self.now = now
+            self.makeUUID = makeUUID
         }
 
         var useZenzai: Bool = true
         var resourcesDirectoryURL: URL?
         /// 設定に関わらず変換パネルをオンとして扱う（テスト用）
         var forceLiveConversionPanel = false
+        /// 設定に関わらず計算した候補を出す（テスト用）
+        var forceComputedCandidates = false
         /// 日時の候補に使う今の時刻（テストで固定するため）
         var now: () -> Date = Date.init
+        /// 計算した候補の UUID の元（テストで固定するため）
+        var makeUUID: () -> UUID = UUID.init
     }
 
     public weak var delegate: (any SegmentManagerDelegate)?
@@ -511,7 +524,10 @@ public final class SegmentsManager {
         guard let rawCandidates = self.engineCandidatesList else {
             return nil
         }
-        return Self.inserting(self.dateTimeCandidates(), into: rawCandidates)
+        let computed = self.computedCandidates()
+        let texts = Set(computed.map(\.text))
+        // 計算した候補は先頭に置く（打った書き方そのものを日本語として読んだ候補は役に立たないため）
+        return computed + Self.inserting(self.dateTimeCandidates(), into: rawCandidates).filter { !texts.contains($0.text) }
     }
 
     /// 日時の候補は、今の候補の 3 番目から入れる。同じ表記の候補は日時の側に寄せる
@@ -542,6 +558,65 @@ public final class SegmentsManager {
                 isLearningTarget: false
             )
         }
+    }
+
+    private var computedCandidatesEnabled: Bool {
+        self.context.forceComputedCandidates || Config.ComputedCandidates().value
+    }
+
+    /// 打ったキーの並び全体。変換キーの区切りなどが入っているときは `nil`
+    private func wholeTypedText() -> String? {
+        var typed = ""
+        for element in self.composingText.input {
+            guard let character = Self.typedCharacter(element.piece) else {
+                return nil
+            }
+            typed.append(character)
+        }
+        return typed
+    }
+
+    /// `uuid()`・`hex(dadada)` など、打ったキーの並び全体が計算した候補を出す書き方のときの候補の文字列
+    private func computedCandidateTexts() -> [String] {
+        guard self.computedCandidatesEnabled, !self.didExperienceSegmentEdition, let typed = self.wholeTypedText() else {
+            return []
+        }
+        return ComputedCandidates.candidates(typed: typed, now: self.context.now(), makeUUID: self.context.makeUUID)
+    }
+
+    private func computedCandidates() -> [Candidate] {
+        let reading = self.composingText.convertTarget
+        return self.computedCandidateTexts().map { text in
+            Candidate(
+                text: text,
+                value: 0,
+                composingCount: .inputCount(self.composingText.input.count),
+                lastMid: MIDData.一般.mid,
+                data: [DicdataElement(word: text, ruby: reading.toKatakana(), cid: CIDData.固有名詞.cid, mid: MIDData.一般.mid, value: 0)],
+                // 毎回変わるので学習しない
+                isLearningTarget: false
+            )
+        }
+    }
+
+    /// 変換パネルで、打ったキーの並び全体が計算した候補を出す書き方になったら、全体を英字のまま渡す（「うういd（）」ではなく「uuid()」）
+    private func applyComputedCandidateTrigger() -> Bool {
+        guard self.liveConversionPanelEnabled,
+              self.computedCandidatesEnabled,
+              self.lastInputStyle != .direct,
+              self.composingText.isAtEndIndex,
+              let typed = self.wholeTypedText(),
+              ComputedCandidates.isTrigger(typed: typed) else {
+            return false
+        }
+        let elements = self.composingText.input
+        guard elements.contains(where: { $0.inputStyle != .direct }) else {
+            return true
+        }
+        var rebuilt = ComposingText()
+        rebuilt.insertAtCursorPosition(elements.map { .init(piece: $0.piece, inputStyle: .direct) })
+        self.composingText = rebuilt
+        return true
     }
 
     private var engineCandidatesList: [Candidate]? {
@@ -1225,7 +1300,12 @@ public final class SegmentsManager {
 
     /// エンジンの文節の列に、⇧← → で変えた区切りを当てたもの。表記の覆いかぶせはまだ当てない
     private func baseLiveConversionClauses() -> [LiveConversionClause] {
-        self.liveConversionPanelState.segmented(self.rawLiveConversionClauses(), convert: self.topSurface(for:))
+        if !self.computedCandidateTexts().isEmpty {
+            // 計算した候補を出す書き方は、全体を 1 つの文節にする
+            let text = self.composingText.convertTarget
+            return [.init(reading: text, surface: text)]
+        }
+        return self.liveConversionPanelState.segmented(self.rawLiveConversionClauses(), convert: self.topSurface(for:))
     }
 
     /// 区切りを変えた文節の表記。読みを辞書変換した候補のうち、かなだけではない最初のもの（なければ読みのまま）
@@ -1281,6 +1361,9 @@ public final class SegmentsManager {
 
     /// 日本語と英語が混ざった入力のうち、英単語の部分を英字のままエンジンに渡すよう、入力方式を付け替える
     private func applyMixedInputDetection() {
+        if self.applyComputedCandidateTrigger() {
+            return
+        }
         guard self.liveConversionPanelEnabled,
               let checker = self.cachingEnglishWordChecker,
               self.lastInputStyle != .direct,
@@ -1465,9 +1548,8 @@ public final class SegmentsManager {
             engineSurface: clause.surface,
             reading: reading,
             dictionaryCandidates: dictionaryCandidates,
-            dateTimeCandidates: Config.DateTimeCandidates().value
-                ? DateTimeCandidates.candidates(reading: reading, now: self.context.now())
-                : [],
+            dateTimeCandidates: (clauses.count == 1 ? self.computedCandidateTexts() : [])
+                + (Config.DateTimeCandidates().value ? DateTimeCandidates.candidates(reading: reading, now: self.context.now()) : []),
             typed: self.typedLetters(clauses, at: index)
         )
     }

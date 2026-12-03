@@ -7,6 +7,7 @@ struct ConfigWindow: View {
     @ConfigState private var liveConversionPanel = Config.LiveConversionPanel()
     @ConfigState private var mixedInputDetection = Config.MixedInputDetection()
     @ConfigState private var dateTimeCandidates = Config.DateTimeCandidates()
+    @ConfigState private var computedCandidates = Config.ComputedCandidates()
     @ConfigState private var voiceInput = Config.VoiceInput()
     @ConfigState private var voiceInputShortcut = Config.VoiceInputShortcut()
     @ConfigState private var voiceRecognitionEngine = Config.VoiceRecognitionEngine()
@@ -549,6 +550,8 @@ struct ConfigWindow: View {
                 }
                 .help("変換パネルで「打ったままの英字」や、かな・漢字の候補を選び直して覚えた見分けを、すべて消します。")
                 Toggle("「きょう」「いま」などで日付・時刻を候補に出す", isOn: $dateTimeCandidates)
+                Toggle("uuid()・hex(…)・unix(…) などで計算した候補を出す", isOn: $computedCandidates)
+                    .help("uuid() で新しい UUID、hex(dadada)・rgb(59,130,246) で色の書き方、unix(1795782215) で日時、iso()・unix() で今の日時を候補に出します。")
                 HStack {
                     TextField("変換プロフィール", text: $zenzaiProfile, prompt: Text("例：田中太郎/高校生"))
                     helpButton(
