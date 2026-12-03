@@ -95,3 +95,16 @@
 - 合否：`python3 -I Tools/mixed_input_eval_compare.py <前の JSON> <後の JSON>`
   - 前と後で例文が同じ、Core のテストが通る、前に合っていた文が 1 つも崩れない（`fixed` でない文も含む）、日本語の文を英語と誤った数が増えない、`holdout` が下がらない、直す材料が 1 文以上良くなる
 - 記録：[loop-log.md](loop-log.md)、[human-decisions.md](human-decisions.md)
+
+## 9. 経過を見る
+
+- 回ごとの指標は `docs/mixed-input-eval/progress.json`（1 回 1 行）、いちばん新しい回の例文ごとの結果は `latest-cases.json` に置く
+- 親は、子の報告を確かめたあと（差分を読み、`Tools/mixed_input_eval.sh <JSON> --all` を回し直したあと）、その JSON から記録する
+
+  ```sh
+  python3 -I Tools/mixed_input_eval_record.py --cycle N --json <確かめた JSON> \
+      --verdict 合格 --picked "直した外れ" --commit <sha> --minutes <分> --tokens <子の使用量>
+  ```
+
+- 経過を見るページ（claude.ai のダッシュボード「混在入力の改善経過」）は、この 2 つのファイルを読む。親は記録したあと、2 つを上げ直し、ページの元データを新しいものに差し替える
+- ページに出すもの：今の完全一致・英字一致・holdout の英字一致・日本語の文を英語と誤った数・規則のファイルの行数（始める前との差）、回ごとの一致率の線グラフ、行数と止める目安の線グラフ、各回の記録の表、今の外れの表
