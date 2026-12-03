@@ -670,5 +670,29 @@
     "detectorLines": 867,
     "minutes": 10.5,
     "tokens": 99895
+  },
+  {
+    "cycle": 28,
+    "at": "2026-12-04T00:26",
+    "verdict": "合格",
+    "picked": "［不自然さを広げた］英単語の後ろの日本語にならない子音の並び（main＋branch が 枚nbranch）",
+    "commit": "8497286",
+    "sentences": 213,
+    "exact": 197,
+    "ascii": 209,
+    "exactRate": 92.5,
+    "asciiRate": 98.1,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 137,
+    "trainingExact": 127,
+    "holdoutSentences": 76,
+    "holdoutExact": 70,
+    "holdoutAscii": 75,
+    "holdoutAsciiRate": 98.7,
+    "fixed": 197,
+    "detectorLines": 883,
+    "minutes": 8.1,
+    "tokens": 87466
   }
 ]

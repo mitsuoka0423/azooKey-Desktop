@@ -1524,10 +1524,10 @@
     "line": 221,
     "typed": "mainbranchnomergewomatu",
     "expected": "mainbranchのmergeを待つ",
-    "output": "枚nbranchのmergeを待つ",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "mainbranchのmergeを待つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 224,
@@ -1879,5 +1879,41 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 279,
+    "typed": "TypeScriptnotypewoPRdereviewsuru",
+    "expected": "TypeScriptのtypeをPRでreviewする",
+    "output": "TypeScriptのtypeをPRでreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 280,
+    "typed": "Terraformnomodulewoforksuru",
+    "expected": "Terraformのmoduleをforkする",
+    "output": "Terraformのmoduleをforkする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 281,
+    "typed": "hotfixnotagwopushsuru",
+    "expected": "hotfixのtagをpushする",
+    "output": "hotfixのtagをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 282,
+    "typed": "PRnoreviewcommentworesolvesuru",
+    "expected": "PRのreviewcommentをresolveする",
+    "output": "PRのreviewcommentをresolveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   }
 ]

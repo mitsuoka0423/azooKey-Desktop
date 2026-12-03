@@ -331,5 +331,14 @@
     "expected": "VSCodeでterminalを開く",
     "beforeOutput": "VSCオデでterminalを開く",
     "holdout": false
+  },
+  {
+    "cycle": 28,
+    "line": 221,
+    "tags": "fixed,mix",
+    "typed": "mainbranchnomergewomatu",
+    "expected": "mainbranchのmergeを待つ",
+    "beforeOutput": "枚nbranchのmergeを待つ",
+    "holdout": false
   }
 ]
