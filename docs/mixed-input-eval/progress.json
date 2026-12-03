@@ -550,5 +550,29 @@
     "detectorLines": 806,
     "minutes": 7.0,
     "tokens": 85782
+  },
+  {
+    "cycle": 23,
+    "at": "2026-12-03T23:22",
+    "verdict": "合格",
+    "picked": "［個別の規則］大文字の英単語の途中から小文字の語を探さない（Actions＋no＋workflow）",
+    "commit": "347144a",
+    "sentences": 184,
+    "exact": 167,
+    "ascii": 178,
+    "exactRate": 90.8,
+    "asciiRate": 96.7,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 121,
+    "trainingExact": 112,
+    "holdoutSentences": 63,
+    "holdoutExact": 55,
+    "holdoutAscii": 60,
+    "holdoutAsciiRate": 95.2,
+    "fixed": 167,
+    "detectorLines": 828,
+    "minutes": 8.9,
+    "tokens": 103654
   }
 ]

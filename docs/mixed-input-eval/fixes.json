@@ -286,5 +286,14 @@
     "expected": "iOSのbuildを通す",
     "beforeOutput": "異OSのbuildを通す",
     "holdout": false
+  },
+  {
+    "cycle": 23,
+    "line": 112,
+    "tags": "cap,fixed",
+    "typed": "GitHub Actionsnoworkflowgaotita",
+    "expected": "GitHub Actionsのworkflowが落ちた",
+    "beforeOutput": "GitHub Actionsnoworkfぉwが落ちた",
+    "holdout": false
   }
 ]

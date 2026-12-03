@@ -768,10 +768,10 @@
     "line": 112,
     "typed": "GitHub Actionsnoworkflowgaotita",
     "expected": "GitHub Actionsのworkflowが落ちた",
-    "output": "GitHub Actionsnoworkfぉwが落ちた",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "GitHub Actionsのworkflowが落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 113,
@@ -1618,5 +1618,41 @@
     "exact": false,
     "ascii": true,
     "tags": "holdout,mix"
+  },
+  {
+    "line": 238,
+    "typed": "iCloudnosyncwokakuninsuru",
+    "expected": "iCloudのsyncを確認する",
+    "output": "iCloudのsyncを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 239,
+    "typed": "mergesitekaraissuegaclosesaretakakuninsuru",
+    "expected": "mergeしてからissueがcloseされたか確認する",
+    "output": "mergeしてからissueがcloseされた確認する",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 240,
+    "typed": "GitHubPagesnodeploywokakuninsuru",
+    "expected": "GitHubPagesのdeployを確認する",
+    "output": "GitHubPagesのdeployを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 241,
+    "typed": "forkwomain branchnisyncsite",
+    "expected": "forkをmain branchにsyncして",
+    "output": "forkをmain branchにsyncして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   }
 ]
