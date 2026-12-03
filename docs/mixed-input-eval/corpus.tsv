@@ -327,7 +327,7 @@ mix,holdout	branchnoconflictwokaisyousita	branchのconflictを解消した
 mix,holdout,fixed	tagwopushsitekararelease	tagをpushしてからrelease
 
 # 改善サイクル 33
-mix,cap	dependabotnoPRwoapprovesuru	dependabotのPRをapproveする
+mix,cap,fixed	dependabotnoPRwoapprovesuru	dependabotのPRをapproveする
 ja	kyouhasitenokaigidesu	今日は支店の会議です
-mix,holdout	forkwosyncsitekararebase	forkをsyncしてからrebase
-cap,holdout	pull requestnoCIgakowareteiru	pull requestのCIが壊れている
+mix,holdout,fixed	forkwosyncsitekararebase	forkをsyncしてからrebase
+cap,holdout,fixed	pull requestnoCIgakowareteiru	pull requestのCIが壊れている
