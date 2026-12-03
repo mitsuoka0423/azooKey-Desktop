@@ -127,7 +127,7 @@ mix,fixed	reviewnocommentnireplysuru	reviewのcommentにreplyする
 cap,fixed	Draft PRwoReadynisuru	Draft PRをReadyにする
 mix,holdout,fixed	pull requestnotitlewohensyuusuru	pull requestのtitleを編集する
 ja,holdout,fixed	konotikettohamoutojirareta	このチケットはもう閉じられた
-mix	commit messagewokakinaosu	commit messageを書き直す
-cap	GitHubnoissuewoclosesuru	GitHubのissueをcloseする
-mix,holdout	pull requestwomergesitekarabranchwokesu	pull requestをmergeしてからbranchを消す
+mix,fixed	commit messagewokakinaosu	commit messageを書き直す
+cap,fixed	GitHubnoissuewoclosesuru	GitHubのissueをcloseする
+mix,holdout,fixed	pull requestwomergesitekarabranchwokesu	pull requestをmergeしてからbranchを消す
 cap,holdout	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
