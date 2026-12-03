@@ -185,5 +185,5 @@ mix,holdout,fixed	forkwosakuseisitekarabranchwokiru	forkを作成してからbra
 cap,holdout	GitLabnoCIgaotita	GitLabのCIが落ちた
 mix,fixed	personal access tokenwoiretekudasai	personal access tokenを入れてください
 cap,fixed	GitHubActionsdebuildgasippaisita	GitHubActionsでbuildが失敗した
-cap	PRnotitlewohenkousuru	PRのtitleを変更する
-mix	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
+cap,fixed	PRnotitlewohenkousuru	PRのtitleを変更する
+mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
