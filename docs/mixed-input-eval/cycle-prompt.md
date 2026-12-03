@@ -47,6 +47,7 @@
    4. 1〜3 で直らないときだけ、新しい個別の規則を足す。そのときはコミットメッセージに「1〜3 で直らなかった理由」を書く
    - どれで直したか（語彙・不自然さ・規則を広げた・個別の規則）を、`loop-log.md` のメモと報告に書く
    - どの直し方でも、今の規則の考え方（`docs/live-conversion-panel/spec.md` の 10.4・10.5）に沿わせ、特定の例文だけに効く書き方は避ける。`DeveloperVocabulary` に足すのは、開発の言葉や製品名として一般に通じる語に限る（例文に出た語をそのまま足すだけの直しにしない）
+   - 直したら、例文にない日本語だけの文で崩れないかも試す。とくに、英単語と同じ綴りになるカタカナ語（ライン＝rain、サイン＝sain、パン＝pann など）や、直した形に近い日本語の文を 5 文以上、小さなテストで打って確かめる。英字が出たら直し方を変える。崩れかけた文は ja の例文として足し、`fixed` を付ける（33 回目に、icon＋wo の直しが「ラインを引く」を「rainを引く」にした）
 6. **確かめる（後）**：`Tools/mixed_input_eval.sh {{WORKDIR}}/after.json --all`
 7. **合否**：`python3 -I Tools/mixed_input_eval_compare.py {{WORKDIR}}/before.json {{WORKDIR}}/after.json`
 8. **合格なら**：「新しく正解と一致した行」すべてのタグに `fixed` を足す。`swiftlint --quiet --strict` が通ることを確かめ、`git add -A Core docs && git commit` する。コミットメッセージには、直した外れと、合否のスクリプトが出した指標の表を書き、最後に `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` を付ける

@@ -317,8 +317,8 @@ mix,holdout,fixed	shellnoaliaswotukuru	shellのaliasを作る
 # 改善サイクル 31
 mix,cap,fixed	notenoreviewwoPRniokuru	noteのreviewをPRに送る
 mix,cap,fixed	nodeniPRwomergesuru	nodeにPRをmergeする
-mix,holdout	modulenoissuewotateru	moduleのissueを立てる
-mix,cap,holdout	toolnoPRwomergesuru	toolのPRをmergeする
+mix,holdout,fixed	modulenoissuewotateru	moduleのissueを立てる
+mix,cap,holdout,fixed	toolnoPRwomergesuru	toolのPRをmergeする
 
 # 改善サイクル 32
 ja,fixed	notaritositaumiwomiru	のたりとした海を見る
@@ -335,3 +335,31 @@ cap,holdout,fixed	pull requestnoCIgakowareteiru	pull requestのCIが壊れてい
 # 33 回目の直し（n で終わる 4 文字の語＋を）が崩した日本語の文。この形を英語にする直しを防ぐ（2026-12-04）
 ja,fixed	rainwohiku	ラインを引く
 ja,fixed	konorainwokaku	このラインを書く
+
+# 英単語と同じ綴りになりやすいカタカナ語・語を含む日本語の文（2026-12-04、33 回目の取り消しのあと）
+ja,fixed	sainwosuru	サインをする
+ja,fixed	toreinwomatu	トレインを待つ
+ja,fixed	pannwokau	パンを買う
+ja,fixed	dezainwokaeru	デザインを変える
+ja	tonnwohakaru	トンを量る
+ja,fixed	kaiginisankasuru	会議に参加する
+ja	masukuwotukeru	マスクを付ける
+ja,fixed	tesutowoukeru	テストを受ける
+ja,fixed	kotobawonoberu	言葉を述べる
+ja	kitehosii	来てほしい
+ja	hoterunitomaru	ホテルに泊まる
+ja	taimuwohakaru	タイムを計る
+ja,fixed	menyu-womiru	メニューを見る
+ja	gamuwokamu	ガムを噛む
+ja,fixed	su-puwonomu	スープを飲む
+ja,fixed	matonimeityuusita	的に命中した
+ja,fixed	baiku	バイク
+ja	hanewotobasu	羽を飛ばす
+ja,fixed	sakewonomanai	酒を飲まない
+ja,fixed	kokodetomaru	ここで止まる
+ja,fixed	mainitisanpo	毎日散歩
+ja,fixed	riseiwotamotu	理性を保つ
+ja,fixed	do-natuwotaberu	ドーナツを食べる
+ja,fixed	burandowoerabu	ブランドを選ぶ
+ja,fixed	ginkouniiku	銀行に行く
+ja,fixed	misosiru	味噌汁
