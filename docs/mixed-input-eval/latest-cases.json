@@ -624,10 +624,10 @@
     "line": 94,
     "typed": "Dockerdeimagewobuildsuru",
     "expected": "Dockerでimageをbuildする",
-    "output": "Dockerd重imageをbuildする",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap,holdout"
+    "output": "Dockerでimageをbuildする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 95,
@@ -768,7 +768,7 @@
     "line": 112,
     "typed": "GitHub Actionsnoworkflowgaotita",
     "expected": "GitHub Actionsのworkflowが落ちた",
-    "output": "GitHub Actionsnoworkfぉwが落ちた",
+    "output": "GitHub Actionsのworkfぉwが落ちた",
     "exact": false,
     "ascii": false,
     "tags": "cap,holdout"
@@ -1021,6 +1021,42 @@
     "typed": "Slacknothreadnireplysuru",
     "expected": "Slackのthreadにreplyする",
     "output": "Slackのthreadにreplyする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 144,
+    "typed": "approvewomorattekaramergesuru",
+    "expected": "approveをもらってからmergeする",
+    "output": "approveをもらってからmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 145,
+    "typed": "GitHubdetagwopushsuru",
+    "expected": "GitHubでtagをpushする",
+    "output": "GitHubでtagをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 146,
+    "typed": "workflownologwodownloadsuru",
+    "expected": "workflowのlogをdownloadする",
+    "output": "workflowのlogをdownloadする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 147,
+    "typed": "PRnodiffgaookii",
+    "expected": "PRのdiffが大きい",
+    "output": "PRのdiffが大きい",
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"

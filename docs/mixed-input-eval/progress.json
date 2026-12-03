@@ -214,5 +214,29 @@
     "detectorLines": 744,
     "minutes": 5.3,
     "tokens": 81363
+  },
+  {
+    "cycle": 9,
+    "at": "2026-12-03T19:10",
+    "verdict": "合格",
+    "picked": "大文字の語の途中から始まる小文字の語で延びる（GitHub＋de が GitHubd）",
+    "commit": "56b276e",
+    "sentences": 118,
+    "exact": 102,
+    "ascii": 107,
+    "exactRate": 86.4,
+    "asciiRate": 90.7,
+    "jaSentences": 26,
+    "jaFalseEnglish": 2,
+    "trainingSentences": 80,
+    "trainingExact": 73,
+    "holdoutSentences": 38,
+    "holdoutExact": 29,
+    "holdoutAscii": 31,
+    "holdoutAsciiRate": 81.6,
+    "fixed": 102,
+    "detectorLines": 749,
+    "minutes": 6.7,
+    "tokens": 89575
   }
 ]
