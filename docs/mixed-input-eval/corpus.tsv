@@ -251,3 +251,9 @@ cap,fixed	LaTeXderonbunwokaku	LaTeXで論文を書く
 mix,fixed	mergequeuenipull requestwoireru	mergequeueにpull requestを入れる
 cap,holdout,fixed	Actionsnosecretwokousinsuru	Actionsのsecretを更新する
 mix,holdout,fixed	branchnoprefixwokimeru	branchのprefixを決める
+
+# 改善サイクル 26
+mix,cap	PRtoissueniLGTMwotukeru	PRとissueにLGTMを付ける
+cap	Vercelnopreviewgaerrordeotita	Vercelのpreviewがerrorで落ちた
+cap,holdout	Notionnotemplatewocopysite	Notionのtemplateをcopyして
+mix,holdout	stashsitekarapullsuru	stashしてからpullする
