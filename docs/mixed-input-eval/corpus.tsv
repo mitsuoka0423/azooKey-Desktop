@@ -57,7 +57,7 @@ mix,fixed	logwomiru	logを見る
 mix,fixed	versionwoageru	versionを上げる
 mix,fixed	databasenimigrationwokakeru	databaseにmigrationをかける
 mix,fixed	cachewoclearsite	cacheをclearして
-mix	terminaldecommandwojikkousuru	terminalでcommandを実行する
+mix,fixed	terminaldecommandwojikkousuru	terminalでcommandを実行する
 mix,fixed	responsegaosoi	responseが遅い
 
 # 大文字で始まる語を含む文

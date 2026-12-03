@@ -335,6 +335,7 @@ public enum MixedInputDetector {
                 guard word.allSatisfy(\.isLowercase),
                       !ruleRanges.contains(where: { $0.overlaps(start..<end) }),
                       !self.joinsNextSyllable(end),
+                      !self.splitsBeforeGeminate(end),
                       // ローマ字として読める英単語は、終わりも音節の切れ目に合っているものだけ
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
@@ -367,6 +368,12 @@ public enum MixedInputDetector {
                 return true
             }
             return self.chars[end] == "h" && "cdstw".contains(self.chars[end - 1])
+        }
+
+        /// 英単語の終わりのすぐ後ろに、同じ子音が 2 つ続くか。日本語の語は重ねた子音で始まらないので、
+        /// 語の途中で切っている（「deco｜mmand」は command の co｜mm を切っている）
+        private func splitsBeforeGeminate(_ end: Int) -> Bool {
+            end + 1 < self.chars.count && MixedInputDetector.isSokuonPair(self.chars[end], self.chars[end + 1])
         }
 
         /// 入力の末尾で、子音を打ちかけているだけの語か（「komanndoh」の doh は、次に a を打てば「どは」）。
