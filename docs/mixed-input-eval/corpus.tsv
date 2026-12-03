@@ -157,3 +157,9 @@ mix,fixed	main branchniconflictgaarimasu	main branchにconflictがあります
 cap	Jenkinsdebuildwokaisisuru	Jenkinsでbuildを開始する
 mix,holdout,fixed	commitwoamendsitekarapushsuru	commitをamendしてからpushする
 cap,holdout,fixed	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
+
+# 改善サイクル 12
+mix	release notewokakuninsuru	release noteを確認する
+cap	GitHubnoActionsgaerrordeochita	GitHubのActionsがerrorで落ちた
+mix,holdout	reviewerniassignsite	reviewerにassignして
+cap,holdout	AWSnoconsoledeloginsuru	AWSのconsoleでloginする
