@@ -83,7 +83,7 @@ ja,holdout,fixed	sitagakiwokakuninn	下書きを確認
 mix,holdout,fixed	pushsitekarareviewwotanomu	pushしてからreviewを頼む
 mix,holdout,fixed	branchnonamaewokimeru	branchの名前を決める
 mix,holdout,fixed	scriptwokaitejikkousuru	scriptを書いて実行する
-mix,holdout	release notewokousinsita	release noteを更新した
+mix,holdout,fixed	release notewokousinsita	release noteを更新した
 mix,holdout	themewodark modenikaeru	themeをdark modeに変える
 cap,holdout,fixed	ChromedeURLwohiraku	ChromeでURLを開く
 cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
@@ -159,7 +159,7 @@ mix,holdout,fixed	commitwoamendsitekarapushsuru	commitをamendしてからpush�
 cap,holdout,fixed	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
 
 # 改善サイクル 12
-mix	release notewokakuninsuru	release noteを確認する
+mix,fixed	release notewokakuninsuru	release noteを確認する
 cap,fixed	GitHubnoActionsgaerrordeochita	GitHubのActionsがerrorで落ちた
 mix,holdout,fixed	reviewerniassignsite	reviewerにassignして
 cap,holdout,fixed	AWSnoconsoledeloginsuru	AWSのconsoleでloginする

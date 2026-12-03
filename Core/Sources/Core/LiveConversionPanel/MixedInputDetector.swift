@@ -345,9 +345,9 @@ public enum MixedInputDetector {
                       !MixedInputDetector.isCleanRomaji(word, inputStyle: self.inputStyle) || isClean(end),
                       !self.isUnfinishedRomaji(word, end: end),
                       self.checker.isEnglishWord(String(word)),
-                      self.isFollowedByParticleWo(end) || self.endsWithDeBeforeWo(start, end) || !self.isCoveredByDictionaryWord(start, end),
+                      self.isFollowedByParticleWo(end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
-                      self.endsWithDeBeforeWo(start, end) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
+                      self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
                 }
                 // 後ろに母音が続くなら s は日本語の側に回す（commits＋ite → commit＋site）
@@ -459,6 +459,20 @@ public enum MixedInputDetector {
                 return false
             }
             return self.chars[end - 2] == "d" && self.chars[end - 1] == "e" && self.chars[end] == "w" && self.chars[end + 1] == "o"
+        }
+
+        /// 空白のすぐ後ろが、助詞 1 文字で始まる読みか。助詞は前の語につくもので、空白のあとの語の頭には来ないので、
+        /// 日本語の「の＋手」ではなく英単語（「release＋ note」の note が「の手」）と読む
+        private func startsWithParticleAfterSpace(_ start: Int) -> Bool {
+            guard start > 0, self.chars[start - 1] == " ", self.alignedPrefixes[start] else {
+                return false
+            }
+            let position = self.kanaLengths[start]
+            guard let index = self.elementRanges.firstIndex(where: { $0.range.lowerBound == position }),
+                  let first = self.elements[index].ruby.first else {
+                return false
+            }
+            return "ノハガヲニデトモヘ".contains(first)
         }
 
         private func isCoveredByDictionaryWord(_ start: Int, _ end: Int) -> Bool {
