@@ -130,7 +130,7 @@ ja,holdout,fixed	konotikettohamoutojirareta	このチケットはもう閉じら
 mix,fixed	commit messagewokakinaosu	commit messageを書き直す
 cap,fixed	GitHubnoissuewoclosesuru	GitHubのissueをcloseする
 mix,holdout,fixed	pull requestwomergesitekarabranchwokesu	pull requestをmergeしてからbranchを消す
-cap	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
+cap,fixed	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
 mix,fixed	feature branchwomergesuru	feature branchをmergeする
 cap,fixed	PRnoreviewwokanryousita	PRのreviewを完了した
 mix,holdout	tagworeleasenitukeru	tagをreleaseに付ける
