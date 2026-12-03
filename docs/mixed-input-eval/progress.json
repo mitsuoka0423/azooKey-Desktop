@@ -526,5 +526,29 @@
     "detectorLines": 804,
     "minutes": null,
     "tokens": null
+  },
+  {
+    "cycle": 22,
+    "at": "2026-12-03T23:10",
+    "verdict": "合格",
+    "picked": "［規則を広げた］小文字 1 字＋大文字の略語（iOS が 異OS）",
+    "commit": "a496a12",
+    "sentences": 180,
+    "exact": 163,
+    "ascii": 173,
+    "exactRate": 90.6,
+    "asciiRate": 96.1,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 119,
+    "trainingExact": 110,
+    "holdoutSentences": 61,
+    "holdoutExact": 53,
+    "holdoutAscii": 58,
+    "holdoutAsciiRate": 95.1,
+    "fixed": 163,
+    "detectorLines": 806,
+    "minutes": 7.0,
+    "tokens": 85782
   }
 ]

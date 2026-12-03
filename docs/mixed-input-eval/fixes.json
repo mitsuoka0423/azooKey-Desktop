@@ -277,5 +277,14 @@
     "expected": "FigmaでUIを作る",
     "beforeOutput": "FigまでUIを作る",
     "holdout": true
+  },
+  {
+    "cycle": 22,
+    "line": 153,
+    "tags": "cap,fixed",
+    "typed": "iOSnobuildwotoosu",
+    "expected": "iOSのbuildを通す",
+    "beforeOutput": "異OSのbuildを通す",
+    "holdout": false
   }
 ]

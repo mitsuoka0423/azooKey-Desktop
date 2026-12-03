@@ -1092,10 +1092,10 @@
     "line": 153,
     "typed": "iOSnobuildwotoosu",
     "expected": "iOSのbuildを通す",
-    "output": "異OSのbuildを通す",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap"
+    "output": "iOSのbuildを通す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 156,
@@ -1582,5 +1582,41 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,mix"
+  },
+  {
+    "line": 232,
+    "typed": "MongoDBnobackupwotoru",
+    "expected": "MongoDBのbackupを取る",
+    "output": "MongoDBのbackupを取る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 233,
+    "typed": "merge conflictwokaisyousuru",
+    "expected": "merge conflictを解消する",
+    "output": "merge conflictを解消する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 234,
+    "typed": "GitHubnoCODEOWNERSwokousinsuru",
+    "expected": "GitHubのCODEOWNERSを更新する",
+    "output": "GitHubのCODEOWNERSを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 235,
+    "typed": "branch protectionwoonnisuru",
+    "expected": "branch protectionをオンにする",
+    "output": "branch protectionを蔭位する",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
   }
 ]
