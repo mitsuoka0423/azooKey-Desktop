@@ -2230,5 +2230,59 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 330,
+    "typed": "dependabotnoPRwoapprovesuru",
+    "expected": "dependabotのPRをapproveする",
+    "output": "dependabotのPRをapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 331,
+    "typed": "kyouhasitenokaigidesu",
+    "expected": "今日は支店の会議です",
+    "output": "今日はしての会議です",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 332,
+    "typed": "forkwosyncsitekararebase",
+    "expected": "forkをsyncしてからrebase",
+    "output": "forkをsyncしてからrebase",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 333,
+    "typed": "pull requestnoCIgakowareteiru",
+    "expected": "pull requestのCIが壊れている",
+    "output": "pull requestのCIが壊れている",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 336,
+    "typed": "rainwohiku",
+    "expected": "ラインを引く",
+    "output": "ラインを引く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 337,
+    "typed": "konorainwokaku",
+    "expected": "このラインを書く",
+    "output": "このラインを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
   }
 ]

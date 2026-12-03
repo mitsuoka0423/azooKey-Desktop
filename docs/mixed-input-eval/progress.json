@@ -790,5 +790,29 @@
     "detectorLines": 890,
     "minutes": 14.2,
     "tokens": 89689
+  },
+  {
+    "cycle": 33,
+    "at": "2026-12-04T01:53",
+    "verdict": "不合格",
+    "picked": "（取り消し）n で終わる 4 文字の語＋を が ライン（rain）を崩した",
+    "commit": "1994b88",
+    "sentences": 254,
+    "exact": 234,
+    "ascii": 249,
+    "exactRate": 92.1,
+    "asciiRate": 98.0,
+    "jaSentences": 30,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 161,
+    "trainingExact": 148,
+    "holdoutSentences": 93,
+    "holdoutExact": 86,
+    "holdoutAscii": 93,
+    "holdoutAsciiRate": 100.0,
+    "fixed": 232,
+    "detectorLines": 890,
+    "minutes": 13.9,
+    "tokens": 104271
   }
 ]
