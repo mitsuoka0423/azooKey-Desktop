@@ -288,3 +288,5 @@ mix,holdout	forksitareponipushsuru	forkしたrepoにpushする
 cap,holdout,fixed	Dependabotnopull requestwoapprovesuru	Dependabotのpull requestをapproveする
 cap	Vercelnodeployworetrysuru	Vercelのdeployをretryする
 mix	codenonotewoPRnikaku	codeのnoteをPRに書く
+cap	TailwindCSSnoclasswoPRdereviewsuru	TailwindCSSのclassをPRでreviewする
+mix	webhookgakirenainoderetrysuru	webhookが切れないのでretryする
