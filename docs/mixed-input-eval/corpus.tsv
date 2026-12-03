@@ -203,3 +203,9 @@ cap,fixed	gRPCnoreviewwoonegaisuru	gRPCのreviewをお願いする
 mix,fixed	release tagwopushsitekaraworkflowwokakuninsuru	release tagをpushしてからworkflowを確認する
 cap,holdout	GitHubnoPRnilabelwotukeru	GitHubのPRにlabelを付ける
 cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmergeする
+
+# 改善サイクル 17
+cap	DockerImagewopushsuru	DockerImageをpushする
+mix	tokennoexpirewokakuninsuru	tokenのexpireを確認する
+cap,holdout	Notionnoissuewokyouyuusuru	Notionのissueを共有する
+mix,holdout	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
