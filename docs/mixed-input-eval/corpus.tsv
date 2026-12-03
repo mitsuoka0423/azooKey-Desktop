@@ -430,3 +430,7 @@ cap,mix,fixed	GitHub Actionsnoworkflowgasippaisita	GitHub Actionsのworkflowが�
 mix,fixed	tagwopushsitereleasewopublishsuru	tagをpushしてreleaseをpublishする
 mix,holdout	mergesitabranchwodeletesuru	mergeしたbranchをdeleteする
 ja,holdout	hisasiburiniuminiiku	久しぶりに海に行く
+
+# 改善サイクル 37（直す材料を足し直した）
+mix	npmnopackagewoupdatesuru	npmのpackageをupdateする
+mix	stalenaissuewoclosesuru	staleなissueをcloseする
