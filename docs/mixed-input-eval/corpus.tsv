@@ -213,3 +213,9 @@ cap,fixed	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
 mix,fixed	pull requestnotitlewokaeru	pull requestのtitleを変える
 cap,holdout	VSCodedeterminalwohiraku	VSCodeでterminalを開く
 mix,holdout,fixed	approvesitekaramergewomatu	approveしてからmergeを待つ
+
+# 改善サイクル 19
+mix	npmnopackagewoinstallsuru	npmのpackageをinstallする
+cap	PostgreSQLnoindexwoharu	PostgreSQLのindexを貼る
+cap,holdout	Reactnocomponentwokaku	Reactのcomponentを書く
+mix,holdout	mainbranchnomergewomatu	mainbranchのmergeを待つ
