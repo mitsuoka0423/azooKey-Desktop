@@ -89,18 +89,37 @@ cap,holdout,fixed	ChromedeURLwohiraku	ChromeでURLを開く
 cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
 prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
 mix,fixed	bugwonaosite	bugを直して
-cap	Reactdecomponentwotukuru	Reactでcomponentを作る
+cap,fixed	Reactdecomponentwotukuru	Reactでcomponentを作る
 mix,holdout	tokenwokousinsuru	tokenを更新する
 cap,holdout	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
-mix	mergesitekarareleasesuru	mergeしてからreleaseする
+mix,fixed	mergesitekarareleasesuru	mergeしてからreleaseする
 cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
-mix,holdout	commentwokesite	commentを消して
-cap,holdout	Pythondescriptwokaku	Pythonでscriptを書く
-ja	kinouhatomodachitoeigawomita	昨日は友達と映画を見た
-mix	tabwotojiru	tabを閉じる
-mix,holdout	databasenoindexwotukuru	databaseのindexを作る
-cap,holdout	Gitnohistorywomiru	Gitのhistoryを見る
-mix	loginnisippaisita	loginに失敗した
-cap	Notiondememowotoru	Notionでメモを取る
-mix,holdout	queuenijobwoireru	queueにjobを入れる
-ja,holdout	raisyuunoyoteiwokakuninnsite	来週の予定を確認して
+mix,holdout,fixed	commentwokesite	commentを消して
+cap,holdout,fixed	Pythondescriptwokaku	Pythonでscriptを書く
+ja,fixed	kinouhatomodachitoeigawomita	昨日は友達と映画を見た
+mix,fixed	tabwotojiru	tabを閉じる
+mix,holdout,fixed	databasenoindexwotukuru	databaseのindexを作る
+cap,holdout,fixed	Gitnohistorywomiru	Gitのhistoryを見る
+mix,fixed	loginnisippaisita	loginに失敗した
+cap,fixed	Notiondememowotoru	Notionでメモを取る
+mix,holdout,fixed	queuenijobwoireru	queueにjobを入れる
+ja,holdout,fixed	raisyuunoyoteiwokakuninnsite	来週の予定を確認して
+
+# GitHub の言葉を含む文（2026-12-03、ユーザーの頼みで足した）
+mix	issuenilabelwotukeru	issueにlabelを付ける
+mix,holdout,fixed	conflictwokaiketusitekarapushsuru	conflictを解決してからpushする
+mix	squash mergesite	squash mergeして
+cap,holdout	GitHub Actionsnoworkflowgaotita	GitHub Actionsのworkflowが落ちた
+mix,fixed	stashsitekarabranchwokirikaeru	stashしてからbranchを切り替える
+mix,holdout,fixed	diffwomitekaraapprovesuru	diffを見てからapproveする
+cap,fixed	PRnireviewerwoassignsuru	PRにreviewerをassignする
+cap,holdout	CIgatoottaramergesimasu	CIが通ったらmergeします
+cap	READMEnibadgewotukeru	READMEにbadgeを付ける
+cap,holdout	Dependabotnoalertwokakuninsuru	Dependabotのalertを確認する
+mix,fixed	releasenotagwoutu	releaseのtagを打つ
+prefix,holdout,fixed	gh pr createdePRwotukuru	gh pr createでPRを作る
+mix,fixed	forksitekaraclonesita	forkしてからcloneした
+mix,holdout,fixed	milestonewosetteisita	milestoneを設定した
+cap,fixed	Copilotnisuggestionwomoratta	Copilotにsuggestionをもらった
+mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
+

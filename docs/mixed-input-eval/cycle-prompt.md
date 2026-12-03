@@ -26,6 +26,7 @@
 1. `git status` で作業ツリーがきれいなこと、ブランチが `auto/mixed-input-loop` であることを確かめる。違えば何もせず、そのことを報告して終わる
 2. **例文を足す**：`corpus.tsv` の末尾に、新しい混在文を 4 つ足す。2 つは直す材料（タグは `ja`・`mix`・`cap`・`prefix` から）、2 つは確かめるだけ（タグに `holdout` を足す）
    - すでにある文と似すぎない、人が実際に打ちそうな自然な文にする（開発・仕事・日常の会話など）
+   - 4 文のうち少なくとも 2 文は、GitHub の言葉（pull request・PR・issue・merge・rebase・commit・push・fork・branch・review・approve・CI・Actions・workflow・conflict・release・tag など）を含む文にする。`-` を含む語（cherry-pick）は長音として打たれるので使わない
    - 正解の文を先に決め、そこから打つキーを作る。打つキーの決まりはファイルの先頭にある（空白は Shift+Space、`-` は長音、文末の「ん」は `nn`）
    - 足したら `git add docs/mixed-input-eval/corpus.tsv && git commit -m "改善サイクル {{CYCLE}}：例文を足す"`
 3. **測る（前）**：`Tools/mixed_input_eval.sh {{WORKDIR}}/before.json --all`。報告は `{{WORKDIR}}/before.md`
