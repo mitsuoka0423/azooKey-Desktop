@@ -347,6 +347,7 @@ public enum MixedInputDetector {
                       self.checker.isEnglishWord(String(word)),
                       self.readsUnnaturallyWithNext(start, end) || self.isFollowedByParticleAfterN(start, end) || self.isFollowedByParticleWoAfterN(start, end) || self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isCoveredByDictionaryWord(start, end),
                       !self.cutsDictionaryWord(at: start),
+                      !self.cutsKanaWord(atEnd: end),
                       self.endsWithDeBeforeWo(start, end) || self.startsWithParticleAfterSpace(start) || !self.isSpelledByDictionaryWords(start, end, englishRanges: ruleRanges) else {
                     continue
                 }
@@ -401,6 +402,22 @@ public enum MixedInputDetector {
             return self.wordRanges.contains { word in
                 word.range.lowerBound < position && position < word.range.upperBound
                     && (word.isKatakana || word.range.lowerBound + 2 <= position)
+            }
+        }
+
+        /// 英単語の終わりが、辞書にあるひらがなだけの語（「れる」「ます」）の途中に当たるか。語の途中で英単語が終わることは
+        /// ないので、日本語の語の一部（「ire＋ru」の「い＋れる」の re）を英単語に取り込んでいる。
+        /// 終わりが音節の切れ目に合っているときだけ調べる（合っていないと読みの位置がずれる）
+        private func cutsKanaWord(atEnd end: Int) -> Bool {
+            guard self.alignedPrefixes[end] else {
+                return false
+            }
+            let position = self.kanaLengths[end]
+            return zip(self.elementRanges, self.elements).contains { entry in
+                let (element, data) = entry
+                return element.isDictionaryWord && element.range.count >= 2
+                    && element.range.lowerBound < position && position < element.range.upperBound
+                    && data.word == KanaNaturalness.hiragana(data.ruby)
             }
         }
 

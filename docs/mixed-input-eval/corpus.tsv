@@ -248,6 +248,6 @@ cap,holdout,fixed	Dockernoimagewobuildsuru	Dockerのimageをbuildする
 
 # 改善サイクル 25
 cap,fixed	LaTeXderonbunwokaku	LaTeXで論文を書く
-mix	mergequeuenipull requestwoireru	mergequeueにpull requestを入れる
+mix,fixed	mergequeuenipull requestwoireru	mergequeueにpull requestを入れる
 cap,holdout,fixed	Actionsnosecretwokousinsuru	Actionsのsecretを更新する
 mix,holdout,fixed	branchnoprefixwokimeru	branchのprefixを決める
