@@ -580,6 +580,11 @@ public enum MixedInputDetector {
         var found: [Range<Int>] = []
         var index = 0
         while index < chars.count {
+            if let range = Self.lowercaseInitialWord(in: chars, at: index, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker) {
+                found.append(range)
+                index = range.upperBound
+                continue
+            }
             guard chars[index].isUppercase, chars[index].isASCII,
                   !lowercaseRanges.contains(where: { $0.contains(index) }) else {
                 index += 1
@@ -590,6 +595,29 @@ public enum MixedInputDetector {
             index = range.upperBound
         }
         return found
+    }
+
+    /// 語の頭の小文字 1 字のすぐ後ろに大文字で始まる英単語が続く名前（「iPhone」「eBay」）の範囲。
+    /// 日本語のローマ字を打つ途中で、語の頭の 1 字だけを小文字にしてすぐ大文字を打つことはまずないので、
+    /// 小文字 1 字を英字の側に含める。前に英字が続く位置（日本語の語の途中）は対象にしない
+    private static func lowercaseInitialWord(
+        in chars: [Character],
+        at index: Int,
+        avoiding lowercaseRanges: [Range<Int>],
+        inputStyle: InputStyle,
+        checker: some EnglishWordChecker
+    ) -> Range<Int>? {
+        guard chars[index].isLowercase, chars[index].isASCII,
+              index == 0 || !chars[index - 1].isLetter,
+              index + 1 < chars.count, chars[index + 1].isUppercase, chars[index + 1].isASCII,
+              !lowercaseRanges.contains(where: { $0.contains(index) }) else {
+            return nil
+        }
+        let word = Self.capitalizedWord(in: chars, at: index + 1, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)
+        guard word.count >= 3, checker.isEnglishWord(String(chars[(index + 1)..<word.upperBound]).lowercased()) else {
+            return nil
+        }
+        return index..<word.upperBound
     }
 
     /// 大文字が 2 つ以上続く略語（「AWS」）のあとに、ローマ字として読み切れる小文字（「no」）と大文字が続くときの、略語の範囲。

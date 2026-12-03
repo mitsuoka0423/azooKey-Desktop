@@ -65,7 +65,7 @@ cap,fixed	PRwoStacked PRnisite	PRをStacked PRにして
 cap,fixed	korehaGitHubnopull requestdesu	これはGitHubのpull requestです
 cap,fixed	Slackdesoudansuru	Slackで相談する
 cap,fixed	macOSnoIMEwotukuru	macOSのIMEを作る
-cap	iPhonedetesutosuru	iPhoneでテストする
+cap,fixed	iPhonedetesutosuru	iPhoneでテストする
 cap,fixed	Swiftdekaku	Swiftで書く
 cap,fixed	AWSnoS3niupload suru	AWSのS3にupload する
 
