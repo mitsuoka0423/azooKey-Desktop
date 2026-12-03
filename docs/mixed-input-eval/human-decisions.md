@@ -8,3 +8,4 @@
 | 0 | `kitesimatta` | kiteシマッタ | 来てしまった | kite は英単語としても「来て」としても読める。英語にする規則は、kite と打ちたい人を壊す | |
 | 11 | `Jenkinsdebuildwokaisisuru` | J絵nkinsでbuildを開始する | Jenkinsでbuildを開始する | 「J＋en＋kins」と「PR＋ni＋site」は形が同じで、kins が英単語（複数形）と認められるため、規則では分けられない | |
 | 14 | `notenipull requestnolinkwoharu` | の手にpull requestnoliンクォはる | noteにpull requestのlinkを貼る | 入力の先頭の note は「の手」とも読めるため、規則では英語にできない（kite と同じ形。空白の後ろなら助詞始まりで見分けられるが、先頭には使えない） | |
+| 20 | `siteniaccesssitekaraissuewoclosesuru` | シテにaccessしてからissueをcloseする | siteにaccessしてからissueをcloseする | 入力の先頭の site は「して＋に」とも読めるため、規則では英語にできない（kite・note と同じ形。空白の後ろなら助詞始まりで見分けられる） | |
