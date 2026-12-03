@@ -646,5 +646,29 @@
     "detectorLines": 852,
     "minutes": 9.0,
     "tokens": 0
+  },
+  {
+    "cycle": 27,
+    "at": "2026-12-04T00:15",
+    "verdict": "合格",
+    "picked": "［個別の規則］略語＋小文字が 1 つの英単語になるときは分けない（VSCode が VSCオデ）",
+    "commit": "91d3f42",
+    "sentences": 209,
+    "exact": 192,
+    "ascii": 204,
+    "exactRate": 91.9,
+    "asciiRate": 97.6,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 135,
+    "trainingExact": 124,
+    "holdoutSentences": 74,
+    "holdoutExact": 68,
+    "holdoutAscii": 73,
+    "holdoutAsciiRate": 98.6,
+    "fixed": 192,
+    "detectorLines": 867,
+    "minutes": 10.5,
+    "tokens": 99895
   }
 ]

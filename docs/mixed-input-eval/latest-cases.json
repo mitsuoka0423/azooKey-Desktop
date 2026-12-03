@@ -1479,10 +1479,10 @@
     "line": 214,
     "typed": "VSCodedeterminalwohiraku",
     "expected": "VSCodeでterminalを開く",
-    "output": "VSCオデでterminalを開く",
-    "exact": false,
-    "ascii": false,
-    "tags": "cap,holdout"
+    "output": "VSCodeでterminalを開く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   },
   {
     "line": 215,
@@ -1527,7 +1527,7 @@
     "output": "枚nbranchのmergeを待つ",
     "exact": false,
     "ascii": false,
-    "tags": "holdout,mix"
+    "tags": "mix"
   },
   {
     "line": 224,
@@ -1798,5 +1798,86 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed"
+  },
+  {
+    "line": 266,
+    "typed": "GitHubCopilotniteianwomorau",
+    "expected": "GitHubCopilotに提案をもらう",
+    "output": "GitHubCopilotに提案をもらう",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 267,
+    "typed": "OpenAInoAPIdeembeddingwotukuru",
+    "expected": "OpenAIのAPIでembeddingを作る",
+    "output": "OpenAIのAPIでembeddingを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 268,
+    "typed": "sidebarnoiconwokaeru",
+    "expected": "sidebarのiconを変える",
+    "output": "sidebarのイコンを変える",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 269,
+    "typed": "PRnoCIgamadaowaranai",
+    "expected": "PRのCIがまだ終わらない",
+    "output": "PRのCIがまだ終わらない",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 270,
+    "typed": "dockerfilewokaitekarabuildsuru",
+    "expected": "dockerfileを書いてからbuildする",
+    "output": "dockerfileを書いてからbuildする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 273,
+    "typed": "GitLabnoMRwoapprovesuru",
+    "expected": "GitLabのMRをapproveする",
+    "output": "GitLabのMRをapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 274,
+    "typed": "Redisnocachewoclearsite",
+    "expected": "Redisのcacheをclearして",
+    "output": "Redisのcacheをclearして",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 275,
+    "typed": "draftPRwoopensuru",
+    "expected": "draftPRをopenする",
+    "output": "draftPRをopenする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 276,
+    "typed": "pull requestnoreviewerwokaeru",
+    "expected": "pull requestのreviewerを変える",
+    "output": "pull requestのreviewerを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   }
 ]

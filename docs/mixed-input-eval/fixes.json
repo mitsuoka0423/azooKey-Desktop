@@ -322,5 +322,14 @@
     "expected": "mergequeueにpull requestを入れる",
     "beforeOutput": "mergequeueにpull requestをireる",
     "holdout": false
+  },
+  {
+    "cycle": 27,
+    "line": 214,
+    "tags": "cap,fixed",
+    "typed": "VSCodedeterminalwohiraku",
+    "expected": "VSCodeでterminalを開く",
+    "beforeOutput": "VSCオデでterminalを開く",
+    "holdout": false
   }
 ]
