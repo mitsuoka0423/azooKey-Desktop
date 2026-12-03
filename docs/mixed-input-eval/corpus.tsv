@@ -406,8 +406,8 @@ ja	kotaedeshiganaide	答えでしかない
 ja	konpyu-tadekakuninsuru	コンピューターで確認する
 
 # 改善サイクル 36
-cap,mix	GitHubnoissue templatewokaeru	GitHubのissue templateを変える
-cap,mix	VSCodenoextensionwoinstallsuru	VSCodeのextensionをinstallする
+cap,mix,fixed	GitHubnoissue templatewokaeru	GitHubのissue templateを変える
+cap,mix,fixed	VSCodenoextensionwoinstallsuru	VSCodeのextensionをinstallする
 mix,holdout	rebasesitabranchwoforce pushsuru	rebaseしたbranchをforce pushする
-cap,mix,holdout	reviewgaowattaPRwomergesuru	reviewが終わったPRをmergeする
+cap,mix,holdout,fixed	reviewgaowattaPRwomergesuru	reviewが終わったPRをmergeする
 ja	pinwonuku	ピンを抜く
