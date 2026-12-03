@@ -66,7 +66,7 @@ cap,fixed	korehaGitHubnopull requestdesu	これはGitHubのpull requestです
 cap,fixed	Slackdesoudansuru	Slackで相談する
 cap,fixed	macOSnoIMEwotukuru	macOSのIMEを作る
 cap	iPhonedetesutosuru	iPhoneでテストする
-cap	Swiftdekaku	Swiftで書く
+cap,fixed	Swiftdekaku	Swiftで書く
 cap	AWSnoS3niupload suru	AWSのS3にupload する
 
 # / $ @ で始まる語を含む文
@@ -85,7 +85,7 @@ mix,holdout,fixed	branchnonamaewokimeru	branchの名前を決める
 mix,holdout,fixed	scriptwokaitejikkousuru	scriptを書いて実行する
 mix,holdout	release notewokousinsita	release noteを更新した
 mix,holdout	themewodark modenikaeru	themeをdark modeに変える
-cap,holdout	ChromedeURLwohiraku	ChromeでURLを開く
+cap,holdout,fixed	ChromedeURLwohiraku	ChromeでURLを開く
 cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
 prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
 mix,fixed	bugwonaosite	bugを直して

@@ -577,6 +577,18 @@ public enum MixedInputDetector {
         let limit = (start..<chars.count).first { position in
             position > start && (!chars[position].isLetter || !chars[position].isASCII || lowercaseRanges.contains { $0.lowerBound == position })
         } ?? chars.count
+        // 語の中の短い部分が先に小文字の英単語（「Swift」の「ft」）と見つかって切られていても、
+        // 大文字から始まる 1 つの英単語として認められるなら、その全体を取る
+        let wordLimit = (start..<chars.count).first { position in
+            position > start && (!chars[position].isLetter || !chars[position].isASCII)
+        } ?? chars.count
+        if wordLimit > limit {
+            for end in stride(from: min(wordLimit, start + Self.maxWordLength), to: limit, by: -1)
+            where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
+                let range = start..<end
+                return Self.trimmingParticleDe(range, in: chars, checker: checker) ?? range
+            }
+        }
         // 英単語として認められる最も長い部分（「Stacked」）
         for end in stride(from: min(limit, start + Self.maxWordLength), through: start + 2, by: -1)
         where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
