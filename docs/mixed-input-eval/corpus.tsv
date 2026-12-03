@@ -219,3 +219,9 @@ mix,fixed	npmnopackagewoinstallsuru	npmのpackageをinstallする
 cap,fixed	PostgreSQLnoindexwoharu	PostgreSQLのindexを貼る
 cap,holdout,fixed	Reactnocomponentwokaku	Reactのcomponentを書く
 mix,holdout	mainbranchnomergewomatu	mainbranchのmergeを待つ
+
+# 改善サイクル 20
+mix	siteniaccesssitekaraissuewoclosesuru	siteにaccessしてからissueをcloseする
+cap	iPadnoGitHubdePRwomiru	iPadのGitHubでPRを見る
+cap,holdout	GitHubnoNextJSwoupdatesuru	GitHubのNextJSをupdateする
+mix,holdout	commitnoauthorwokakuninsuru	commitのauthorを確認する
