@@ -265,7 +265,7 @@ cap,fixed	GitHubnotokennoscopewokakuninsuru	GitHubのtokenのscopeを確認す�
 # holdout の入れ替え（2 回目、2026-12-04、26 回目のあと）。外れていた holdout 2 文を直す材料に移し、代わりに足した確かめるだけの文
 cap,holdout,fixed	GitHubCopilotniteianwomorau	GitHubCopilotに提案をもらう
 cap,holdout,fixed	OpenAInoAPIdeembeddingwotukuru	OpenAIのAPIでembeddingを作る
-mix,fixed	sidebarnoiconwokaeru	sidebarのiconを変える
+mix	sidebarnoiconwokaeru	sidebarのiconを変える
 cap,holdout,fixed	PRnoCIgamadaowaranai	PRのCIがまだ終わらない
 mix,holdout,fixed	dockerfilewokaitekarabuildsuru	dockerfileを書いてからbuildする
 
