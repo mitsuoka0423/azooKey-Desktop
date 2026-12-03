@@ -187,5 +187,14 @@
     "expected": "CIでworkflowをやり直す",
     "beforeOutput": "CId重workflowをやり直す",
     "holdout": false
+  },
+  {
+    "cycle": 17,
+    "line": 209,
+    "tags": "fixed,mix",
+    "typed": "tokennoexpirewokakuninsuru",
+    "expected": "tokenのexpireを確認する",
+    "beforeOutput": "都県おexpireを確認する",
+    "holdout": false
   }
 ]

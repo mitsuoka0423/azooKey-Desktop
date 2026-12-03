@@ -406,5 +406,29 @@
     "detectorLines": 803,
     "minutes": 6.8,
     "tokens": 94918
+  },
+  {
+    "cycle": 17,
+    "at": "2026-12-03T20:37",
+    "verdict": "合格",
+    "picked": "n で終わる英単語の後ろの no・ni（token＋no が 都県お）",
+    "commit": "e3ea04b",
+    "sentences": 164,
+    "exact": 143,
+    "ascii": 152,
+    "exactRate": 87.2,
+    "asciiRate": 92.7,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 109,
+    "trainingExact": 96,
+    "holdoutSentences": 55,
+    "holdoutExact": 47,
+    "holdoutAscii": 51,
+    "holdoutAsciiRate": 92.7,
+    "fixed": 143,
+    "detectorLines": 813,
+    "minutes": 8.1,
+    "tokens": 103228
   }
 ]

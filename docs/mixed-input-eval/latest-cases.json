@@ -1438,5 +1438,41 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 208,
+    "typed": "DockerImagewopushsuru",
+    "expected": "DockerImageをpushする",
+    "output": "DockerImageをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 209,
+    "typed": "tokennoexpirewokakuninsuru",
+    "expected": "tokenのexpireを確認する",
+    "output": "tokenのexpireを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 210,
+    "typed": "Notionnoissuewokyouyuusuru",
+    "expected": "Notionのissueを共有する",
+    "output": "Notionのissueを共有する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 211,
+    "typed": "rebasesitekaraforce pushsuru",
+    "expected": "rebaseしてからforce pushする",
+    "output": "rebaseしてからforce pushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
   }
 ]
