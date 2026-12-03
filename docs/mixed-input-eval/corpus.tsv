@@ -88,3 +88,7 @@ mix,holdout	themewodark modenikaeru	themeをdark modeに変える
 cap,holdout	ChromedeURLwohiraku	ChromeでURLを開く
 cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
 prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
+mix	bugwonaosite	bugを直して
+cap	Reactdecomponentwotukuru	Reactでcomponentを作る
+mix,holdout	tokenwokousinsuru	tokenを更新する
+cap,holdout	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
