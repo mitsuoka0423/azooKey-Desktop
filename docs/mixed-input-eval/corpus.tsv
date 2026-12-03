@@ -160,6 +160,6 @@ cap,holdout,fixed	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
 
 # 改善サイクル 12
 mix	release notewokakuninsuru	release noteを確認する
-cap	GitHubnoActionsgaerrordeochita	GitHubのActionsがerrorで落ちた
-mix,holdout	reviewerniassignsite	reviewerにassignして
-cap,holdout	AWSnoconsoledeloginsuru	AWSのconsoleでloginする
+cap,fixed	GitHubnoActionsgaerrordeochita	GitHubのActionsがerrorで落ちた
+mix,holdout,fixed	reviewerniassignsite	reviewerにassignして
+cap,holdout,fixed	AWSnoconsoledeloginsuru	AWSのconsoleでloginする
