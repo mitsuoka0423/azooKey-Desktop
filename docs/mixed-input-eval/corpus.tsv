@@ -286,3 +286,5 @@ cap,fixed	Firebasenorulesworeviewsuru	Firebaseのrulesをreviewする
 cap,fixed	macOSnoVSCodedeconflictwokaiketusuru	macOSのVSCodeでconflictを解決する
 mix,holdout	forksitareponipushsuru	forkしたrepoにpushする
 cap,holdout,fixed	Dependabotnopull requestwoapprovesuru	Dependabotのpull requestをapproveする
+cap	Vercelnodeployworetrysuru	Vercelのdeployをretryする
+mix	codenonotewoPRnikaku	codeのnoteをPRに書く
