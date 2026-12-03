@@ -319,3 +319,9 @@ mix,cap,fixed	notenoreviewwoPRniokuru	noteのreviewをPRに送る
 mix,cap,fixed	nodeniPRwomergesuru	nodeにPRをmergeする
 mix,holdout	modulenoissuewotateru	moduleのissueを立てる
 mix,cap,holdout	toolnoPRwomergesuru	toolのPRをmergeする
+
+# 改善サイクル 32
+ja	notaritositaumiwomiru	のたりとした海を見る
+mix,cap	GitHubActionsnoworkflowgakowareta	GitHubActionsのworkflowが壊れた
+mix,holdout	branchnoconflictwokaisyousita	branchのconflictを解消した
+mix,holdout	tagwopushsitekararelease	tagをpushしてからrelease
