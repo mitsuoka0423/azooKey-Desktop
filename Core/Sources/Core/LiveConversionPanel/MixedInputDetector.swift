@@ -707,6 +707,17 @@ public enum MixedInputDetector {
         return start..<acronymEnd
     }
 
+    /// 大文字が 2 つ以上続く略語（「CI」）の直後の小文字までを、1 つの英単語（「cig」）として取ろうとしているか。
+    /// 英単語の大文字は語の頭の 1 字だけ（「Git」）なので、略語のあとの小文字は日本語の助詞など別の部分で、
+    /// 略語の途中までを含めた綴りが英単語に見えても（「CI＋ga」が「cig」）、略語と小文字を 1 語にしない
+    private static func straddlesAcronym(_ chars: [Character], start: Int, end: Int) -> Bool {
+        var acronymEnd = start
+        while acronymEnd < end, chars[acronymEnd].isUppercase {
+            acronymEnd += 1
+        }
+        return acronymEnd - start >= 2 && acronymEnd < end && chars[acronymEnd].isLowercase
+    }
+
     private static func capitalizedWord(
         in chars: [Character],
         at start: Int,
@@ -728,14 +739,16 @@ public enum MixedInputDetector {
         } ?? chars.count
         if wordLimit > limit {
             for end in stride(from: min(wordLimit, start + Self.maxWordLength), to: limit, by: -1)
-            where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
+            where !Self.straddlesAcronym(chars, start: start, end: end)
+                && checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
                 let range = start..<end
                 return Self.trimmingParticleDe(range, in: chars, checker: checker) ?? range
             }
         }
         // 英単語として認められる最も長い部分（「Stacked」）
         for end in stride(from: min(limit, start + Self.maxWordLength), through: start + 2, by: -1)
-        where checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
+        where !Self.straddlesAcronym(chars, start: start, end: end)
+            && checker.isEnglishWord(String(chars[start..<end]).lowercased()) {
             let range = start..<end
             return Self.trimmingParticleDe(range, in: chars, checker: checker) ?? range
         }

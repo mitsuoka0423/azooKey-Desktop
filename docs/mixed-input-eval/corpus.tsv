@@ -182,14 +182,14 @@ cap,fixed	YouTubenolinkwoharu	YouTubeのlinkを貼る
 cap,fixed	macOSnoupdatewokakuninsuru	macOSのupdateを確認する
 mix,fixed	conflictwokaisyousitekarapushsuru	conflictを解消してからpushする
 mix,holdout,fixed	forkwosakuseisitekarabranchwokiru	forkを作成してからbranchを切る
-cap	GitLabnoCIgaotita	GitLabのCIが落ちた
+cap,fixed	GitLabnoCIgaotita	GitLabのCIが落ちた
 mix,fixed	personal access tokenwoiretekudasai	personal access tokenを入れてください
 cap,fixed	GitHubActionsdebuildgasippaisita	GitHubActionsでbuildが失敗した
 cap,fixed	PRnotitlewohenkousuru	PRのtitleを変更する
 mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
 
 # holdout の入れ替え（2026-12-03、15 回目のあと）。外れていた holdout 7 文を直す材料に移し、代わりに足した確かめるだけの文
-cap,holdout	SlacknoDMdetutaeru	SlackのDMで伝える
+cap,holdout,fixed	SlacknoDMdetutaeru	SlackのDMで伝える
 cap,holdout,fixed	VPNgakirete	VPNが切れて
 cap,holdout,fixed	macBooknoSSDgaippai	macBookのSSDがいっぱい
 mix,holdout	pagewoscrollsuru	pageをscrollする
