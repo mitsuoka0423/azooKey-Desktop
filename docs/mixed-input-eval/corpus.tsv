@@ -163,3 +163,9 @@ mix,fixed	release notewokakuninsuru	release noteを確認する
 cap,fixed	GitHubnoActionsgaerrordeochita	GitHubのActionsがerrorで落ちた
 mix,holdout,fixed	reviewerniassignsite	reviewerにassignして
 cap,holdout,fixed	AWSnoconsoledeloginsuru	AWSのconsoleでloginする
+
+# 改善サイクル 13
+mix	workflowworetrysuru	workflowをretryする
+cap	Reactnocomponentwosplitsuru	Reactのcomponentをsplitする
+mix,holdout	branchwodeletesitekaraclosesuru	branchをdeleteしてからcloseする
+cap,holdout	GitHubnoissuewoclosesita	GitHubのissueをcloseした
