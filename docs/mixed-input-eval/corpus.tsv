@@ -27,7 +27,7 @@ ja,fixed	konohonnhaomosiroi	この本は面白い
 ja,fixed	kanojohatenisugajouzudesu	彼女はテニスが上手です
 ja,fixed	sinkansendetoukyouniiku	新幹線で東京に行く
 ja,fixed	mainitiko-hi-wonomu	毎日コーヒーを飲む
-ja	sumimasenngamousukosimattekudasai	すみませんがもう少し待ってください
+ja,fixed	sumimasenngamousukosimattekudasai	すみませんがもう少し待ってください
 ja,fixed	komanndohaninninodhirekutoridejikkoudekiruyounisite	コマンドは任意のディレクトリで実行できるようにして
 ja,fixed	notti	のっち
 ja	kitesimatta	来てしまった
@@ -147,7 +147,7 @@ mix,holdout,fixed	workflownologwodownloadsuru	workflowのlogをdownloadする
 cap,holdout,fixed	PRnodiffgaookii	PRのdiffが大きい
 
 # 改善サイクル 10
-mix	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
+mix,fixed	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
 cap,fixed	Actionsnocachewoclearsuru	Actionsのcacheをclearする
 mix,holdout,fixed	pull requestnodescriptionwokaku	pull requestのdescriptionを書く
 cap,holdout	iOSnobuildwotoosu	iOSのbuildを通す

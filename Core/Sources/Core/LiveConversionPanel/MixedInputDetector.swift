@@ -418,13 +418,18 @@ public enum MixedInputDetector {
             guard let first = covering.first, let last = covering.last,
                   self.elementRanges[first].range.lowerBound == span.lowerBound
                   || self.startsInsideEnglishReading(self.elementRanges[first].range, spanStart: span.lowerBound, englishRanges: englishRanges),
-                  self.elementRanges[last].range.upperBound == span.upperBound,
+                  self.elementRanges[last].range.upperBound >= span.upperBound,
                   covering.allSatisfy({ self.elementRanges[$0].isDictionaryWord }) else {
                 return false
             }
             let words = Array(self.elements[first...last])
-            guard words.count >= 2, let tail = words.last?.word, tail.count == 1,
-                  tail.unicodeScalars.allSatisfy({ (0x3041...0x3096).contains($0.value) }) else {
+            // 最後の語が範囲の終わりを越えて続くとき（解し｜てからで の「て」）は、範囲に入る 1 文字を付属語とみなす
+            let extendsPastSpan = self.elementRanges[last].range.upperBound > span.upperBound
+            guard words.count >= 2, let lastWord = words.last?.word,
+                  let tail = extendsPastSpan ? lastWord.first.map(String.init) : lastWord,
+                  tail.count == 1,
+                  tail.unicodeScalars.allSatisfy({ (0x3041...0x3096).contains($0.value) }),
+                  !extendsPastSpan || self.elementRanges[last].range.lowerBound + 1 == span.upperBound else {
                 return false
             }
             return Candidate.makePrefixClauseCandidate(data: words).data.count == words.count
