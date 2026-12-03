@@ -257,3 +257,5 @@ mix,cap	PRtoissueniLGTMwotukeru	PRとissueにLGTMを付ける
 cap,fixed	Vercelnopreviewgaerrordeotita	Vercelのpreviewがerrorで落ちた
 cap,holdout,fixed	Notionnotemplatewocopysite	Notionのtemplateをcopyして
 mix,holdout,fixed	stashsitekarapullsuru	stashしてからpullする
+cap	iPhonenoSafaridePRwomiru	iPhoneのSafariでPRを見る
+cap	macOSnoXcodedeCIwomiru	macOSのXcodeでCIを見る
