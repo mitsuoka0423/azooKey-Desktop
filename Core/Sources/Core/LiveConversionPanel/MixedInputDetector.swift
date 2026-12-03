@@ -237,6 +237,11 @@ public enum MixedInputDetector {
 
     // MARK: - 辞書の当てはまり方による見分け
 
+    /// 英単語の終わりを日本語として読んだときに、付属語として末尾に来てよい 1 文字（助詞・助動詞）
+    fileprivate static let functionWordTails: Set<String> = [
+        "て", "で", "に", "を", "は", "が", "の", "と", "も", "へ", "や", "か", "よ", "ね", "な", "た", "だ", "し", "さ", "わ", "ぞ", "ぜ", "ば", "ら", "る"
+    ]
+
     private struct DictionaryRule {
         let chars: [Character]
         let inputStyle: InputStyle
@@ -424,6 +429,8 @@ public enum MixedInputDetector {
                   let tail = extendsPastSpan ? lastWord.first.map(String.init) : lastWord,
                   tail.count == 1,
                   tail.unicodeScalars.allSatisfy({ (0x3041...0x3096).contains($0.value) }),
+                  // 付属語（助詞・助動詞）に限る。「げ」のような語の一部（「パ＋げ」の page）は付属語ではない
+                  MixedInputDetector.functionWordTails.contains(tail),
                   !extendsPastSpan || self.elementRanges[last].range.lowerBound + 1 == span.upperBound else {
                 return false
             }

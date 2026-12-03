@@ -192,7 +192,7 @@ mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
 cap,holdout,fixed	SlacknoDMdetutaeru	SlackのDMで伝える
 cap,holdout,fixed	VPNgakirete	VPNが切れて
 cap,holdout,fixed	macBooknoSSDgaippai	macBookのSSDがいっぱい
-mix,holdout	pagewoscrollsuru	pageをscrollする
+mix,holdout,fixed	pagewoscrollsuru	pageをscrollする
 mix,holdout,fixed	makefilewokaku	makefileを書く
 cap,holdout,fixed	APInokeywokousinsuru	APIのkeyを更新する
 cap,holdout,fixed	FigmadeUIwotukuru	FigmaでUIを作る
@@ -225,7 +225,7 @@ mix	siteniaccesssitekaraissuewoclosesuru	siteにaccessしてからissueをclose�
 cap,fixed	iPadnoGitHubdePRwomiru	iPadのGitHubでPRを見る
 cap,holdout,fixed	GitHubnoNextJSwoupdatesuru	GitHubのNextJSをupdateする
 mix,holdout,fixed	commitnoauthorwokakuninsuru	commitのauthorを確認する
-cap	GitHubnoWikinopagewokaku	GitHubのWikiのpageを書く
+cap,fixed	GitHubnoWikinopagewokaku	GitHubのWikiのpageを書く
 mix,fixed	workflowgaotitanodeissuewotateta	workflowが落ちたのでissueを立てた
 
 # 改善サイクル 22
