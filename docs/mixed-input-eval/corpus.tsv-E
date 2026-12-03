@@ -182,17 +182,16 @@ cap,fixed	YouTubenolinkwoharu	YouTubeのlinkを貼る
 cap,fixed	macOSnoupdatewokakuninsuru	macOSのupdateを確認する
 mix,fixed	conflictwokaisyousitekarapushsuru	conflictを解消してからpushする
 mix,holdout,fixed	forkwosakuseisitekarabranchwokiru	forkを作成してからbranchを切る
-cap	GitLabnoCIgaotita	GitLabのCIが落ちた
+cap,fixed	GitLabnoCIgaotita	GitLabのCIが落ちた
 mix,fixed	personal access tokenwoiretekudasai	personal access tokenを入れてください
 cap,fixed	GitHubActionsdebuildgasippaisita	GitHubActionsでbuildが失敗した
 cap,fixed	PRnotitlewohenkousuru	PRのtitleを変更する
 mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
 
 # holdout の入れ替え（2026-12-03、15 回目のあと）。外れていた holdout 7 文を直す材料に移し、代わりに足した確かめるだけの文
-cap,holdout	SlacknoDMdetutaeru	SlackのDMで伝える
+cap,holdout,fixed	SlacknoDMdetutaeru	SlackのDMで伝える
 cap,holdout,fixed	VPNgakirete	VPNが切れて
 cap,holdout,fixed	macBooknoSSDgaippai	macBookのSSDがいっぱい
-cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
 mix,holdout	pagewoscrollsuru	pageをscrollする
 mix,holdout,fixed	makefilewokaku	makefileを書く
 cap,holdout	APInokeywokousinsuru	APIのkeyを更新する
@@ -206,6 +205,17 @@ cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmerge�
 
 # 改善サイクル 17
 cap,fixed	DockerImagewopushsuru	DockerImageをpushする
-mix	tokennoexpirewokakuninsuru	tokenのexpireを確認する
+mix,fixed	tokennoexpirewokakuninsuru	tokenのexpireを確認する
 cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
-mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
+
+# 改善サイクル 18
+cap,fixed	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
+mix,fixed	pull requestnotitlewokaeru	pull requestのtitleを変える
+cap,holdout	VSCodedeterminalwohiraku	VSCodeでterminalを開く
+mix,holdout,fixed	approvesitekaramergewomatu	approveしてからmergeを待つ
+
+# 改善サイクル 19
+mix	npmnopackagewoinstallsuru	npmのpackageをinstallする
+cap	PostgreSQLnoindexwoharu	PostgreSQLのindexを貼る
+cap,holdout	Reactnocomponentwokaku	Reactのcomponentを書く
+mix,holdout	mainbranchnomergewomatu	mainbranchのmergeを待つ
