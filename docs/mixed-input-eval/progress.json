@@ -454,5 +454,29 @@
     "detectorLines": 826,
     "minutes": 8.0,
     "tokens": 107203
+  },
+  {
+    "cycle": 19,
+    "at": "2026-12-03T20:57",
+    "verdict": "合格",
+    "picked": "CamelCase の名前の途中のローマ字で読めない小文字（PostgreSQL が Postgれ）",
+    "commit": "1a9201d",
+    "sentences": 170,
+    "exact": 149,
+    "ascii": 158,
+    "exactRate": 87.6,
+    "asciiRate": 92.9,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 113,
+    "trainingExact": 101,
+    "holdoutSentences": 57,
+    "holdoutExact": 48,
+    "holdoutAscii": 52,
+    "holdoutAsciiRate": 91.2,
+    "fixed": 149,
+    "detectorLines": 847,
+    "minutes": 7.7,
+    "tokens": 90025
   }
 ]

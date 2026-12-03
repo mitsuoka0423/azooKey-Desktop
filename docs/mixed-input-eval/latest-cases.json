@@ -1492,5 +1492,41 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 218,
+    "typed": "npmnopackagewoinstallsuru",
+    "expected": "npmのpackageをinstallする",
+    "output": "npmのpackageをinstallする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 219,
+    "typed": "PostgreSQLnoindexwoharu",
+    "expected": "PostgreSQLのindexを貼る",
+    "output": "PostgreSQLのindexを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 220,
+    "typed": "Reactnocomponentwokaku",
+    "expected": "Reactのcomponentを書く",
+    "output": "Reactのcomponentを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 221,
+    "typed": "mainbranchnomergewomatu",
+    "expected": "mainbranchのmergeを待つ",
+    "output": "枚nbranchのmergeを待つ",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,mix"
   }
 ]

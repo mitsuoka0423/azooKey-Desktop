@@ -214,5 +214,14 @@
     "expected": "SlackのDMで伝える",
     "beforeOutput": "SlackのDMd絵伝える",
     "holdout": true
+  },
+  {
+    "cycle": 19,
+    "line": 219,
+    "tags": "cap,fixed",
+    "typed": "PostgreSQLnoindexwoharu",
+    "expected": "PostgreSQLのindexを貼る",
+    "beforeOutput": "PostgれSQLのindexを貼る",
+    "holdout": false
   }
 ]
