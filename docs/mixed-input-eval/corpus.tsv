@@ -254,6 +254,6 @@ mix,holdout,fixed	branchnoprefixwokimeru	branchのprefixを決める
 
 # 改善サイクル 26
 mix,cap	PRtoissueniLGTMwotukeru	PRとissueにLGTMを付ける
-cap	Vercelnopreviewgaerrordeotita	Vercelのpreviewがerrorで落ちた
-cap,holdout	Notionnotemplatewocopysite	Notionのtemplateをcopyして
-mix,holdout	stashsitekarapullsuru	stashしてからpullする
+cap,fixed	Vercelnopreviewgaerrordeotita	Vercelのpreviewがerrorで落ちた
+cap,holdout,fixed	Notionnotemplatewocopysite	Notionのtemplateをcopyして
+mix,holdout,fixed	stashsitekarapullsuru	stashしてからpullする
