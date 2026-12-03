@@ -96,3 +96,7 @@ mix	mergesitekarareleasesuru	mergeしてからreleaseする
 cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
 mix,holdout	commentwokesite	commentを消して
 cap,holdout	Pythondescriptwokaku	Pythonでscriptを書く
+ja	kinouhatomodachitoeigawomita	昨日は友達と映画を見た
+mix	tabwotojiru	tabを閉じる
+mix,holdout	databasenoindexwotukuru	databaseのindexを作る
+cap,holdout	Gitnohistorywomiru	Gitのhistoryを見る
