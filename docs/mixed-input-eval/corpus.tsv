@@ -331,3 +331,7 @@ mix,cap,fixed	dependabotnoPRwoapprovesuru	dependabotのPRをapproveする
 ja	kyouhasitenokaigidesu	今日は支店の会議です
 mix,holdout,fixed	forkwosyncsitekararebase	forkをsyncしてからrebase
 cap,holdout,fixed	pull requestnoCIgakowareteiru	pull requestのCIが壊れている
+
+# 33 回目の直し（n で終わる 4 文字の語＋を）が崩した日本語の文。この形を英語にする直しを防ぐ（2026-12-04）
+ja,fixed	rainwohiku	ラインを引く
+ja,fixed	konorainwokaku	このラインを書く
