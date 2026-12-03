@@ -151,3 +151,9 @@ mix,fixed	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
 cap,fixed	Actionsnocachewoclearsuru	Actionsのcacheをclearする
 mix,holdout,fixed	pull requestnodescriptionwokaku	pull requestのdescriptionを書く
 cap,holdout	iOSnobuildwotoosu	iOSのbuildを通す
+
+# 改善サイクル 11
+mix	main branchniconflictgaarimasu	main branchにconflictがあります
+cap	Jenkinsdebuildwokaisisuru	Jenkinsでbuildを開始する
+mix,holdout	commitwoamendsitekarapushsuru	commitをamendしてからpushする
+cap,holdout	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
