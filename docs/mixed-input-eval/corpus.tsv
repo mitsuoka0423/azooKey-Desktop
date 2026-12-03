@@ -135,3 +135,7 @@ mix,fixed	feature branchwomergesuru	feature branchをmergeする
 cap,fixed	PRnoreviewwokanryousita	PRのreviewを完了した
 mix,holdout	tagworeleasenitukeru	tagをreleaseに付ける
 mix,holdout,fixed	issuenoassigneewokimeru	issueのassigneeを決める
+mix	review commentworesolvesuru	review commentをresolveする
+cap	GitHubnoreleasewopublishsuru	GitHubのreleaseをpublishする
+mix,holdout	forkwosyncsuru	forkをsyncする
+cap,holdout	Slacknothreadnireplysuru	Slackのthreadにreplyする
