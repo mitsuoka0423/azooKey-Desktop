@@ -413,5 +413,9 @@ cap,mix,holdout,fixed	reviewgaowattaPRwomergesuru	reviewが終わったPRをmerg
 ja	pinwonuku	ピンを抜く
 
 # 改善サイクル 36（直す材料を足し直した）
-mix	maintainernireviewwoiraisuru	maintainerにreviewを依頼する
-cap,mix	ReactnohookwoPRdenaosu	ReactのhookをPRで直す
+mix,fixed	maintainernireviewwoiraisuru	maintainerにreviewを依頼する
+cap,mix,fixed	ReactnohookwoPRdenaosu	ReactのhookをPRで直す
+
+# 改善サイクル 36（直す材料を足し直した 2 回目）
+cap,mix	iOSnoappwobuildsiteCIgapasssurukakakuninsuru	iOSのappをbuildしてCIがpassするか確認する
+mix	reviewerniapprovewomorattemergesuru	reviewerにapproveをもらってmergeする
