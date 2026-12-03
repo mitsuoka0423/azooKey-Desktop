@@ -229,7 +229,7 @@ cap	GitHubnoWikinopagewokaku	GitHubのWikiのpageを書く
 mix,fixed	workflowgaotitanodeissuewotateta	workflowが落ちたのでissueを立てた
 
 # 改善サイクル 22
-cap	MongoDBnobackupwotoru	MongoDBのbackupを取る
-mix	merge conflictwokaisyousuru	merge conflictを解消する
-cap,holdout	GitHubnoCODEOWNERSwokousinsuru	GitHubのCODEOWNERSを更新する
+cap,fixed	MongoDBnobackupwotoru	MongoDBのbackupを取る
+mix,fixed	merge conflictwokaisyousuru	merge conflictを解消する
+cap,holdout,fixed	GitHubnoCODEOWNERSwokousinsuru	GitHubのCODEOWNERSを更新する
 mix,holdout	branch protectionwoonnisuru	branch protectionをオンにする
