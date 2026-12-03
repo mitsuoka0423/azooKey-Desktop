@@ -91,7 +91,7 @@ prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新し�
 mix,fixed	bugwonaosite	bugを直して
 cap,fixed	Reactdecomponentwotukuru	Reactでcomponentを作る
 mix,holdout	tokenwokousinsuru	tokenを更新する
-cap,holdout	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
+cap,holdout,fixed	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
 mix,fixed	mergesitekarareleasesuru	mergeしてからreleaseする
 cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
 mix,holdout,fixed	commentwokesite	commentを消して
@@ -142,6 +142,6 @@ cap,holdout,fixed	Slacknothreadnireplysuru	Slackのthreadにreplyする
 
 # 改善サイクル 9
 mix,fixed	approvewomorattekaramergesuru	approveをもらってからmergeする
-cap	GitHubdetagwopushsuru	GitHubでtagをpushする
+cap,fixed	GitHubdetagwopushsuru	GitHubでtagをpushする
 mix,holdout,fixed	workflownologwodownloadsuru	workflowのlogをdownloadする
 cap,holdout,fixed	PRnodiffgaookii	PRのdiffが大きい

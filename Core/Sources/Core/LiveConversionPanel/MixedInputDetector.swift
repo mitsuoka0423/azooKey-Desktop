@@ -110,7 +110,12 @@ public enum MixedInputDetector {
             .filter { !overlapsPassthrough($0) }
         let capitalizedRanges = Self.capitalizedRanges(in: typed, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)
             .filter { !overlapsPassthrough($0) }
-        let ruleRanges = Self.merged(passthroughRanges + lowercaseRanges + capitalizedRanges)
+        // 大文字で始まる語が 1 つの英単語（「Hub」）と認められているときは、その語の途中から始まる小文字の語
+        // （「Hubdetag」の「bd」）で範囲を延ばさない
+        let cleanLowercaseRanges = lowercaseRanges.filter { range in
+            !capitalizedRanges.contains { $0.overlaps(range) && range.lowerBound > $0.lowerBound && range.upperBound > $0.upperBound }
+        }
+        let ruleRanges = Self.merged(passthroughRanges + cleanLowercaseRanges + capitalizedRanges)
         guard let japaneseReading else {
             return ruleRanges
         }
