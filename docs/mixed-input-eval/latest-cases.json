@@ -246,10 +246,10 @@
     "line": 46,
     "typed": "serverniaccesssuru",
     "expected": "serverにaccessする",
-    "output": "serverにacceっっする",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "serverにaccessする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 47,
@@ -438,7 +438,7 @@
     "output": "Swiftで書く",
     "exact": true,
     "ascii": true,
-    "tags": "cap"
+    "tags": "cap,fixed"
   },
   {
     "line": 70,
@@ -573,7 +573,7 @@
     "output": "ChromeでURLを開く",
     "exact": true,
     "ascii": true,
-    "tags": "cap,holdout"
+    "tags": "cap,fixed,holdout"
   },
   {
     "line": 89,
@@ -700,5 +700,41 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,holdout"
+  },
+  {
+    "line": 103,
+    "typed": "loginnisippaisita",
+    "expected": "loginに失敗した",
+    "output": "loginに失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 104,
+    "typed": "Notiondememowotoru",
+    "expected": "Notionでメモを取る",
+    "output": "Notionでメモを取る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap"
+  },
+  {
+    "line": 105,
+    "typed": "queuenijobwoireru",
+    "expected": "queueにjobを入れる",
+    "output": "queueにjobを入れる",
+    "exact": true,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 106,
+    "typed": "raisyuunoyoteiwokakuninnsite",
+    "expected": "来週の予定を確認して",
+    "output": "来週の予定を確認して",
+    "exact": true,
+    "ascii": true,
+    "tags": "holdout,ja"
   }
 ]

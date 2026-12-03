@@ -94,5 +94,29 @@
     "detectorLines": 669,
     "minutes": 3.8,
     "tokens": 89738
+  },
+  {
+    "cycle": 4,
+    "at": "2026-12-03T18:19",
+    "verdict": "合格",
+    "picked": "促音の組の読み違い（access＋suru が acceっっする）",
+    "commit": "faccdac",
+    "sentences": 82,
+    "exact": 69,
+    "ascii": 71,
+    "exactRate": 84.1,
+    "asciiRate": 86.6,
+    "jaSentences": 25,
+    "jaFalseEnglish": 2,
+    "trainingSentences": 62,
+    "trainingExact": 54,
+    "holdoutSentences": 20,
+    "holdoutExact": 15,
+    "holdoutAscii": 16,
+    "holdoutAsciiRate": 80.0,
+    "fixed": 57,
+    "detectorLines": 678,
+    "minutes": 4.4,
+    "tokens": 96709
   }
 ]
