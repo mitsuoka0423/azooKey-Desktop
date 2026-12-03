@@ -429,12 +429,17 @@ ja,holdout,fixed	sinkansennnoseki	新幹線の席
 cap,mix,fixed	GitHub Actionsnoworkflowgasippaisita	GitHub Actionsのworkflowが失敗した
 mix,fixed	tagwopushsitereleasewopublishsuru	tagをpushしてreleaseをpublishする
 mix,holdout	mergesitabranchwodeletesuru	mergeしたbranchをdeleteする
-ja,holdout	hisasiburiniuminiiku	久しぶりに海に行く
+ja,holdout,fixed	hisasiburiniuminiiku	久しぶりに海に行く
 
 # 改善サイクル 37（直す材料を足し直した）
-mix	npmnopackagewoupdatesuru	npmのpackageをupdateする
-mix	stalenaissuewoclosesuru	staleなissueをcloseする
+mix,fixed	npmnopackagewoupdatesuru	npmのpackageをupdateする
+mix,fixed	stalenaissuewoclosesuru	staleなissueをcloseする
 
 # 改善サイクル 37（直す材料を足し直した 2 回目）
-cap,mix	DependabotgaPRwotateta	DependabotがPRを立てた
-mix	squashsitemergesuru	squashしてmergeする
+cap,mix,fixed	DependabotgaPRwotateta	DependabotがPRを立てた
+mix,fixed	squashsitemergesuru	squashしてmergeする
+
+# 語の読みの途中から英単語を始めない（海＝うみ の み から mini を取っていた。2026-12-04）
+ja,fixed	uminiiku	海に行く
+ja,fixed	tominiiku	富に行く
+ja,fixed	kyouhauminiiku	今日は海に行く

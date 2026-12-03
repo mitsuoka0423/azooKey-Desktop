@@ -242,6 +242,15 @@ public enum MixedInputDetector {
         "て", "で", "に", "を", "は", "が", "の", "と", "も", "へ", "や", "か", "よ", "ね", "な", "た", "だ", "し", "さ", "わ", "ぞ", "ぜ", "ば", "ら", "る"
     ]
 
+    /// 日本語として読んだときの語の読みの範囲と、その語の表記の様子
+    private struct WordSpan {
+        let range: Range<Int>
+        /// 片仮名だけの語か
+        let isKatakana: Bool
+        /// 表記が 1 文字の語か（「海」）。読みの途中が字の切れ目にならない
+        let isSingleCharacter: Bool
+    }
+
     private struct DictionaryRule {
         let chars: [Character]
         let inputStyle: InputStyle
@@ -254,7 +263,7 @@ public enum MixedInputDetector {
         let elementRanges: [(range: Range<Int>, isDictionaryWord: Bool)]
         let elements: [DicdataElement]
         /// 語の途中で英単語を始めない語の読みの範囲と、片仮名だけの語か。辞書の語に加え、学習した片仮名語（「コマンド」）も含む
-        let wordRanges: [(range: Range<Int>, isKatakana: Bool)]
+        let wordRanges: [WordSpan]
 
         init(chars: [Character], reading: JapaneseReading, inputStyle: InputStyle, checker: any EnglishWordChecker) {
             self.chars = chars
@@ -272,13 +281,17 @@ public enum MixedInputDetector {
             let whole = text.convertTarget
             self.alignedPrefixes = prefixes.map { whole.hasPrefix($0) }
             var elementRanges: [(range: Range<Int>, isDictionaryWord: Bool)] = []
-            var wordRanges: [(range: Range<Int>, isKatakana: Bool)] = []
+            var wordRanges: [WordSpan] = []
             var position = 0
             for element in reading.elements {
                 let range = position..<(position + element.ruby.count)
                 elementRanges.append((range, Self.isDictionaryWord(element)))
                 if !Self.isFiller(element) {
-                    wordRanges.append((range, element.word.unicodeScalars.allSatisfy { (0x30A1...0x30FC).contains($0.value) }))
+                    wordRanges.append(WordSpan(
+                        range: range,
+                        isKatakana: element.word.unicodeScalars.allSatisfy { (0x30A1...0x30FC).contains($0.value) },
+                        isSingleCharacter: element.word.count == 1
+                    ))
                 }
                 position += element.ruby.count
             }
@@ -395,13 +408,14 @@ public enum MixedInputDetector {
 
         /// 英単語の頭が、日本語として読んだときの語の途中に当たるか（「ディレクトリ＋で」の ride、「コマンド＋は」の doha、
         /// 「コマ＋n」の man）。学習した片仮名語も語として数える（英単語を誤って確定した「コッミツィテ」でも、
-        /// commit は語の頭から始まるので止めない）。「を得」の「え」から始まる edit のように、漢字を含む語の 2 文字目に
-        /// 当たるだけなら切ってよい
+        /// commit は語の頭から始まるので止めない）。「を得」の「え」から始まる edit、「意図」の「と」から始まる token のように、
+        /// 表記が 2 文字以上の語の 2 文字目に当たるだけなら切ってよい（字の切れ目のことがある）。「海（うみ）」の「み」から
+        /// 始まる mini のように、表記が 1 文字の語の読みの途中は字の切れ目ではないので切らない（「海に行く」が「有mini行く」になっていた）
         private func cutsDictionaryWord(at start: Int) -> Bool {
             let position = self.kanaLengths[start]
             return self.wordRanges.contains { word in
                 word.range.lowerBound < position && position < word.range.upperBound
-                    && (word.isKatakana || word.range.lowerBound + 2 <= position)
+                    && (word.isKatakana || word.range.lowerBound + 2 <= position || word.isSingleCharacter)
             }
         }
 
