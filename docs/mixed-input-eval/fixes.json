@@ -340,5 +340,14 @@
     "expected": "mainbranchのmergeを待つ",
     "beforeOutput": "枚nbranchのmergeを待つ",
     "holdout": false
+  },
+  {
+    "cycle": 29,
+    "line": 294,
+    "tags": "cap,fixed",
+    "typed": "iCloudnobackupwooffnisuru",
+    "expected": "iCloudのbackupをoffにする",
+    "beforeOutput": "iCloudのbackupwooffにする",
+    "holdout": false
   }
 ]

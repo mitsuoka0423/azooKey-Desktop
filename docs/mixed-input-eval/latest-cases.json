@@ -1915,5 +1915,95 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 285,
+    "typed": "Firebasenorulesworeviewsuru",
+    "expected": "Firebaseのrulesをreviewする",
+    "output": "Firebaseのrulesをreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 286,
+    "typed": "macOSnoVSCodedeconflictwokaiketusuru",
+    "expected": "macOSのVSCodeでconflictを解決する",
+    "output": "macOSのVSCodeでconflictを解決する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 287,
+    "typed": "forksitareponipushsuru",
+    "expected": "forkしたrepoにpushする",
+    "output": "forksitarエポにpushする",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 288,
+    "typed": "Dependabotnopull requestwoapprovesuru",
+    "expected": "Dependabotのpull requestをapproveする",
+    "output": "Dependabotのpull requestをapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 289,
+    "typed": "Vercelnodeployworetrysuru",
+    "expected": "Vercelのdeployをretryする",
+    "output": "Vercelのdeployをretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 290,
+    "typed": "codenonotewoPRnikaku",
+    "expected": "codeのnoteをPRに書く",
+    "output": "子でのの手をPRに書く",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 291,
+    "typed": "TailwindCSSnoclasswoPRdereviewsuru",
+    "expected": "TailwindCSSのclassをPRでreviewする",
+    "output": "TailwindCSSのclassをPRでreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 292,
+    "typed": "webhookgakirenainoderetrysuru",
+    "expected": "webhookが切れないのでretryする",
+    "output": "webhookが切れないのでretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 293,
+    "typed": "tokenganakunattanodelogoutsuru",
+    "expected": "tokenがなくなったのでlogoutする",
+    "output": "都県がなくなったnodelogoutする",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 294,
+    "typed": "iCloudnobackupwooffnisuru",
+    "expected": "iCloudのbackupをoffにする",
+    "output": "iCloudのbackupをoffにする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
   }
 ]

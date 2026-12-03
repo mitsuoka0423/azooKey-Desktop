@@ -694,5 +694,29 @@
     "detectorLines": 883,
     "minutes": 8.1,
     "tokens": 87466
+  },
+  {
+    "cycle": 29,
+    "at": "2026-12-04T00:45",
+    "verdict": "合格",
+    "picked": "［規則を広げた］英単語の終わりが重ねた子音の組の途中（backup＋wo＋off の woof｜f）",
+    "commit": "8692548",
+    "sentences": 223,
+    "exact": 204,
+    "ascii": 216,
+    "exactRate": 91.5,
+    "asciiRate": 96.9,
+    "jaSentences": 26,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 145,
+    "trainingExact": 133,
+    "holdoutSentences": 78,
+    "holdoutExact": 71,
+    "holdoutAscii": 76,
+    "holdoutAsciiRate": 97.4,
+    "fixed": 204,
+    "detectorLines": 885,
+    "minutes": 16.3,
+    "tokens": 105401
   }
 ]
