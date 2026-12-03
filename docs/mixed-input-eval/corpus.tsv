@@ -423,4 +423,4 @@ mix,fixed	reviewerniapprovewomorattemergesuru	reviewerにapproveをもらってm
 # holdout の入れ替え（4 回目、2026-12-04、36 回目のあと）
 cap,holdout	Notionnopagewosharesuru	Notionのpageをshareする
 mix,holdout,fixed	bugwoissuenikiroku	bugをissueに記録
-ja,holdout	sinkansennoseki	新幹線の席
+ja,holdout,fixed	sinkansennnoseki	新幹線の席
