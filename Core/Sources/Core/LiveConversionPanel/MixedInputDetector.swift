@@ -591,6 +591,8 @@ public enum MixedInputDetector {
                     let word = String(chars[start..<end])
                     guard word.allSatisfy(\.isLowercase),
                           !Self.isCleanRomaji(chars[start..<end], inputStyle: inputStyle),
+                          // 語の終わりが重ねた子音の組の途中に当たるなら語の途中で切っている（wo＋off の woof｜f、woo｜ff）
+                          !Self.joinsAsSokuon(chars, end: end), !(end + 1 < chars.count && Self.isSokuonPair(chars[end], chars[end + 1])),
                           checker.isEnglishWord(word) else {
                         continue
                     }

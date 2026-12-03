@@ -291,4 +291,4 @@ mix	codenonotewoPRnikaku	codeのnoteをPRに書く
 cap,fixed	TailwindCSSnoclasswoPRdereviewsuru	TailwindCSSのclassをPRでreviewする
 mix,fixed	webhookgakirenainoderetrysuru	webhookが切れないのでretryする
 mix	tokenganakunattanodelogoutsuru	tokenがなくなったのでlogoutする
-cap	iCloudnobackupwooffnisuru	iCloudのbackupをoffにする
+cap,fixed	iCloudnobackupwooffnisuru	iCloudのbackupをoffにする
