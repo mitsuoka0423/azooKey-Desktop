@@ -123,3 +123,7 @@ mix,holdout,fixed	milestonewosetteisita	milestoneを設定した
 cap,fixed	Copilotnisuggestionwomoratta	Copilotにsuggestionをもらった
 mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
 
+mix	reviewnocommentnireplysuru	reviewのcommentにreplyする
+cap	Draft PRwoReadynisuru	Draft PRをReadyにする
+mix,holdout	pull requestnotitlewohensyuusuru	pull requestのtitleを編集する
+ja,holdout	konotikettohamoutojirareta	このチケットはもう閉じられた
