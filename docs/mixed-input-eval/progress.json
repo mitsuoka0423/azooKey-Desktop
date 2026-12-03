@@ -838,5 +838,29 @@
     "detectorLines": 900,
     "minutes": 20.6,
     "tokens": 121895
+  },
+  {
+    "cycle": 35,
+    "at": "2026-12-04T02:45",
+    "verdict": "合格",
+    "picked": "［個別の規則・理由あり］英単語のすぐ後ろの語の頭の de を助詞と読む（mock＋detest）",
+    "commit": "25c8869",
+    "sentences": 309,
+    "exact": 274,
+    "ascii": 303,
+    "exactRate": 88.7,
+    "asciiRate": 98.1,
+    "jaSentences": 64,
+    "jaFalseEnglish": 0,
+    "trainingSentences": 208,
+    "trainingExact": 182,
+    "holdoutSentences": 101,
+    "holdoutExact": 92,
+    "holdoutAscii": 100,
+    "holdoutAsciiRate": 99.0,
+    "fixed": 274,
+    "detectorLines": 921,
+    "minutes": 19.6,
+    "tokens": 109720
   }
 ]

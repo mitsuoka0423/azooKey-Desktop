@@ -403,5 +403,14 @@
     "expected": "macOSのiTermでbuildをやり直す",
     "beforeOutput": "macOSの意Termでbuildをやり直す",
     "holdout": false
+  },
+  {
+    "cycle": 35,
+    "line": 402,
+    "tags": "fixed,mix",
+    "typed": "mockdetestwokaku",
+    "expected": "mockでtestを書く",
+    "beforeOutput": "mockdetestを書く",
+    "holdout": false
   }
 ]

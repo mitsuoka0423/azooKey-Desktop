@@ -2653,5 +2653,131 @@
     "exact": true,
     "ascii": true,
     "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 389,
+    "typed": "GitLabnoCIgaerrorninaru",
+    "expected": "GitLabのCIがerrorになる",
+    "output": "GitLabのCIがerrorになる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 390,
+    "typed": "approvesitapull requestwomergesuru",
+    "expected": "approveしたpull requestをmergeする",
+    "output": "approve下pull requestをmergeする",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 391,
+    "typed": "conflictgaokitaPRwoclosesuru",
+    "expected": "conflictが起きたPRをcloseする",
+    "output": "conflictが起きたPRをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 392,
+    "typed": "tokeiwokaeru",
+    "expected": "時計を替える",
+    "output": "時計を変える",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 393,
+    "typed": "stashsitadiffwomodosu",
+    "expected": "stashしたdiffを戻す",
+    "output": "stash下diffを戻す",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 396,
+    "typed": "Chromedepdfwohiraku",
+    "expected": "Chromeでpdfを開く",
+    "output": "Chromeでpdfを開く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 397,
+    "typed": "Dockerfilenobuildgasippaisita",
+    "expected": "Dockerfileのbuildが失敗した",
+    "output": "Dockerfileのbuildが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 400,
+    "typed": "datanoschemawomiru",
+    "expected": "dataのschemaを見る",
+    "output": "dataのschemaを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 401,
+    "typed": "retrynotimeoutwonobasu",
+    "expected": "retryのtimeoutを延ばす",
+    "output": "retryのtimeoutを伸ばす",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 402,
+    "typed": "mockdetestwokaku",
+    "expected": "mockでtestを書く",
+    "output": "mockでtestを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 403,
+    "typed": "kodomodetesutowoukeru",
+    "expected": "子供でテストを受ける",
+    "output": "子供でテストを受ける",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 404,
+    "typed": "mokkudetesutosuru",
+    "expected": "モックでテストする",
+    "output": "モックでテストする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 405,
+    "typed": "kotaedeshiganaide",
+    "expected": "答えでしかない",
+    "output": "答えで滋賀内で",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 406,
+    "typed": "konpyu-tadekakuninsuru",
+    "expected": "コンピューターで確認する",
+    "output": "コンピュータで確認する",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
   }
 ]
