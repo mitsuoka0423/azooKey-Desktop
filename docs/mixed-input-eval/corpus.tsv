@@ -393,5 +393,10 @@ ja	tokeiwokaeru	時計を替える
 mix,holdout	stashsitadiffwomodosu	stashしたdiffを戻す
 
 # 改善サイクル 35（直す材料を足し直した）
-cap,mix	Chromedepdfwohiraku	Chromeでpdfを開く
-cap,mix	Dockerfilenobuildgasippaisita	Dockerfileのbuildが失敗した
+cap,mix,fixed	Chromedepdfwohiraku	Chromeでpdfを開く
+cap,mix,fixed	Dockerfilenobuildgasippaisita	Dockerfileのbuildが失敗した
+
+# 改善サイクル 35（直す材料を足し直した 2 回目）
+mix	datanoschemawomiru	dataのschemaを見る
+mix	retrynotimeoutwonobasu	retryのtimeoutを延ばす
+mix	mockdetestwokaku	mockでtestを書く
