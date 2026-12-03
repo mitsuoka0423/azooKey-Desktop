@@ -400,3 +400,7 @@ cap,mix,fixed	Dockerfilenobuildgasippaisita	Dockerfileのbuildが失敗した
 mix	datanoschemawomiru	dataのschemaを見る
 mix	retrynotimeoutwonobasu	retryのtimeoutを延ばす
 mix	mockdetestwokaku	mockでtestを書く
+ja	kodomodetesutowoukeru	子供でテストを受ける
+ja	mokkudetesutosuru	モックでテストする
+ja	kotaedeshiganaide	答えでしかない
+ja	konpyu-tadekakuninsuru	コンピューターで確認する
