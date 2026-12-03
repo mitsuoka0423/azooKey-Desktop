@@ -620,10 +620,31 @@ public enum MixedInputDetector {
             if let trimmed = Self.trimmingParticleDe(range, in: chars, checker: checker) {
                 range = trimmed
             }
+            // 「mock＋detest」より「mock＋で＋test」：英単語のすぐ後ろ（空白なし）の語の頭の de は助詞
+            if let trimmed = Self.trimmingLeadingParticleDe(range, after: found.last, in: chars, checker: checker) {
+                range = trimmed
+            }
             found.append(range)
             segmentStart = range.upperBound
         }
         return found
+    }
+
+    /// 英単語のすぐ後ろ（空白なし）に続く語の頭の「de」を除いた範囲。英単語どうしは空白で区切って打つので、続けて打った語の頭の
+    /// 「de」は助詞「で」と読む。除いた残りが英単語のときだけ。開発の言葉（deploy・debug）はそのまま
+    private static func trimmingLeadingParticleDe(
+        _ range: Range<Int>,
+        after previous: Range<Int>?,
+        in chars: [Character],
+        checker: some EnglishWordChecker
+    ) -> Range<Int>? {
+        guard let previous, previous.upperBound == range.lowerBound, range.count >= 6,
+              chars[range.lowerBound] == "d", chars[range.lowerBound + 1] == "e",
+              !DeveloperVocabulary.contains(String(chars[range]).lowercased()),
+              checker.isEnglishWord(String(chars[(range.lowerBound + 2)..<range.upperBound]).lowercased()) else {
+            return nil
+        }
+        return (range.lowerBound + 2)..<range.upperBound
     }
 
     /// `index` が、大文字で始まる英単語（「Actions」）の途中か。語の途中から小文字の英単語（「Actions」の末尾の s から「snow」）を

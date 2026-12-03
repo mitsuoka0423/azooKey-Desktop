@@ -397,10 +397,10 @@ cap,mix,fixed	Chromedepdfwohiraku	Chromeでpdfを開く
 cap,mix,fixed	Dockerfilenobuildgasippaisita	Dockerfileのbuildが失敗した
 
 # 改善サイクル 35（直す材料を足し直した 2 回目）
-mix	datanoschemawomiru	dataのschemaを見る
+mix,fixed	datanoschemawomiru	dataのschemaを見る
 mix	retrynotimeoutwonobasu	retryのtimeoutを延ばす
-mix	mockdetestwokaku	mockでtestを書く
-ja	kodomodetesutowoukeru	子供でテストを受ける
-ja	mokkudetesutosuru	モックでテストする
+mix,fixed	mockdetestwokaku	mockでtestを書く
+ja,fixed	kodomodetesutowoukeru	子供でテストを受ける
+ja,fixed	mokkudetesutosuru	モックでテストする
 ja	kotaedeshiganaide	答えでしかない
 ja	konpyu-tadekakuninsuru	コンピューターで確認する
