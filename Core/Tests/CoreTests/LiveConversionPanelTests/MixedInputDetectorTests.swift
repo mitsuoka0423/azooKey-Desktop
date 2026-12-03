@@ -47,6 +47,25 @@ struct MixedInputDetectorTests {
         }
     }
 
+    @Test("語の頭の / $ @ から次の空白の手前までは、英字のまま渡す")
+    func passthroughWords() {
+        #expect(Self.english("/review") == ["/review"])
+        #expect(Self.english("$skill") == ["$skill"])
+        #expect(Self.english("@src/app.ts womite") == ["@src/app.ts"])
+        #expect(Self.english("kore /review site") == ["/review"])
+        // 記号の語の中に英単語があっても、範囲は記号の語 1 つのまま
+        #expect(Self.english("/deploy") == ["/deploy"])
+    }
+
+    @Test("語の途中の / $ @ は英字のまま渡さない")
+    func passthroughOnlyAtWordStart() {
+        #expect(MixedInputDetector.passthroughRanges(in: Array("mail@example")).isEmpty)
+        #expect(MixedInputDetector.passthroughRanges(in: Array("ab/cd")).isEmpty)
+        // 末尾だけを調べるとき、頭が語の途中なら記号の語とみなさない
+        #expect(MixedInputDetector.passthroughRanges(in: Array("/abc"), startsAtWordBoundary: false).isEmpty)
+        #expect(MixedInputDetector.passthroughRanges(in: Array("a /b c")) == [2..<4])
+    }
+
     @Test("大文字で始まる語は英語にする")
     func capitalizedWords() {
         #expect(Self.english("PRwoStacked PRnisite") == ["PR", "Stacked", "PR"])
@@ -112,6 +131,27 @@ struct MixedInputConversionTests {
         for character in text {
             manager.insertAtCursorPosition(String(character), inputStyle: .roman2kana)
         }
+    }
+
+    @Test("/ $ @ で始まる語は英字のまま入り、記号も含めて 1 つの文節になる")
+    func passthroughWords() {
+        let manager = Self.manager()
+        Self.type(manager, "@src/app.ts womite")
+        #expect(manager.getCurrentMarkedText(inputState: .composing).map(\.content).joined() == "@src/app.ts を見て")
+        #expect(manager.getLiveConversionClauses().first?.surface == "@src/app.ts")
+
+        let slash = Self.manager()
+        Self.type(slash, "/review")
+        #expect(slash.getCurrentMarkedText(inputState: .composing).map(\.content).joined() == "/review")
+        #expect(slash.getLiveConversionClauses().map(\.surface) == ["/review"])
+    }
+
+    @Test("英字の見分けがオフ（英単語の判定がない）ときは、記号で始まる語も今までどおり日本語として読む")
+    func passthroughNeedsChecker() {
+        let manager = Self.manager()
+        manager.englishWordChecker = nil
+        Self.type(manager, "/review")
+        #expect(manager.getCurrentMarkedText(inputState: .composing).map(\.content).joined() != "/review")
     }
 
     @Test("英語と判定された部分も、区切りを直せば、打ったキーをローマ字として読み直した候補を選べる")

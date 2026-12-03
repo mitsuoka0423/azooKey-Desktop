@@ -63,21 +63,50 @@ public enum MixedInputDetector {
     ///   - typed: 打った文字の並び
     ///   - inputStyle: 日本語として打った部分のローマ字かな変換
     ///   - japaneseReading: 日本語として読んだときの語の並び。`nil` なら辞書による見分けはしない
+    ///   - startsAtWordBoundary: `typed` の頭が語の頭（入力の先頭か空白の直後）か。末尾だけを調べるときに使う
     /// - Returns: 英字のまま渡す範囲（`typed` の位置）。重ならず、前から順
     public static func englishRanges(
         in typed: [Character],
         inputStyle: InputStyle,
         japaneseReading: JapaneseReading? = nil,
+        startsAtWordBoundary: Bool = true,
         checker: some EnglishWordChecker
     ) -> [Range<Int>] {
+        let passthroughRanges = Self.passthroughRanges(in: typed, startsAtWordBoundary: startsAtWordBoundary)
+        let overlapsPassthrough = { (range: Range<Int>) in passthroughRanges.contains { $0.overlaps(range) } }
         let lowercaseRanges = Self.lowercaseEnglishRanges(in: typed, inputStyle: inputStyle, checker: checker)
+            .filter { !overlapsPassthrough($0) }
         let capitalizedRanges = Self.capitalizedRanges(in: typed, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)
-        let ruleRanges = Self.merged(lowercaseRanges + capitalizedRanges)
+            .filter { !overlapsPassthrough($0) }
+        let ruleRanges = Self.merged(passthroughRanges + lowercaseRanges + capitalizedRanges)
         guard let japaneseReading else {
             return ruleRanges
         }
         let rule = DictionaryRule(chars: typed, reading: japaneseReading, inputStyle: inputStyle, checker: checker)
         return Self.merged(ruleRanges + rule.englishRanges(avoiding: ruleRanges))
+    }
+
+    // MARK: - 記号で始まる語
+
+    /// AI エージェントへの入力で打つ語の頭の記号（`/review`・`$skill`・`@src/app.ts`）
+    static let passthroughPrefixes: Set<Character> = ["/", "$", "@"]
+
+    /// 語の頭（入力の先頭か空白の直後）に `/` `$` `@` を打った語の範囲。記号から次の空白の手前までを、
+    /// 日本語に変換せずに英字のまま渡す。語の途中の記号（`mail@example`・`ab/cd`）は含めない
+    public static func passthroughRanges(in typed: [Character], startsAtWordBoundary: Bool = true) -> [Range<Int>] {
+        var found: [Range<Int>] = []
+        var index = 0
+        while index < typed.count {
+            let atWordStart = index == 0 ? startsAtWordBoundary : typed[index - 1] == " "
+            guard atWordStart, Self.passthroughPrefixes.contains(typed[index]) else {
+                index += 1
+                continue
+            }
+            let end = typed[index...].firstIndex(of: " ") ?? typed.count
+            found.append(index..<end)
+            index = end
+        }
+        return found
     }
 
     // MARK: - 辞書の当てはまり方による見分け

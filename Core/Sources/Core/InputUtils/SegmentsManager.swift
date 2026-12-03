@@ -1306,6 +1306,7 @@ public final class SegmentsManager {
             japaneseReading: self.japaneseReading(of: readingElements).map {
                 MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
             },
+            startsAtWordBoundary: start == 0 || typed[start - 1] == " ",
             checker: checker
         )
         let styles: [InputStyle] = typed.indices.map { index in

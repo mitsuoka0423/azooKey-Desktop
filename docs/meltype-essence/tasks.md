@@ -15,9 +15,9 @@
 - `MixedInputDetector` に、入力の先頭か空白の直後の `/` `$` `@` から次の空白までを英字のまま渡す規則を足す
 - 英字の並びを 1 つの文節にまとめる処理が、記号を含む並びでも働くようにする
 - 完了条件
-  - [ ] テスト：`/review`・`$skill`・`@src/app.ts wo mite` が期待どおりになる。語の途中の `@`（`mail@example`）や、空白のない `ab/cd` には効かない
-  - [ ] テスト：設定「英字の見分け」がオフのときは今と同じ
-  - [ ] `swift test --package-path Core` と `./install.sh --dry-run` が通る
+  - [x] テスト：`/review`・`$skill`・`@src/app.ts wo mite` が期待どおりになる。語の途中の `@`（`mail@example`）や、空白のない `ab/cd` には効かない
+  - [x] テスト：設定「英字の見分け」がオフのときは今と同じ
+  - [x] `swift test --package-path Core` と `./install.sh --dry-run` が通る
   - [ ] 実機で、Claude Code の入力欄に `/review` と `@` 付きのパスを打てる（ユーザー確認）
 
 ## M2 英字の見分けの直しを覚える（仕様 2.）
