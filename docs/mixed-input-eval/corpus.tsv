@@ -100,3 +100,7 @@ ja	kinouhatomodachitoeigawomita	昨日は友達と映画を見た
 mix	tabwotojiru	tabを閉じる
 mix,holdout	databasenoindexwotukuru	databaseのindexを作る
 cap,holdout	Gitnohistorywomiru	Gitのhistoryを見る
+mix	loginnisippaisita	loginに失敗した
+cap	Notiondememowotoru	Notionでメモを取る
+mix,holdout	queuenijobwoireru	queueにjobを入れる
+ja,holdout	raisyuunoyoteiwokakuninnsite	来週の予定を確認して
