@@ -6,3 +6,4 @@
 | 回 | 打つキー | 今の結果 | 正解 | なぜ規則では決められないか | 決めたこと |
 | --- | --- | --- | --- | --- | --- |
 | 0 | `kitesimatta` | kiteシマッタ | 来てしまった | kite は英単語としても「来て」としても読める。英語にする規則は、kite と打ちたい人を壊す | |
+| 11 | `Jenkinsdebuildwokaisisuru` | J絵nkinsでbuildを開始する | Jenkinsでbuildを開始する | 「J＋en＋kins」と「PR＋ni＋site」は形が同じで、kins が英単語（複数形）と認められるため、規則では分けられない | |
