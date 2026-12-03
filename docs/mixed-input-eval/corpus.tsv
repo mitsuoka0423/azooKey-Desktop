@@ -199,7 +199,7 @@ cap,holdout	APInokeywokousinsuru	APIのkeyを更新する
 cap,holdout	FigmadeUIwotukuru	FigmaでUIを作る
 
 # 改善サイクル 16
-cap	gRPCnoreviewwoonegaisuru	gRPCのreviewをお願いする
-mix	release tagwopushsitekaraworkflowwokakuninsuru	release tagをpushしてからworkflowを確認する
+cap,fixed	gRPCnoreviewwoonegaisuru	gRPCのreviewをお願いする
+mix,fixed	release tagwopushsitekaraworkflowwokakuninsuru	release tagをpushしてからworkflowを確認する
 cap,holdout	GitHubnoPRnilabelwotukeru	GitHubのPRにlabelを付ける
-cap,holdout	CInostatuswomitekaramergesuru	CIのstatusを見てからmergeする
+cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmergeする
