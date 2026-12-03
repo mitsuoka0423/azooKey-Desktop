@@ -372,10 +372,10 @@
     "line": 60,
     "typed": "terminaldecommandwojikkousuru",
     "expected": "terminalでcommandを実行する",
-    "output": "terminaldecoッマンどぉ実行する",
-    "exact": false,
-    "ascii": false,
-    "tags": "mix"
+    "output": "terminalでcommandを実行する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
   },
   {
     "line": 61,
@@ -916,5 +916,41 @@
     "exact": true,
     "ascii": true,
     "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 130,
+    "typed": "commit messagewokakinaosu",
+    "expected": "commit messageを書き直す",
+    "output": "commit messageを書き直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 131,
+    "typed": "GitHubnoissuewoclosesuru",
+    "expected": "GitHubのissueをcloseする",
+    "output": "GitHubのissueをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 132,
+    "typed": "pull requestwomergesitekarabranchwokesu",
+    "expected": "pull requestをmergeしてからbranchを消す",
+    "output": "pull requestをmergeしてからbranchを消す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 133,
+    "typed": "CIdeworkflowwoyarinaosu",
+    "expected": "CIでworkflowをやり直す",
+    "output": "CId重workflowをやり直す",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
   }
 ]

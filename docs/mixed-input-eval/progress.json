@@ -142,5 +142,29 @@
     "detectorLines": 688,
     "minutes": 6.8,
     "tokens": 107867
+  },
+  {
+    "cycle": 6,
+    "at": "2026-12-03T18:43",
+    "verdict": "合格",
+    "picked": "英単語の後ろの重ねた子音で切る（terminal＋de＋command の deco）",
+    "commit": "2f40c73",
+    "sentences": 106,
+    "exact": 88,
+    "ascii": 92,
+    "exactRate": 83.0,
+    "asciiRate": 86.8,
+    "jaSentences": 26,
+    "jaFalseEnglish": 2,
+    "trainingSentences": 74,
+    "trainingExact": 65,
+    "holdoutSentences": 32,
+    "holdoutExact": 23,
+    "holdoutAscii": 24,
+    "holdoutAsciiRate": 75.0,
+    "fixed": 88,
+    "detectorLines": 695,
+    "minutes": 7.2,
+    "tokens": 102185
   }
 ]
