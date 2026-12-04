@@ -46,7 +46,8 @@ while [ "${done_count}" -lt "${TOTAL}" ]; do
             echo
             echo '```'
             echo
-            python3 -I Tools/mixed_input_eval_compare.py docs/mixed-input-model/rules-baseline.json "${OUT}/eval.json" | sed -n '1,10p'
+            # 漢字への変換はスコープ外なので、英字の見分けの指標だけを載せる
+            python3 -I Tools/mixed_input_eval_compare.py docs/mixed-input-model/rules-baseline.json "${OUT}/eval.json" | sed -n '1,10p' | grep -E '^\| (指標|---|英字一致|日本語の文を英語と誤った|holdout の英字一致|文の数)'
         } > "${OUT}/report.md"
         cp "${OUT}/best.json" "${OUT}/evaluated.json"
     fi
