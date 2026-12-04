@@ -539,14 +539,14 @@ struct ConfigWindow: View {
                     .help("入力中に Esc を押すと、すぐに取り消さず、変換した文字 → ひらがな → 打ったローマ字の順に戻します。ローマ字のときに押すと取り消します。")
                 Toggle("変換パネルを使う", isOn: $liveConversionPanel)
                     .disabled(!$liveConversion.wrappedValue)
-                Toggle("英単語を英字のまま入れる（英字の見分け）", isOn: $mixedInputDetection)
+                Toggle("英単語を英字のまま入れる（英単語の自動判定）", isOn: $mixedInputDetection)
                     .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue)
                     .help("日本語と英語を混ぜて打ったとき、英単語の部分をローマ字にせず英字のまま残します。オフにすると、すべてローマ字として読みます（英字は候補の「打ったままの英字」から選べます）。")
-                Toggle("英字の見分けに学習したモデルを使う（試験中）", isOn: $mixedInputModel)
+                Toggle("英単語の自動判定に学習したモデルを使う（試験中）", isOn: $mixedInputModel)
                     .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue || !$mixedInputDetection.wrappedValue)
-                    .help("英字の見分けを、規則ではなく、例文から学習したモデルで行います。切り替えたら、入力ソースを切り替え直すと効きます。")
+                    .help("英単語の自動判定を、規則ではなく、例文から学習したモデルで行います。切り替えたら、入力ソースを切り替え直すと効きます。")
                 HStack {
-                    Text("覚えた英字の見分け")
+                    Text("覚えた英単語の自動判定の直し")
                     if mixedInputOverridesResetDone {
                         Text("消しました")
                             .foregroundColor(.green)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""英字の見分けの学習データを確かめて足す（docs/mixed-input-model/datagen.md）
+"""英単語の自動判定の学習データを確かめて足す（docs/mixed-input-model/datagen.md）
 
     python3 -I Tools/mixed_input_data_add.py <書いた行のファイル> <足す先の .tsv>
 

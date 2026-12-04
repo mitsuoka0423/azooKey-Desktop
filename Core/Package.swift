@@ -41,7 +41,7 @@ let targets: [Target] = [
             .plugin(name: "GitInfoPlugin")
         ]
     ),
-    // 英字の見分けのモデルを学習する道具（docs/mixed-input-model/plan.md）
+    // 英単語の自動判定のモデルを学習する道具（docs/mixed-input-model/plan.md）
     .executableTarget(
         name: "mixed-input-trainer",
         dependencies: [

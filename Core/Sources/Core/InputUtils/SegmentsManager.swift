@@ -105,15 +105,15 @@ public final class SegmentsManager {
         }
     }
     private var cachingEnglishWordChecker: CachingEnglishWordChecker?
-    /// 英字の見分けを利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
-    /// 英字の見分けに使う学習したモデル。`nil` なら規則で見分ける（docs/mixed-input-model/plan.md）
+    /// 英単語の自動判定を利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
+    /// 英単語の自動判定に使う学習したモデル。`nil` なら規則で見分ける（docs/mixed-input-model/plan.md）
     public var mixedInputTagger: MixedInputTagger?
     public var mixedInputOverridesDirectory: URL? {
         didSet {
             self.reloadMixedInputOverrides()
         }
     }
-    /// 英字の見分けを利用者が直した結果
+    /// 英単語の自動判定を利用者が直した結果
     private var mixedInputOverrides = MixedInputOverrides()
     /// 打った文字を全部日本語として読んで変換するためのセッション。混在入力の見分けに使う
     private var readingConversionSessionID: KanaKanjiConverter.ConversionSessionID?
@@ -1504,7 +1504,7 @@ public final class SegmentsManager {
         self.mixedInputOverrides = self.mixedInputOverridesDirectory.map(MixedInputOverrides.load(directory:)) ?? .init()
     }
 
-    /// 確定するときに、変換パネルで選び直した文節から、英字の見分けの直しを覚える
+    /// 確定するときに、変換パネルで選び直した文節から、英単語の自動判定の直しを覚える
     ///
     /// - 日本語として読んだ文節で「打ったとおりの英字」を選んだら、その英単語を「英語」と覚える（「来て」→「kite」）
     /// - 英字のまま渡した文節で英字を含まない候補を選んだら、その英字の並びを「日本語」と覚える（「commit」→「コミット」）

@@ -882,7 +882,7 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
         )
     }
 
-    /// 英字の見分けの設定に合わせて、英単語の判定を付け外しする（外すと見分けをしない）
+    /// 英単語の自動判定の設定に合わせて、英単語の判定を付け外しする（外すと見分けをしない）
     private func updateEnglishWordChecker() {
         let enabled = Config.MixedInputDetection().value
         if enabled, self.segmentsManager.englishWordChecker == nil {
@@ -892,7 +892,7 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
         } else if !enabled, self.segmentsManager.englishWordChecker != nil {
             self.segmentsManager.englishWordChecker = nil
         }
-        // 英字の見分けに学習したモデルを使う（試験中）
+        // 英単語の自動判定に学習したモデルを使う（試験中）
         let useModel = enabled && Config.MixedInputModel().value
         if useModel, self.segmentsManager.mixedInputTagger == nil {
             self.segmentsManager.mixedInputTagger = MixedInputTagger.bundled()

@@ -34,7 +34,7 @@ public enum InputJournal {
         public var leftContext: String
         public var commit: Commit
         /// 打ったキーの並び（ローマ字・英字・Shift+Space の空白）。まとめて確定したときだけ残す。
-        /// 英字の見分けのモデルを、実際に打ったもので確かめるために使う（docs/mixed-input-model/plan.md の「実際に打ったもので測る」）。
+        /// 英単語の自動判定のモデルを、実際に打ったもので確かめるために使う（docs/mixed-input-model/plan.md の「実際に打ったもので測る」）。
         /// この項目がない前の記録は nil
         public var typed: String?
 

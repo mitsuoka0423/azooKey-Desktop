@@ -1,6 +1,6 @@
 # 改善サイクル 1 回分の手順（サブエージェントに渡す）
 
-あなたは azooKey-Desktop の「日本語と英語の混在入力」の英字の見分けを、1 回分だけ改善する。
+あなたは azooKey-Desktop の「日本語と英語の混在入力」の英単語の自動判定を、1 回分だけ改善する。
 設計は `docs/mixed-input-eval/cycle.md`、答え合わせは `docs/mixed-input-eval/README.md`、全体の決まりは `CLAUDE.md` にある。最初にこの 3 つを読むこと。
 
 この回の番号：{{CYCLE}}

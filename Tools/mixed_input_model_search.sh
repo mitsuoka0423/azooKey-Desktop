@@ -1,5 +1,5 @@
 #!/bin/bash
-# 英字の見分けのモデルの設定を探すループ（LLM を使わない。docs/mixed-input-model/plan.md の「探すループ」）
+# 英単語の自動判定のモデルの設定を探すループ（LLM を使わない。docs/mixed-input-model/plan.md の「探すループ」）
 #
 #   Tools/mixed_input_model_search.sh <書き出すフォルダ> [試す数（既定 10000）] [何回ごとに答え合わせを回すか（既定 500）]
 #
@@ -48,7 +48,7 @@ while [ "${done_count}" -lt "${TOTAL}" ]; do
             echo
             echo '```'
             echo
-            # 漢字への変換はスコープ外なので、英字の見分けの指標だけを載せる
+            # 漢字への変換はスコープ外なので、英単語の自動判定の指標だけを載せる
             python3 -I Tools/mixed_input_eval_compare.py docs/mixed-input-model/rules-baseline.json "${OUT}/eval.json" | sed -n '1,10p' | grep -E '^\| (指標|---|英字一致|日本語の文を英語と誤った|holdout の英字一致|文の数)'
         } > "${OUT}/report.md"
         cp "${OUT}/best.json" "${OUT}/evaluated.json"

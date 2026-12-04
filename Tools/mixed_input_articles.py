@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""技術記事の文から、英字の見分けの学習データを作る（docs/mixed-input-model/plan.md の「記事から作るデータ」）
+"""技術記事の文から、英単語の自動判定の学習データを作る（docs/mixed-input-model/plan.md の「記事から作るデータ」）
 
     # 記事を集める（Qiita の API。トークンなしだと 1 時間に 60 回まで。QIITA_TOKEN があれば使う）
     python3 -I Tools/mixed_input_articles.py fetch <置き場所> <ページ数（1 ページ 100 本）>

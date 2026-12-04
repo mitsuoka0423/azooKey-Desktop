@@ -1,6 +1,6 @@
 # 改善サイクルの設計
 
-答え合わせ（[README.md](README.md)）を物差しにして、英字の見分けを AI に繰り返し直させる仕組みの設計。
+答え合わせ（[README.md](README.md)）を物差しにして、英単語の自動判定を AI に繰り返し直させる仕組みの設計。
 まず「方法 2」（1 つのセッションで `/loop` を回し、1 回ごとをサブエージェントに任せる）で試す。
 
 ## 1. 全体の形
@@ -27,7 +27,7 @@
 | `docs/mixed-input-eval/corpus.tsv` | 例文と正解。タグで役目を分ける | 行を足す・`fixed` を足すだけ。正解の書き換え・`fixed` を外すのは禁止 |
 | `docs/mixed-input-eval/loop-log.md` | 1 サイクル 1 行の記録 | 行を足すだけ |
 | `docs/mixed-input-eval/human-decisions.md` | 規則では決められない外れ（人が方針を決めるもの）の一覧 | 行を足すだけ |
-| `Core/Sources/Core/LiveConversionPanel/MixedInputDetector.swift` | 英字の見分けの規則 | 直す対象 |
+| `Core/Sources/Core/LiveConversionPanel/MixedInputDetector.swift` | 英単語の自動判定の規則 | 直す対象 |
 | `Core/Sources/Core/InputUtils/SegmentsManager.swift` の混在入力の部分 | 見分けの呼び出し | 必要なときだけ直してよい |
 | 答え合わせのテスト・合否を決めるスクリプト | 物差し | 禁止 |
 | 変換エンジン（AzooKeyKanaKanjiConverter / Zenzai） | — | 禁止（CLAUDE.md） |
