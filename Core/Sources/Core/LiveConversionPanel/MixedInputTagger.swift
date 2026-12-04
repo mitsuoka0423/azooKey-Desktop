@@ -55,7 +55,60 @@ public struct MixedInputTagger: Sendable {
     public func labels(for typed: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [Bool] {
         let features = MixedInputFeatures.extract(typed, inputStyle: inputStyle, checker: checker)
         let labels = Self.viterbi(features: features, model: self.model, margin: self.margin)
-        return Self.snapToWords(labels, typed: typed, checker: checker)
+        let snapped = Self.snapToWords(labels, typed: typed, checker: checker)
+        return Self.splitParticles(snapped, typed: typed, checker: checker)
+    }
+
+    /// 英単語と英単語のあいだに挟まった助詞
+    static let particles: [[Character]] = ["no", "ga", "de", "ni", "wo", "to", "ha", "na", "mo"].map { Array($0) }
+
+    /// 英語の印が続く英字の並びが、それ自体は英単語でなく「英単語＋助詞＋英単語」に分かれるなら、助詞を日本語に戻す
+    /// （「releasenotag」の no、「CIdelint」の de）。英単語どうしは空白で区切って打つので、空白なしに助詞の形を挟む並びは
+    /// 日本語の助詞と見る
+    static func splitParticles(_ labels: [Bool], typed: [Character], checker: some EnglishWordChecker) -> [Bool] {
+        func isWord(_ slice: ArraySlice<Character>) -> Bool {
+            if slice.count >= 2 && slice.allSatisfy({ $0.isUppercase && $0.isASCII }) {
+                return true
+            }
+            return slice.count >= 3 && checker.isEnglishWord(String(slice))
+        }
+        /// 範囲が「英単語（＋助詞＋英単語）…」に分かれるなら、助詞の位置を返す。分かれなければ nil
+        func segment(_ range: Range<Int>) -> [Int]? {
+            if isWord(typed[range]) {
+                return []
+            }
+            guard range.count > 4 else {
+                return nil
+            }
+            for index in range.lowerBound + 2..<range.upperBound where isWord(typed[range.lowerBound..<index]) {
+                for particle in Self.particles where index + particle.count < range.upperBound
+                    && Array(typed[index..<index + particle.count]) == particle {
+                    if let rest = segment(index + particle.count..<range.upperBound) {
+                        return Array(index..<index + particle.count) + rest
+                    }
+                }
+            }
+            return nil
+        }
+        var result = labels
+        var start = 0
+        while start < typed.count {
+            guard result[start] && typed[start].isLetter && typed[start].isASCII else {
+                start += 1
+                continue
+            }
+            var end = start
+            while end < typed.count && result[end] && typed[end].isLetter && typed[end].isASCII {
+                end += 1
+            }
+            if !isWord(typed[start..<end]), let positions = segment(start..<end) {
+                for index in positions {
+                    result[index] = false
+                }
+            }
+            start = end
+        }
+        return result
     }
 
     /// モデルの印を英単語の範囲にそろえる。モデルは 1 文字ずつ印を付けるので、英単語の途中で日本語に切り替わる

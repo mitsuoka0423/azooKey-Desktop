@@ -17,6 +17,23 @@ struct MixedInputTaggerTests {
         #expect(MixedInputLabels.labels(typed: Array("abc"), expected: "xyz") == nil)
     }
 
+    @Test("英単語＋助詞＋英単語に分かれる英語の印の並びは、助詞を日本語に戻す")
+    func splitParticles() {
+        let checker = WordListChecker.adding(["release", "tag", "lint", "issue", "close", "note"])
+        func split(_ text: String) -> String {
+            let typed = Array(text)
+            let labels = MixedInputTagger.splitParticles(Array(repeating: true, count: typed.count), typed: typed, checker: checker)
+            return String(zip(typed, labels).map { $0.1 ? $0.0 : "_" })
+        }
+        #expect(split("releasenotag") == "release__tag")
+        #expect(split("CIdelint") == "CI__lint")
+        #expect(split("issuegaclosenotag") == "issue__close__tag")
+        // それ自体が英単語なら分けない（note は no＋te ではない）
+        #expect(split("note") == "note")
+        // 分けた右側が英単語でなければ分けない
+        #expect(split("releasenoxyz") == "releasenoxyz")
+    }
+
     @Test("少しの例から学習して、学習した形を見分けられる")
     func trainSmall() {
         let rows = [
