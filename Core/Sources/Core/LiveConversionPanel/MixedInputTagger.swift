@@ -137,7 +137,7 @@ public struct MixedInputTagger: Sendable {
             }
         }
         for index in typed.indices where result[index] && !decided[index] && typed[index].isLowercase {
-            // 大文字に続く小文字（「GitHub」の itHub など、英単語の判定にない名前）は残す
+            // 大文字に続く小文字（「GitHub」の itHub など、英単語の辞書引きにない名前）は残す
             let previous = index > 0 ? typed[index - 1] : " "
             let next = index + 1 < typed.count ? typed[index + 1] : " "
             // 大文字に続く小文字（「GitHub」の itHub）と、大文字の直前の小文字 1 字（「eBay」の e）は残す

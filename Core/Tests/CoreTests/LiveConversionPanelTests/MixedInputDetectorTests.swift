@@ -192,7 +192,7 @@ struct MixedInputConversionTests {
         #expect(slash.getLiveConversionClauses().map(\.surface) == ["/review"])
     }
 
-    @Test("英単語の自動判定がオフ（英単語の判定がない）ときは、記号で始まる語も今までどおり日本語として読む")
+    @Test("英単語の自動判定がオフ（英単語の辞書引きがない）ときは、記号で始まる語も今までどおり日本語として読む")
     func passthroughNeedsChecker() {
         let manager = Self.manager()
         manager.englishWordChecker = nil
@@ -284,7 +284,7 @@ struct MixedInputConversionTests {
         #expect(manager.getLiveConversionClauses().map(\.surface).joined() == "この入力をdeployする")
     }
 
-    @Test("英単語の判定を外すと（英単語の自動判定がオフ）、英単語もローマ字として読む")
+    @Test("英単語の辞書引きを外すと（英単語の自動判定がオフ）、英単語もローマ字として読む")
     func detectionOff() {
         let manager = Self.manager()
         manager.englishWordChecker = nil

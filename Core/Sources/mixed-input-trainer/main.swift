@@ -2,7 +2,7 @@ import Core
 import Foundation
 import KanaKanjiConverterModuleWithDefaultDictionary
 
-// 英字の見分けのモデルを学習する（docs/mixed-input-model/plan.md）
+// 英単語の自動判定のモデルを学習する（docs/mixed-input-model/plan.md）
 //
 //   学習：swift run -c release --package-path Core mixed-input-trainer <データのフォルダ> <答え合わせの例文> <書き出す重みの JSON> [回数]
 //   探す：swift run -c release --package-path Core mixed-input-trainer search <データのフォルダ> <答え合わせの例文> <書き出すフォルダ> [試す数]
@@ -229,7 +229,7 @@ func search(_ arguments: [String]) throws {
             try failures(tagger, on: dev).write(to: output.appendingPathComponent("best-failures.tsv"), atomically: true, encoding: .utf8)
         }
         print("試し \(trial)：点 \(score)（確かめ用 \(devResult.exact)・誤り \(devResult.japaneseFalse)、答え合わせ \(evalResult.exact)・誤り \(evalResult.japaneseFalse)）"
-            + "\(String(format: "%.1f", record.seconds)) 秒\(improved ? " ← いちばん良い" : "")")
+                + "\(String(format: "%.1f", record.seconds)) 秒\(improved ? " ← いちばん良い" : "")")
     }
 }
 

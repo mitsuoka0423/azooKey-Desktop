@@ -6,7 +6,7 @@ public protocol EnglishWordChecker: Sendable {
     func isEnglishWord(_ word: String) -> Bool
 }
 
-/// 英単語の判定を語ごとに覚えて使い回す。打つたびに同じ語を何度も調べないため
+/// 英単語の辞書引きを語ごとに覚えて使い回す。打つたびに同じ語を何度も調べないため
 final class CachingEnglishWordChecker: EnglishWordChecker, @unchecked Sendable {
     private let base: any EnglishWordChecker
     private var results: [String: Bool] = [:]
@@ -29,7 +29,7 @@ final class CachingEnglishWordChecker: EnglishWordChecker, @unchecked Sendable {
     }
 }
 
-/// 利用者が直した見分けを、英単語の判定より先に当てる
+/// 利用者が直した見分けを、英単語の辞書引きより先に当てる
 struct OverridingEnglishWordChecker<Base: EnglishWordChecker>: EnglishWordChecker {
     let base: Base
     let overrides: MixedInputOverrides

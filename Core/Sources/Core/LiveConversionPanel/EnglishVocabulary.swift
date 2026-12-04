@@ -42,7 +42,7 @@ public enum DeveloperVocabulary {
     }
 }
 
-/// 一般の英単語の判定に、開発の言葉と製品名（`DeveloperVocabulary`）を足したもの
+/// 一般の英単語の辞書引きに、開発の言葉と製品名（`DeveloperVocabulary`）を足したもの
 public struct LayeredEnglishWordChecker<Common: EnglishWordChecker>: EnglishWordChecker {
     let common: Common
 

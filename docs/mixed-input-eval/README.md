@@ -13,7 +13,7 @@ MIXED_INPUT_EVAL_REPORT=/tmp/mixed_input_eval_report.md \
 
 - 例文は [`corpus.tsv`](corpus.tsv)。書き方はファイルの先頭にある
 - 結果は `MIXED_INPUT_EVAL_REPORT` のパス（指定しなければ一時ディレクトリの `mixed_input_eval_report.md`）に Markdown で書き出す
-- 英単語の判定はアプリと同じ macOS のスペルチェッカーを使う。そのため Mac でだけ動く（Linux の CI では飛ばす）
+- 英単語の辞書引きはアプリと同じ macOS のスペルチェッカーを使う。そのため Mac でだけ動く（Linux の CI では飛ばす）
 - Zenzai は使わない（テストを速く・同じ結果にするため）。実機の変換とは漢字の選び方が違うことがある
 
 ## 指標

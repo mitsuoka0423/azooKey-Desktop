@@ -98,7 +98,7 @@ public final class SegmentsManager {
     private var liveConversionPanelEnabled: Bool {
         (self.context.forceLiveConversionPanel || Config.LiveConversionPanel().value) && self.liveConversionEnabled
     }
-    /// 日本語と英語の混在入力に使う英単語の判定。`nil` なら混在入力の見分けをしない
+    /// 日本語と英語の混在入力に使う英単語の辞書引き。`nil` なら混在入力の見分けをしない
     public var englishWordChecker: (any EnglishWordChecker)? {
         didSet {
             self.cachingEnglishWordChecker = self.englishWordChecker.map(CachingEnglishWordChecker.init(base:))
