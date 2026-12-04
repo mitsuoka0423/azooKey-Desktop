@@ -33,13 +33,18 @@ public enum InputJournal {
         /// 確定した位置より前の文（同じ行の、最大 `leftContextMaxCount` 文字）
         public var leftContext: String
         public var commit: Commit
+        /// 打ったキーの並び（ローマ字・英字・Shift+Space の空白）。まとめて確定したときだけ残す。
+        /// 英字の見分けのモデルを、実際に打ったもので確かめるために使う（docs/mixed-input-model/plan.md の「実際に打ったもので測る」）。
+        /// この項目がない前の記録は nil
+        public var typed: String?
 
-        public init(at: Date, reading: String, text: String, leftContext: String, commit: Commit) {
+        public init(at: Date, reading: String, text: String, leftContext: String, commit: Commit, typed: String? = nil) {
             self.at = at
             self.reading = reading
             self.text = text
             self.leftContext = leftContext
             self.commit = commit
+            self.typed = typed
         }
     }
 
@@ -69,7 +74,8 @@ public enum InputJournal {
         text: String,
         leftContext: String?,
         commit: ConversionEntry.Commit,
-        at: Date
+        at: Date,
+        typed: String? = nil
     ) -> ConversionEntry? {
         guard !reading.isEmpty, !text.isEmpty else {
             return nil
@@ -79,7 +85,8 @@ public enum InputJournal {
             reading: reading.toKatakana(),
             text: text,
             leftContext: Self.trimmedLeftContext(leftContext),
-            commit: commit
+            commit: commit,
+            typed: typed.flatMap { $0.isEmpty ? nil : $0 }
         )
     }
 

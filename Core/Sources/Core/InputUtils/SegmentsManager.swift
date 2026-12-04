@@ -817,9 +817,9 @@ public final class SegmentsManager {
     }
 
     /// 変換の記録を渡す
-    private func recordConversion(reading: String, text: String, leftContext: String?, commit: InputJournal.ConversionEntry.Commit) {
+    private func recordConversion(reading: String, text: String, leftContext: String?, commit: InputJournal.ConversionEntry.Commit, typed: String? = nil) {
         guard let onConversionCommitted,
-              let entry = InputJournal.conversionEntry(reading: reading, text: text, leftContext: leftContext, commit: commit, at: self.context.now()) else {
+              let entry = InputJournal.conversionEntry(reading: reading, text: text, leftContext: leftContext, commit: commit, at: self.context.now(), typed: typed) else {
             return
         }
         onConversionCommitted(entry)
@@ -1089,10 +1089,11 @@ public final class SegmentsManager {
         let text = markedText.reduce(into: "") {$0.append(contentsOf: $1.content)}
         let reading = self.composingText.convertTarget
         let leftContext = self.onConversionCommitted == nil ? nil : self.getCleanLeftSideContext(maxCount: InputJournal.leftContextMaxCount)
+        let typed = self.onConversionCommitted == nil ? nil : self.wholeTypedText()
         if let candidate = self.candidates?.first(where: {$0.text == text}) {
             self.completePrefixCandidate(candidate, leftSideContext: "")
         }
-        self.recordConversion(reading: reading, text: text, leftContext: leftContext, commit: .whole)
+        self.recordConversion(reading: reading, text: text, leftContext: leftContext, commit: .whole, typed: typed)
         self.stopComposition()
         return text
     }

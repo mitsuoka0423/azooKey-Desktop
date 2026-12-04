@@ -7,6 +7,7 @@
 # <書き出すフォルダ>/best-model.json に残す。区切りごとに、いちばん良いモデルでエンジンを通した答え合わせを回し、
 # 規則の結果（docs/mixed-input-model/rules-baseline.json）と比べて <書き出すフォルダ>/report.md に書く。
 # 止めてもよい。同じフォルダを渡すと、記録（log.jsonl）の続きから試す
+# 学習データのフォルダは MIXED_INPUT_DATA で変えられる（既定 docs/mixed-input-model/data。記事のデータを足すときは plan.md の「記事から作るデータ」）
 set -u -o pipefail
 
 if [ "$#" -lt 1 ]; then
@@ -18,6 +19,7 @@ mkdir -p "$1"
 OUT="$(cd "$1" && pwd)"
 TOTAL="${2:-10000}"
 CHUNK="${3:-500}"
+DATA="${MIXED_INPUT_DATA:-docs/mixed-input-model/data}"
 
 cd "${REPO_ROOT}"
 swift build -c release --package-path Core --product mixed-input-trainer > "${OUT}/build.log" 2>&1 || {
@@ -29,7 +31,7 @@ TRAINER="$(swift build -c release --package-path Core --show-bin-path)/mixed-inp
 done_count=0
 while [ "${done_count}" -lt "${TOTAL}" ]; do
     n=$(( TOTAL - done_count < CHUNK ? TOTAL - done_count : CHUNK ))
-    "${TRAINER}" search docs/mixed-input-model/data docs/mixed-input-eval/corpus.tsv "${OUT}" "${n}" >> "${OUT}/search.log" 2>&1 || {
+    "${TRAINER}" search "${DATA}" docs/mixed-input-eval/corpus.tsv "${OUT}" "${n}" >> "${OUT}/search.log" 2>&1 || {
         echo "探すのが止まった。ログ：${OUT}/search.log" >&2
         exit 1
     }

@@ -23,3 +23,6 @@ DerivedData/
 !*.xcodeproj/xcshareddata/
 **/xcshareddata/WorkspaceSettings.xcsettings
 !*.xcworkspace/contents.xcworkspacedata
+
+# 手元だけで使うもの（記事から作った学習データ・Sudachi の環境など）
+/.local/
