@@ -49,6 +49,12 @@ public struct MixedInputOverrides: Codable, Sendable, Equatable {
         return true
     }
 
+    /// 判定の直しを覚える。変わったら `true`
+    @discardableResult
+    public mutating func learn(_ correction: JudgementCorrection) -> Bool {
+        self.learn(correction.word, as: correction.language)
+    }
+
     // MARK: - 保存
 
     static let fileName = "mixed_input_overrides.json"

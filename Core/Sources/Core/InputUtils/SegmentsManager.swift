@@ -105,9 +105,9 @@ public final class SegmentsManager {
         }
     }
     private var cachingEnglishWordChecker: CachingEnglishWordChecker?
-    /// 英単語の自動判定を利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
-    /// 英単語の自動判定に使う学習したモデル。`nil` なら規則で見分ける（docs/mixed-input-model/plan.md）
-    public var mixedInputTagger: MixedInputTagger?
+    /// 英単語の自動判定の手段（規則か、学習したモデルか。docs/english-word-judgement/design.md）
+    public var englishJudgementStrategy: JudgementStrategy = .rules
+    /// 覚えた判定の直しを保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
     public var mixedInputOverridesDirectory: URL? {
         didSet {
             self.reloadMixedInputOverrides()
@@ -1473,24 +1473,22 @@ public final class SegmentsManager {
         let window = Array(typed[start...])
         var prefix = ComposingText()
         prefix.insertAtCursorPosition(Array(readingElements[..<start]))
-        let englishRanges = MixedInputDetector.englishRanges(
-            in: window,
+        let keys = TypedKeys(window, startsAtWordBoundary: start == 0 || typed[start - 1] == " ")
+        let judgement = EnglishWordJudgement.judge(
+            keys,
             inputStyle: self.lastInputStyle,
-            // モデルで見分けるときは、日本語としての読み（エンジンでの変換）は使わない
-            japaneseReading: self.mixedInputTagger != nil ? nil : self.japaneseReading(of: readingElements).map {
-                MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
-            },
-            startsAtWordBoundary: start == 0 || typed[start - 1] == " ",
-            overrides: self.mixedInputOverrides,
-            tagger: self.mixedInputTagger,
-            checker: checker
-        )
-        let styles: [InputStyle] = typed.indices.map { index in
-            guard index >= start else {
-                return elements[index].inputStyle
+            strategy: self.englishJudgementStrategy,
+            learned: self.mixedInputOverrides,
+            dictionary: checker,
+            // 日本語としての読み（エンジンでの変換）は、規則で判定するときだけ求める
+            japaneseReading: {
+                self.japaneseReading(of: readingElements).map {
+                    MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
+                }
             }
-            return typed[index] == " " || englishRanges.contains { $0.contains(index - start) } ? .direct : self.lastInputStyle
-        }
+        )
+        // 調べ直した範囲より前は、範囲に入っていたときに決めた入力方式のまま使う
+        let styles = elements[..<start].map(\.inputStyle) + judgement.inputStyles(for: keys, japanese: self.lastInputStyle)
         guard styles != elements.map(\.inputStyle) else {
             return
         }
@@ -1529,7 +1527,7 @@ public final class SegmentsManager {
             }
             let elements = Array(input[range])
             if let correction = MixedInputDetector.correction(selectedSurface: shown[index].surface, typed: elements.map { (Self.typedCharacter($0.piece), $0.inputStyle == .direct) }) {
-                changed = overrides.learn(correction.word, as: correction.language) || changed
+                changed = overrides.learn(correction) || changed
             }
         }
         guard changed else {

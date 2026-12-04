@@ -1,52 +1,6 @@
 import KanaKanjiConverterModuleWithDefaultDictionary
 
-/// 英単語かどうかの判定。アプリでは macOS のスペルチェッカーを使う
-public protocol EnglishWordChecker: Sendable {
-    /// 小文字にした語を受け取る
-    func isEnglishWord(_ word: String) -> Bool
-}
-
-/// 英単語の辞書引きを語ごとに覚えて使い回す。打つたびに同じ語を何度も調べないため
-final class CachingEnglishWordChecker: EnglishWordChecker, @unchecked Sendable {
-    private let base: any EnglishWordChecker
-    private var results: [String: Bool] = [:]
-
-    init(base: any EnglishWordChecker) {
-        self.base = base
-    }
-
-    func isEnglishWord(_ word: String) -> Bool {
-        if let cached = self.results[word] {
-            return cached
-        }
-        let result = self.base.isEnglishWord(word)
-        // 覚えすぎないよう、ある程度たまったら捨てる
-        if self.results.count > 10_000 {
-            self.results.removeAll(keepingCapacity: true)
-        }
-        self.results[word] = result
-        return result
-    }
-}
-
-/// 利用者が直した見分けを、英単語の辞書引きより先に当てる
-struct OverridingEnglishWordChecker<Base: EnglishWordChecker>: EnglishWordChecker {
-    let base: Base
-    let overrides: MixedInputOverrides
-
-    func isEnglishWord(_ word: String) -> Bool {
-        switch self.overrides.language(of: word) {
-        case .english:
-            true
-        case .japanese:
-            false
-        case nil:
-            self.base.isEnglishWord(word)
-        }
-    }
-}
-
-/// 日本語のローマ字と英単語が混ざった入力から、英字のまま渡す範囲を見つける（仕様の 10.）
+/// 規則による英単語の自動判定（判定の手段の 1 つ。判定の流れは `EnglishWordJudgement.judge`、仕様の 10.）
 ///
 /// - ローマ字として読めずに英字が残る位置を含み、英単語と認められる部分は英語とする（「stacked」→「sたcけd」）
 /// - 大文字で始まる語は英語とする（「PR」「Stacked」「GitHub」）
@@ -85,45 +39,32 @@ public enum MixedInputDetector {
         }
     }
 
+    /// 規則による英単語の自動判定の段（判定の流れは `EnglishWordJudgement.judge`）
     /// - Parameters:
     ///   - typed: 打った文字の並び
     ///   - inputStyle: 日本語として打った部分のローマ字かな変換
-    ///   - japaneseReading: 日本語として読んだときの語の並び。`nil` なら辞書による見分けはしない
-    ///   - startsAtWordBoundary: `typed` の頭が語の頭（入力の先頭か空白の直後）か。末尾だけを調べるときに使う
-    /// - Returns: 英字のまま渡す範囲（`typed` の位置）。重ならず、前から順
-    public static func englishRanges(
+    ///   - fixed: 前段で英字のまま残すと決めた範囲（記号で始まる語・覚えた判定の直し）。これに重なる範囲は返さない
+    ///   - japaneseReading: 日本語として読んだときの語の並び。`nil` なら辞書の当てはまり方による判定はしない
+    ///   - checker: 英単語の辞書引き（覚えた判定の直しを先に当てたもの）
+    /// - Returns: 規則で英字のまま残す範囲（`typed` の位置）
+    static func ruleRanges(
         in typed: [Character],
         inputStyle: InputStyle,
-        japaneseReading: JapaneseReading? = nil,
-        startsAtWordBoundary: Bool = true,
-        overrides: MixedInputOverrides = .init(),
-        tagger: MixedInputTagger? = nil,
-        checker baseChecker: some EnglishWordChecker
+        fixed: [Range<Int>],
+        japaneseReading: JapaneseReading?,
+        checker: some EnglishWordChecker
     ) -> [Range<Int>] {
-        // 利用者が「日本語」と直した語は英単語と認めず、「英語」と直した語は英単語と認める
-        let checker = OverridingEnglishWordChecker(base: baseChecker, overrides: overrides)
-        let fixedRanges = Self.passthroughRanges(in: typed, startsAtWordBoundary: startsAtWordBoundary)
-        let passthroughRanges = Self.merged(
-            fixedRanges + Self.learnedEnglishRanges(in: typed, avoiding: fixedRanges, inputStyle: inputStyle, overrides: overrides)
-        )
-        let overlapsPassthrough = { (range: Range<Int>) in passthroughRanges.contains { $0.overlaps(range) } }
-        if let tagger {
-            // 学習したモデルで見分ける。前段の決まり（/ $ @ の語・覚えた見分け）はそのまま当て、「日本語」と覚えた語は英語にしない
-            let modelRanges = tagger.englishRanges(in: typed, inputStyle: inputStyle, checker: checker).filter { range in
-                !overlapsPassthrough(range) && overrides.language(of: String(typed[range])) != .japanese
-            }
-            return Self.merged(passthroughRanges + modelRanges)
-        }
+        let overlapsFixed = { (range: Range<Int>) in fixed.contains { $0.overlaps(range) } }
         let lowercaseRanges = Self.lowercaseEnglishRanges(in: typed, inputStyle: inputStyle, checker: checker)
-            .filter { !overlapsPassthrough($0) }
+            .filter { !overlapsFixed($0) }
         let capitalizedRanges = Self.capitalizedRanges(in: typed, avoiding: lowercaseRanges, inputStyle: inputStyle, checker: checker)
-            .filter { !overlapsPassthrough($0) }
-        let ruleRanges = Self.merged(passthroughRanges + lowercaseRanges + capitalizedRanges)
+            .filter { !overlapsFixed($0) }
         guard let japaneseReading else {
-            return ruleRanges
+            return lowercaseRanges + capitalizedRanges
         }
+        let decided = Self.merged(fixed + lowercaseRanges + capitalizedRanges)
         let rule = DictionaryRule(chars: typed, reading: japaneseReading, inputStyle: inputStyle, checker: checker)
-        return Self.merged(ruleRanges + rule.englishRanges(avoiding: ruleRanges))
+        return lowercaseRanges + capitalizedRanges + rule.englishRanges(avoiding: decided)
     }
 
     // MARK: - 記号で始まる語
@@ -202,8 +143,8 @@ public enum MixedInputDetector {
     /// - Parameters:
     ///   - selectedSurface: 選んだ表記
     ///   - typed: 文節を打ったキーと、英字のまま渡したか
-    /// - Returns: 覚える語と言語。覚えることがなければ `nil`
-    public static func correction(selectedSurface: String, typed: [(character: Character?, isDirect: Bool)]) -> (word: String, language: InputLanguage)? {
+    /// - Returns: 覚える判定の直し。覚えることがなければ `nil`
+    public static func correction(selectedSurface: String, typed: [(character: Character?, isDirect: Bool)]) -> JudgementCorrection? {
         let leadingWord = String(selectedSurface.prefix { $0.isASCII && $0.isLetter })
         if leadingWord.count >= 2, typed.count >= leadingWord.count {
             // 打ったとおりの英字を選んだ：その部分を日本語として読んでいたなら「英語」と覚える
@@ -212,7 +153,7 @@ public enum MixedInputDetector {
             guard typedHead.lowercased() == leadingWord.lowercased(), !head.allSatisfy(\.isDirect) else {
                 return nil
             }
-            return (leadingWord.lowercased(), .english)
+            return JudgementCorrection(word: leadingWord, language: .english)
         }
         guard !selectedSurface.contains(where: { $0.isASCII && $0.isLetter }) else {
             return nil
@@ -223,7 +164,7 @@ public enum MixedInputDetector {
         guard word.count >= 2 else {
             return nil
         }
-        return (word.lowercased(), .japanese)
+        return JudgementCorrection(word: word, language: .japanese)
     }
 
     /// `end` の手前の文字が、後ろの文字と組んで 1 つの音節になるか（「kit｜e」「not｜ti」「nod｜hi」）

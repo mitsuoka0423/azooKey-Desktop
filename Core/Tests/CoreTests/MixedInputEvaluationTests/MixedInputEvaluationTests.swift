@@ -89,7 +89,7 @@ struct MixedInputEvaluationTests {
         // アプリと同じ判定（よく使われる英単語の語彙＋開発の言葉と製品名）
         manager.englishWordChecker = CommonEnglishWordChecker().map { LayeredEnglishWordChecker(common: $0) as any EnglishWordChecker }
             ?? LayeredEnglishWordChecker(common: SpellCheckerWordChecker())
-        manager.mixedInputTagger = Self.tagger
+        manager.englishJudgementStrategy = Self.tagger.map { .model($0) } ?? .rules
         for character in typed {
             if character == " " {
                 // 空白は Shift+Space で入れる

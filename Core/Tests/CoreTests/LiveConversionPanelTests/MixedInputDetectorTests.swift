@@ -26,8 +26,8 @@ struct WordListChecker: EnglishWordChecker {
 struct MixedInputDetectorTests {
     private static func english(_ typed: String) -> [String] {
         let chars = Array(typed)
-        return MixedInputDetector.englishRanges(in: chars, inputStyle: .roman2kana, checker: WordListChecker())
-            .map { String(chars[$0]) }
+        return EnglishWordJudgement.judge(TypedKeys(chars), inputStyle: .roman2kana, dictionary: WordListChecker())
+            .englishRanges.map { String(chars[$0]) }
     }
 
     @Test("ローマ字として読めない英単語を見つける")
@@ -72,8 +72,8 @@ struct MixedInputDetectorTests {
         overrides.learn("kite", as: .english)
         func english(_ typed: String) -> [String] {
             let chars = Array(typed)
-            return MixedInputDetector.englishRanges(in: chars, inputStyle: .roman2kana, overrides: overrides, checker: WordListChecker())
-                .map { String(chars[$0]) }
+            return EnglishWordJudgement.judge(TypedKeys(chars), inputStyle: .roman2kana, learned: overrides, dictionary: WordListChecker())
+                .englishRanges.map { String(chars[$0]) }
         }
         #expect(english("kokonikitekudasai") == ["kite"])
         #expect(english("kite") == ["kite"])
@@ -90,7 +90,7 @@ struct MixedInputDetectorTests {
         var overrides = MixedInputOverrides()
         overrides.learn("test", as: .japanese)
         let chars = Array("testwokaitekudasai")
-        #expect(MixedInputDetector.englishRanges(in: chars, inputStyle: .roman2kana, overrides: overrides, checker: WordListChecker()).isEmpty)
+        #expect(EnglishWordJudgement.judge(TypedKeys(chars), inputStyle: .roman2kana, learned: overrides, dictionary: WordListChecker()).spans.isEmpty)
     }
 
     @Test("選び直した候補から、覚える見分けを決める")
@@ -124,12 +124,12 @@ struct MixedInputDetectorTests {
         let chars = Array("commitsite")
         func english(_ metadata: DicdataElementMetadata) -> [String] {
             let element = DicdataElement(word: "コッミツィテ", ruby: "コッミツィテ", cid: CIDData.一般名詞.cid, mid: 100, value: -10, metadata: metadata)
-            return MixedInputDetector.englishRanges(
-                in: chars,
+            return EnglishWordJudgement.judge(
+                TypedKeys(chars),
                 inputStyle: .roman2kana,
-                japaneseReading: .init(elements: [element]),
-                checker: WordListChecker()
-            ).map { String(chars[$0]) }
+                dictionary: WordListChecker(),
+                japaneseReading: { .init(elements: [element]) }
+            ).englishRanges.map { String(chars[$0]) }
         }
         #expect(english(.isLearned) == ["commit"])
         #expect(english(.empty).isEmpty)
@@ -140,12 +140,12 @@ struct MixedInputDetectorTests {
         func english(_ typed: String, _ words: [(String, String)]) -> [String] {
             let chars = Array(typed)
             let elements = words.map { DicdataElement(word: $0.0, ruby: $0.1, cid: CIDData.一般名詞.cid, mid: 283, value: -10, metadata: .isLearned) }
-            return MixedInputDetector.englishRanges(
-                in: chars,
+            return EnglishWordJudgement.judge(
+                TypedKeys(chars),
                 inputStyle: .roman2kana,
-                japaneseReading: .init(elements: elements),
-                checker: WordListChecker.adding(["doha", "tori", "man"])
-            ).map { String(chars[$0]) }
+                dictionary: WordListChecker.adding(["doha", "tori", "man"]),
+                japaneseReading: { .init(elements: elements) }
+            ).englishRanges.map { String(chars[$0]) }
         }
         #expect(english("komanndoha", [("コマンド", "コマンド"), ("は", "ハ")]).isEmpty)
         #expect(english("dhirekutori", [("ディレクトリ", "ディレクトリ")]).isEmpty)

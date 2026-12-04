@@ -894,10 +894,14 @@ class azooKeyMacInputController: IMKInputController, NSMenuItemValidation { // s
         }
         // 英単語の判定に学習したモデルを使う（試験中）
         let useModel = enabled && Config.MixedInputModel().value
-        if useModel, self.segmentsManager.mixedInputTagger == nil {
-            self.segmentsManager.mixedInputTagger = MixedInputTagger.bundled()
-        } else if !useModel {
-            self.segmentsManager.mixedInputTagger = nil
+        switch (useModel, self.segmentsManager.englishJudgementStrategy) {
+        case (true, .rules):
+            // 重みを読めないときは規則のまま
+            self.segmentsManager.englishJudgementStrategy = MixedInputTagger.bundled().map { .model($0) } ?? .rules
+        case (false, .model):
+            self.segmentsManager.englishJudgementStrategy = .rules
+        case (true, .model), (false, .rules):
+            break
         }
     }
 
