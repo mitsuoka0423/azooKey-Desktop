@@ -56,6 +56,14 @@ struct MixedInputTaggerTests {
         #expect(tagger.englishRanges(in: japanese, inputStyle: .roman2kana, checker: WordListChecker()).isEmpty)
     }
 
+    @Test("同梱した重みを読み込める")
+    func bundled() throws {
+        let tagger = try #require(MixedInputTagger.bundled())
+        let typed = Array("kyounomeetingwotuika")
+        let ranges = tagger.englishRanges(in: typed, inputStyle: .roman2kana, checker: WordListChecker.adding(["meeting"]))
+        #expect(ranges.map { String(typed[$0]) } == ["meeting"])
+    }
+
     @Test("重みは JSON で読み書きできる")
     func codable() throws {
         let model = MixedInputTagger.Model(weights: ["bias": [0.5, -0.5]], transitions: [[1, 0], [0, 1]], start: [0.1, 0])
