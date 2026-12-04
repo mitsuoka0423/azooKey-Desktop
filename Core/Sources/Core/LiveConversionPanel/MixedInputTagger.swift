@@ -54,6 +54,11 @@ public struct MixedInputTagger: Sendable {
     /// 文字ごとの印（`true` が英語）
     public func labels(for typed: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [Bool] {
         let features = MixedInputFeatures.extract(typed, inputStyle: inputStyle, checker: checker)
+        return self.labels(features: features, typed: typed, checker: checker)
+    }
+
+    /// 取り出し済みの特徴から印を決める（ビタビのあと、英単語の範囲にそろえ、英単語のあいだの助詞を分ける）
+    public func labels(features: [[String]], typed: [Character], checker: some EnglishWordChecker) -> [Bool] {
         let labels = Self.viterbi(features: features, model: self.model, margin: self.margin)
         let snapped = Self.snapToWords(labels, typed: typed, checker: checker)
         return Self.splitParticles(snapped, typed: typed, checker: checker)
@@ -170,23 +175,27 @@ public struct MixedInputTagger: Sendable {
     }
 
     static func viterbi(features: [[String]], model: Model, margin: Double = 0) -> [Bool] {
-        guard !features.isEmpty else {
-            return []
-        }
         // 英語の側に margin の不利を付ける（迷ったら日本語）
         let emissions = features.map { features in
             var score = Self.emission(features, model: model)
             score[1] -= margin
             return score
         }
-        var best = [model.start[0] + emissions[0][0], model.start[1] + emissions[0][1]]
+        return Self.viterbi(emissions: emissions, transitions: model.transitions, start: model.start)
+    }
+
+    static func viterbi(emissions: [[Double]], transitions: [[Double]], start: [Double]) -> [Bool] {
+        guard let first = emissions.first else {
+            return []
+        }
+        var best = [start[0] + first[0], start[1] + first[1]]
         var back: [[Int]] = []
         for emission in emissions.dropFirst() {
             var next = [0.0, 0.0]
             var pointers = [0, 0]
             for label in 0..<2 {
-                let fromJapanese = best[0] + model.transitions[0][label]
-                let fromEnglish = best[1] + model.transitions[1][label]
+                let fromJapanese = best[0] + transitions[0][label]
+                let fromEnglish = best[1] + transitions[1][label]
                 pointers[label] = fromEnglish > fromJapanese ? 1 : 0
                 next[label] = max(fromJapanese, fromEnglish) + emission[label]
             }
@@ -240,69 +249,124 @@ public struct MixedInputTagger: Sendable {
         progress: ((Int, Int) -> Void)? = nil
     ) -> Model {
         let extracted = examples.map { MixedInputFeatures.extract($0.typed, inputStyle: inputStyle, checker: checker) }
-        var model = Model()
-        // 平均のための足し合わせ（遅延更新）
-        var totals: [String: [Double]] = [:]
-        var stamps: [String: Int] = [:]
-        var transitionTotals = [[0.0, 0.0], [0.0, 0.0]]
-        var startTotals = [0.0, 0.0]
-        var step = 1
-        var order = Array(examples.indices)
-        var random = SplitMix64(seed: seed)
+        return Self.train(features: extracted, labels: examples.map(\.labels), epochs: epochs, seed: seed, progress: progress)
+    }
 
-        func bump(_ feature: String, _ label: Int, _ delta: Double) {
-            var weight = model.weights[feature] ?? [0, 0]
-            var total = totals[feature] ?? [0, 0]
-            let elapsed = Double(step - (stamps[feature] ?? step))
-            total[0] += weight[0] * elapsed
-            total[1] += weight[1] * elapsed
-            weight[label] += delta
-            model.weights[feature] = weight
-            totals[feature] = total
-            stamps[feature] = step
+    /// 取り出し済みの特徴から学習する（設定を変えて何度も学習するときに、特徴を取り出し直さないため）。
+    /// 特徴の名前は番号に置き換えて数える
+    public static func train(
+        features extracted: [[[String]]],
+        labels: [[Bool]],
+        epochs: Int = 10,
+        seed: UInt64 = 42,
+        progress: ((Int, Int) -> Void)? = nil
+    ) -> Model {
+        var ids: [String: Int] = [:]
+        var names: [String] = []
+        let encoded = extracted.map { sentence in
+            sentence.map { features in
+                features.map { feature in
+                    if let id = ids[feature] {
+                        return id
+                    }
+                    ids[feature] = names.count
+                    names.append(feature)
+                    return names.count - 1
+                }
+            }
         }
-
+        let gold = labels.map { $0.map { $0 ? 1 : 0 } }
+        var state = PerceptronState(featureCount: names.count)
+        var order = Array(encoded.indices)
+        var random = SplitMix64(seed: seed)
         for epoch in 0..<epochs {
             order.shuffle(using: &random)
             var errors = 0
             for index in order {
-                let gold = examples[index].labels.map { $0 ? 1 : 0 }
-                let predicted = Self.viterbi(features: extracted[index], model: model).map { $0 ? 1 : 0 }
-                if predicted != gold {
+                let sentence = encoded[index]
+                let predicted = Self.viterbi(emissions: sentence.map(state.emission), transitions: state.model.transitions, start: state.model.start)
+                    .map { $0 ? 1 : 0 }
+                let expected = gold[index]
+                if predicted != expected {
                     errors += 1
-                    for position in gold.indices where gold[position] != predicted[position] {
-                        for feature in extracted[index][position] {
-                            bump(feature, gold[position], 1)
-                            bump(feature, predicted[position], -1)
+                    for position in expected.indices where expected[position] != predicted[position] {
+                        for id in sentence[position] {
+                            state.bump(id, expected[position], 1)
+                            state.bump(id, predicted[position], -1)
                         }
                     }
-                    Self.updateTransitions(&model, gold: gold, predicted: predicted)
+                    Self.updateTransitions(&state.model, gold: expected, predicted: predicted)
                 }
-                for from in 0..<2 {
-                    for to in 0..<2 {
-                        transitionTotals[from][to] += model.transitions[from][to]
-                    }
-                    startTotals[from] += model.start[from]
-                }
-                step += 1
+                state.advance()
             }
             progress?(epoch + 1, errors)
         }
-        // 平均をとる
-        var averaged = Model()
-        for (feature, weight) in model.weights {
-            var total = totals[feature] ?? [0, 0]
-            let elapsed = Double(step - (stamps[feature] ?? step))
-            total[0] += weight[0] * elapsed
-            total[1] += weight[1] * elapsed
-            let average = [total[0] / Double(step), total[1] / Double(step)]
+        return state.averaged(names: names)
+    }
+}
+
+/// 平均化パーセプトロンの学習中の数（特徴は番号で持つ）
+struct PerceptronState {
+    /// 重みと、平均のための足し合わせ（遅延更新）。[番号 * 2 + 印]
+    var weights: [Double]
+    var totals: [Double]
+    /// 特徴ごとに、最後に足し合わせた時
+    var stamps: [Int]
+    /// 印のつながりと先頭の重み（`weights` は使わない）
+    var model = MixedInputTagger.Model()
+    var transitionTotals = [[0.0, 0.0], [0.0, 0.0]]
+    var startTotals = [0.0, 0.0]
+    var step = 1
+
+    init(featureCount: Int) {
+        self.weights = Array(repeating: 0, count: featureCount * 2)
+        self.totals = Array(repeating: 0, count: featureCount * 2)
+        self.stamps = Array(repeating: 1, count: featureCount)
+    }
+
+    func emission(_ features: [Int]) -> [Double] {
+        var score = [0.0, 0.0]
+        for id in features {
+            score[0] += self.weights[id * 2]
+            score[1] += self.weights[id * 2 + 1]
+        }
+        return score
+    }
+
+    mutating func bump(_ id: Int, _ label: Int, _ delta: Double) {
+        let elapsed = Double(self.step - self.stamps[id])
+        self.totals[id * 2] += self.weights[id * 2] * elapsed
+        self.totals[id * 2 + 1] += self.weights[id * 2 + 1] * elapsed
+        self.weights[id * 2 + label] += delta
+        self.stamps[id] = self.step
+    }
+
+    /// 1 例を見終えたら、つながりと先頭の重みを足し合わせて、時を進める
+    mutating func advance() {
+        for from in 0..<2 {
+            for to in 0..<2 {
+                self.transitionTotals[from][to] += self.model.transitions[from][to]
+            }
+            self.startTotals[from] += self.model.start[from]
+        }
+        self.step += 1
+    }
+
+    /// 足し合わせを回数で割って平均の重みにする
+    func averaged(names: [String]) -> MixedInputTagger.Model {
+        var averaged = MixedInputTagger.Model()
+        for (id, name) in names.enumerated() {
+            let elapsed = Double(self.step - self.stamps[id])
+            let average = (0..<2).map { label in
+                (self.totals[id * 2 + label] + self.weights[id * 2 + label] * elapsed) / Double(self.step)
+            }
             // 小さい重みは捨てて、重みのファイルを小さくする
             if abs(average[0]) > 1e-4 || abs(average[1]) > 1e-4 {
-                averaged.weights[feature] = average.map { ($0 * 10_000).rounded() / 10_000 }
+                averaged.weights[name] = average.map { ($0 * 10_000).rounded() / 10_000 }
             }
         }
-        averaged.transitions = transitionTotals.map { $0.map { $0 / Double(step) } }
-        averaged.start = startTotals.map { $0 / Double(step) }
+        averaged.transitions = self.transitionTotals.map { $0.map { $0 / Double(self.step) } }
+        averaged.start = self.startTotals.map { $0 / Double(self.step) }
         return averaged
     }
 }
@@ -360,7 +424,7 @@ public enum MixedInputLabels {
 }
 
 /// 文字ごとの特徴
-enum MixedInputFeatures {
+public enum MixedInputFeatures {
     /// 英単語として探す長さ
     static let wordLengths = 3...12
 
@@ -382,7 +446,7 @@ enum MixedInputFeatures {
         return spans
     }
 
-    static func extract(_ chars: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [[String]] {
+    public static func extract(_ chars: [Character], inputStyle: InputStyle, checker: some EnglishWordChecker) -> [[String]] {
         let lower = chars.map { Character($0.lowercased()) }
         let classes = chars.map(Self.charClass)
         let englishSpans = Self.englishSpans(chars, checker: checker)
