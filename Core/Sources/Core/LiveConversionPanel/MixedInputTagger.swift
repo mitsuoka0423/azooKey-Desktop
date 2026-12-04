@@ -66,15 +66,8 @@ public struct MixedInputTagger: Sendable {
         let spans = MixedInputFeatures.englishSpans(typed, checker: checker).sorted { $0.count > $1.count }
         var result = labels
         var decided = Array(repeating: false, count: typed.count)
-        // 範囲の頭が音節の切れ目にあるか（前が子音なら、助詞などの音節の途中から始まる語。「wo＋push」の中の opus）
-        func startsAtSyllableBoundary(_ span: Range<Int>) -> Bool {
-            guard span.lowerBound > 0 else {
-                return true
-            }
-            let previous = typed[span.lowerBound - 1]
-            return !(previous.isLowercase && previous.isASCII && !"aiueo".contains(previous))
-        }
-        for span in spans where !span.contains(where: { decided[$0] }) && startsAtSyllableBoundary(span) {
+        // 範囲の頭が音節の途中（「wo＋push」の中の opus）なら、そろえない
+        for span in spans where !span.contains(where: { decided[$0] }) && MixedInputFeatures.startsAtSyllableBoundary(span, in: typed) {
             let english = span.filter { labels[$0] }.count
             // 後ろには延ばさない（「commit」の印に「commits」をそろえると、後ろの s が助詞の頭から取られる）
             guard english * 2 >= span.count, let last = span.last(where: { labels[$0] }) else {
@@ -411,8 +404,24 @@ enum MixedInputFeatures {
                 let follow = longest.upperBound + 1 < chars.count
                     ? String(lower[longest.upperBound...(longest.upperBound + 1)]) : "$"
                 features.append("engfollow=\(follow)")
+                // 範囲の頭が音節の切れ目か、範囲のすぐ前の 2 文字（助詞など）、文の頭か
+                let bound = Self.startsAtSyllableBoundary(longest, in: chars)
+                let before = longest.lowerBound >= 2 ? String(lower[(longest.lowerBound - 2)..<longest.lowerBound]) : (longest.lowerBound == 1 ? "^" + String(lower[0]) : "^")
+                features.append("engbound=\(bound)")
+                features.append("engbound=\(bound):\(place)")
+                features.append("engbefore=\(before)")
+                features.append("engbefore=\(before):\(isClean(lower[longest]))")
+                features.append("engfull=\(length):\(place):\(isClean(lower[longest])):\(bound)")
+                // 音節の切れ目から始まる範囲のうち、いちばん長いもの
+                if let bounded = covering.filter({ Self.startsAtSyllableBoundary($0, in: chars) }).max(by: { $0.count < $1.count }) {
+                    let boundedPlace = bounded.lowerBound == index ? "begin" : (bounded.upperBound - 1 == index ? "end" : "mid")
+                    features.append("bspan=\(min(bounded.count, 8)):\(boundedPlace)")
+                }
             } else {
                 features.append("eng=none")
+            }
+            if index == 0 {
+                features.append("pos0")
             }
             features.append("engcount=\(min(covering.count, 3))")
             if DeveloperVocabulary.contains(String(lower[index])) == false,
@@ -421,6 +430,15 @@ enum MixedInputFeatures {
             }
             return features
         }
+    }
+
+    /// 範囲の頭が音節の切れ目にあるか（前が子音なら、助詞などの音節の途中から始まる語）
+    static func startsAtSyllableBoundary(_ span: Range<Int>, in chars: [Character]) -> Bool {
+        guard span.lowerBound > 0 else {
+            return true
+        }
+        let previous = chars[span.lowerBound - 1]
+        return !(previous.isLowercase && previous.isASCII && !"aiueo".contains(previous))
     }
 
     /// 文字の種類。大文字・母音・n・子音・空白・数字・記号
