@@ -357,8 +357,12 @@ struct PerceptronState {
         var averaged = MixedInputTagger.Model()
         for (id, name) in names.enumerated() {
             let elapsed = Double(self.step - self.stamps[id])
-            let average = (0..<2).map { label in
-                (self.totals[id * 2 + label] + self.weights[id * 2 + label] * elapsed) / Double(self.step)
+            let steps = Double(self.step)
+            // 型の推論に時間がかかりすぎないよう、式を分ける（CI のコンパイラで時間切れになった）
+            let average: [Double] = (0..<2).map { (label: Int) -> Double in
+                let index: Int = id * 2 + label
+                let total: Double = self.totals[index] + self.weights[index] * elapsed
+                return total / steps
             }
             // 小さい重みは捨てて、重みのファイルを小さくする
             if abs(average[0]) > 1e-4 || abs(average[1]) > 1e-4 {
