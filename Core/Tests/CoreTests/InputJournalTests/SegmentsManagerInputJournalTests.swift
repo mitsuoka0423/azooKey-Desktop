@@ -36,6 +36,19 @@ struct SegmentsManagerInputJournalTests {
         #expect(entry.text == text)
         #expect(entry.commit == .whole)
         #expect(entry.at == Self.now)
+        #expect(entry.typed == "kyou")
+    }
+
+    @Test("まとめて確定すると、英字のまま打ったキーと空白も打ったとおりに残る")
+    func wholeCommitKeepsTypedKeys() throws {
+        let manager = Self.manager()
+        var entries: [InputJournal.ConversionEntry] = []
+        manager.onConversionCommitted = { entries.append($0) }
+        Self.type(manager, "pull")
+        manager.insertAtCursorPosition(" ", inputStyle: .direct)
+        Self.type(manager, "requestwomiru")
+        _ = manager.commitMarkedText(inputState: .composing)
+        #expect(entries.first?.typed == "pull requestwomiru")
     }
 
     @Test("候補を選んで確定すると、その候補の読みと表記が届く")
@@ -54,6 +67,8 @@ struct SegmentsManagerInputJournalTests {
         #expect(entries == [
             InputJournal.ConversionEntry(at: Self.now, reading: "キョウ", text: "今日", leftContext: "明日と", commit: .candidate)
         ])
+        // 候補を選んで一部を確定したときは、打ったキーのどこまでがその候補か分からないので残さない
+        #expect(entries.first?.typed == nil)
     }
 
     @Test("受け取る先がないときは何もしない")

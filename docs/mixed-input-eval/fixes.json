@@ -1,0 +1,425 @@
+[
+  {
+    "cycle": 1,
+    "line": 50,
+    "tags": "mix",
+    "typed": "configwokousinsuru",
+    "expected": "configを更新する",
+    "beforeOutput": "configォ更新する",
+    "holdout": false
+  },
+  {
+    "cycle": 1,
+    "line": 91,
+    "tags": "mix",
+    "typed": "bugwonaosite",
+    "expected": "bugを直して",
+    "beforeOutput": "ぶぐォ直して",
+    "holdout": false
+  },
+  {
+    "cycle": 2,
+    "line": 48,
+    "tags": "mix",
+    "typed": "kyouhagoogledekensaku",
+    "expected": "今日はgoogleで検索",
+    "beforeOutput": "今日はgoogled重検索",
+    "holdout": false
+  },
+  {
+    "cycle": 2,
+    "line": 96,
+    "tags": "cap",
+    "typed": "GoogledeAPIwosagasu",
+    "expected": "GoogleでAPIを探す",
+    "beforeOutput": "Googled重APIを探す",
+    "holdout": false
+  },
+  {
+    "cycle": 3,
+    "line": 69,
+    "tags": "cap",
+    "typed": "Swiftdekaku",
+    "expected": "Swiftで書く",
+    "beforeOutput": "Sウィftで書く",
+    "holdout": false
+  },
+  {
+    "cycle": 3,
+    "line": 88,
+    "tags": "cap,holdout",
+    "typed": "ChromedeURLwohiraku",
+    "expected": "ChromeでURLを開く",
+    "beforeOutput": "ChrおmedeURLを開く",
+    "holdout": true
+  },
+  {
+    "cycle": 4,
+    "line": 46,
+    "tags": "fixed,mix",
+    "typed": "serverniaccesssuru",
+    "expected": "serverにaccessする",
+    "beforeOutput": "serverにacceっっする",
+    "holdout": false
+  },
+  {
+    "cycle": 5,
+    "line": 111,
+    "tags": "fixed,mix",
+    "typed": "squash mergesite",
+    "expected": "squash mergeして",
+    "beforeOutput": "squash mergesite",
+    "holdout": false
+  },
+  {
+    "cycle": 6,
+    "line": 60,
+    "tags": "fixed,mix",
+    "typed": "terminaldecommandwojikkousuru",
+    "expected": "terminalでcommandを実行する",
+    "beforeOutput": "terminaldecoッマンどぉ実行する",
+    "holdout": false
+  },
+  {
+    "cycle": 7,
+    "line": 70,
+    "tags": "cap,fixed",
+    "typed": "AWSnoS3niupload suru",
+    "expected": "AWSのS3にupload する",
+    "beforeOutput": "AWSnoS3にupload する",
+    "holdout": false
+  },
+  {
+    "cycle": 8,
+    "line": 68,
+    "tags": "cap,fixed",
+    "typed": "iPhonedetesutosuru",
+    "expected": "iPhoneでテストする",
+    "beforeOutput": "異Phoneでテストする",
+    "holdout": false
+  },
+  {
+    "cycle": 9,
+    "line": 94,
+    "tags": "cap,fixed,holdout",
+    "typed": "Dockerdeimagewobuildsuru",
+    "expected": "Dockerでimageをbuildする",
+    "beforeOutput": "Dockerd重imageをbuildする",
+    "holdout": true
+  },
+  {
+    "cycle": 9,
+    "line": 145,
+    "tags": "cap,fixed",
+    "typed": "GitHubdetagwopushsuru",
+    "expected": "GitHubでtagをpushする",
+    "beforeOutput": "GitHubd重tagをpushする",
+    "holdout": false
+  },
+  {
+    "cycle": 10,
+    "line": 30,
+    "tags": "fixed,ja",
+    "typed": "sumimasenngamousukosimattekudasai",
+    "expected": "すみませんがもう少し待ってください",
+    "beforeOutput": "すみませんがもう少しmatteください",
+    "holdout": false
+  },
+  {
+    "cycle": 10,
+    "line": 150,
+    "tags": "fixed,mix",
+    "typed": "hotfixwomergesitekaradeploysuru",
+    "expected": "hotfixをmergeしてからdeployする",
+    "beforeOutput": "hotfixをmergesiteからdeployする",
+    "holdout": false
+  },
+  {
+    "cycle": 11,
+    "line": 51,
+    "tags": "fixed,mix",
+    "typed": "codewokaku",
+    "expected": "codeを書く",
+    "beforeOutput": "子でを書く",
+    "holdout": false
+  },
+  {
+    "cycle": 12,
+    "line": 86,
+    "tags": "fixed,holdout,mix",
+    "typed": "release notewokousinsita",
+    "expected": "release noteを更新した",
+    "beforeOutput": "release の手を更新した",
+    "holdout": true
+  },
+  {
+    "cycle": 12,
+    "line": 162,
+    "tags": "fixed,mix",
+    "typed": "release notewokakuninsuru",
+    "expected": "release noteを確認する",
+    "beforeOutput": "release の手を確認する",
+    "holdout": false
+  },
+  {
+    "cycle": 14,
+    "line": 178,
+    "tags": "fixed,mix",
+    "typed": "pull requestnolinkwoharu",
+    "expected": "pull requestのlinkを貼る",
+    "beforeOutput": "pull requestnoliンクォはる",
+    "holdout": false
+  },
+  {
+    "cycle": 14,
+    "line": 179,
+    "tags": "cap,fixed",
+    "typed": "YouTubenolinkwoharu",
+    "expected": "YouTubeのlinkを貼る",
+    "beforeOutput": "YouTubenoliンクォはる",
+    "holdout": false
+  },
+  {
+    "cycle": 16,
+    "line": 133,
+    "tags": "cap,fixed",
+    "typed": "CIdeworkflowwoyarinaosu",
+    "expected": "CIでworkflowをやり直す",
+    "beforeOutput": "CId重workflowをやり直す",
+    "holdout": false
+  },
+  {
+    "cycle": 17,
+    "line": 209,
+    "tags": "fixed,mix",
+    "typed": "tokennoexpirewokakuninsuru",
+    "expected": "tokenのexpireを確認する",
+    "beforeOutput": "都県おexpireを確認する",
+    "holdout": false
+  },
+  {
+    "cycle": 18,
+    "line": 185,
+    "tags": "cap,fixed",
+    "typed": "GitLabnoCIgaotita",
+    "expected": "GitLabのCIが落ちた",
+    "beforeOutput": "GitLabのCIg青地た",
+    "holdout": false
+  },
+  {
+    "cycle": 18,
+    "line": 192,
+    "tags": "cap,fixed,holdout",
+    "typed": "SlacknoDMdetutaeru",
+    "expected": "SlackのDMで伝える",
+    "beforeOutput": "SlackのDMd絵伝える",
+    "holdout": true
+  },
+  {
+    "cycle": 19,
+    "line": 219,
+    "tags": "cap,fixed",
+    "typed": "PostgreSQLnoindexwoharu",
+    "expected": "PostgreSQLのindexを貼る",
+    "beforeOutput": "PostgれSQLのindexを貼る",
+    "holdout": false
+  },
+  {
+    "cycle": 20,
+    "line": 93,
+    "tags": "fixed,mix",
+    "typed": "tokenwokousinsuru",
+    "expected": "tokenを更新する",
+    "beforeOutput": "都県を更新する",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 116,
+    "tags": "cap,fixed",
+    "typed": "CIgatoottaramergesimasu",
+    "expected": "CIが通ったらmergeします",
+    "beforeOutput": "CIgatoおったらmergeします",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 118,
+    "tags": "cap,fixed",
+    "typed": "Dependabotnoalertwokakuninsuru",
+    "expected": "Dependabotのalertを確認する",
+    "beforeOutput": "Dependあbotのalertを確認する",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 157,
+    "tags": "cap,fixed",
+    "typed": "Jenkinsdebuildwokaisisuru",
+    "expected": "Jenkinsでbuildを開始する",
+    "beforeOutput": "J絵nkinsでbuildを開始する",
+    "holdout": false
+  },
+  {
+    "cycle": 21,
+    "line": 197,
+    "tags": "cap,fixed,holdout",
+    "typed": "APInokeywokousinsuru",
+    "expected": "APIのkeyを更新する",
+    "beforeOutput": "APInokeyを更新する",
+    "holdout": true
+  },
+  {
+    "cycle": 21,
+    "line": 198,
+    "tags": "cap,fixed,holdout",
+    "typed": "FigmadeUIwotukuru",
+    "expected": "FigmaでUIを作る",
+    "beforeOutput": "FigまでUIを作る",
+    "holdout": true
+  },
+  {
+    "cycle": 22,
+    "line": 153,
+    "tags": "cap,fixed",
+    "typed": "iOSnobuildwotoosu",
+    "expected": "iOSのbuildを通す",
+    "beforeOutput": "異OSのbuildを通す",
+    "holdout": false
+  },
+  {
+    "cycle": 23,
+    "line": 112,
+    "tags": "cap,fixed",
+    "typed": "GitHub Actionsnoworkflowgaotita",
+    "expected": "GitHub Actionsのworkflowが落ちた",
+    "beforeOutput": "GitHub Actionsnoworkfぉwが落ちた",
+    "holdout": false
+  },
+  {
+    "cycle": 24,
+    "line": 195,
+    "tags": "fixed,holdout,mix",
+    "typed": "pagewoscrollsuru",
+    "expected": "pageをscrollする",
+    "beforeOutput": "パげをscrollする",
+    "holdout": true
+  },
+  {
+    "cycle": 24,
+    "line": 228,
+    "tags": "cap,fixed",
+    "typed": "GitHubnoWikinopagewokaku",
+    "expected": "GitHubのWikiのpageを書く",
+    "beforeOutput": "GitHubのWikiのパげを書く",
+    "holdout": false
+  },
+  {
+    "cycle": 25,
+    "line": 251,
+    "tags": "fixed,mix",
+    "typed": "mergequeuenipull requestwoireru",
+    "expected": "mergequeueにpull requestを入れる",
+    "beforeOutput": "mergequeueにpull requestをireる",
+    "holdout": false
+  },
+  {
+    "cycle": 27,
+    "line": 214,
+    "tags": "cap,fixed",
+    "typed": "VSCodedeterminalwohiraku",
+    "expected": "VSCodeでterminalを開く",
+    "beforeOutput": "VSCオデでterminalを開く",
+    "holdout": false
+  },
+  {
+    "cycle": 28,
+    "line": 221,
+    "tags": "fixed,mix",
+    "typed": "mainbranchnomergewomatu",
+    "expected": "mainbranchのmergeを待つ",
+    "beforeOutput": "枚nbranchのmergeを待つ",
+    "holdout": false
+  },
+  {
+    "cycle": 29,
+    "line": 294,
+    "tags": "cap,fixed",
+    "typed": "iCloudnobackupwooffnisuru",
+    "expected": "iCloudのbackupをoffにする",
+    "beforeOutput": "iCloudのbackupwooffにする",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 175,
+    "tags": "fixed,mix",
+    "typed": "notenipull requestnolinkwoharu",
+    "expected": "noteにpull requestのlinkを貼る",
+    "beforeOutput": "の手にpull requestのlinkを貼る",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 262,
+    "tags": "fixed,mix",
+    "typed": "nodenoversionwoupgradesuru",
+    "expected": "nodeのversionをupgradeする",
+    "beforeOutput": "のでのversionをupgradeする",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 318,
+    "tags": "cap,fixed,mix",
+    "typed": "notenoreviewwoPRniokuru",
+    "expected": "noteのreviewをPRに送る",
+    "beforeOutput": "の手のreviewをPRに送る",
+    "holdout": false
+  },
+  {
+    "cycle": 31,
+    "line": 319,
+    "tags": "cap,fixed,mix",
+    "typed": "nodeniPRwomergesuru",
+    "expected": "nodeにPRをmergeする",
+    "beforeOutput": "のでにPRをmergeする",
+    "holdout": false
+  },
+  {
+    "cycle": 32,
+    "line": 324,
+    "tags": "fixed,ja",
+    "typed": "notaritositaumiwomiru",
+    "expected": "のたりとした海を見る",
+    "beforeOutput": "notaリとした生みを見る",
+    "holdout": false
+  },
+  {
+    "cycle": 34,
+    "line": 383,
+    "tags": "cap,fixed,mix",
+    "typed": "macOSnoiTermdebuildwoyarinaosu",
+    "expected": "macOSのiTermでbuildをやり直す",
+    "beforeOutput": "macOSの意Termでbuildをやり直す",
+    "holdout": false
+  },
+  {
+    "cycle": 35,
+    "line": 402,
+    "tags": "fixed,mix",
+    "typed": "mockdetestwokaku",
+    "expected": "mockでtestを書く",
+    "beforeOutput": "mockdetestを書く",
+    "holdout": false
+  },
+  {
+    "cycle": 38,
+    "line": 432,
+    "tags": "holdout,ja",
+    "typed": "hisasiburiniuminiiku",
+    "expected": "久しぶりに海に行く",
+    "beforeOutput": "久しぶりに有mini行く",
+    "holdout": true
+  }
+]

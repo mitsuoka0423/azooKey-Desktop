@@ -6,6 +6,7 @@ struct ConfigWindow: View {
     @ConfigState private var liveConversion = Config.LiveConversion()
     @ConfigState private var liveConversionPanel = Config.LiveConversionPanel()
     @ConfigState private var mixedInputDetection = Config.MixedInputDetection()
+    @ConfigState private var mixedInputModel = Config.MixedInputModel()
     @ConfigState private var dateTimeCandidates = Config.DateTimeCandidates()
     @ConfigState private var computedCandidates = Config.ComputedCandidates()
     @ConfigState private var escapeStepBack = Config.EscapeStepBack()
@@ -538,11 +539,14 @@ struct ConfigWindow: View {
                     .help("入力中に Esc を押すと、すぐに取り消さず、変換した文字 → ひらがな → 打ったローマ字の順に戻します。ローマ字のときに押すと取り消します。")
                 Toggle("変換パネルを使う", isOn: $liveConversionPanel)
                     .disabled(!$liveConversion.wrappedValue)
-                Toggle("英単語を英字のまま入れる（英字の見分け）", isOn: $mixedInputDetection)
+                Toggle("英単語を英字のまま入れる", isOn: $mixedInputDetection)
                     .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue)
                     .help("日本語と英語を混ぜて打ったとき、英単語の部分をローマ字にせず英字のまま残します。オフにすると、すべてローマ字として読みます（英字は候補の「打ったままの英字」から選べます）。")
+                Toggle("英単語の判定に学習したモデルを使う（試験中）", isOn: $mixedInputModel)
+                    .disabled(!$liveConversion.wrappedValue || !$liveConversionPanel.wrappedValue || !$mixedInputDetection.wrappedValue)
+                    .help("英単語の自動判定を、規則ではなく、例文から学習したモデルで行います。切り替えたら、入力ソースを切り替え直すと効きます。")
                 HStack {
-                    Text("覚えた英字の見分け")
+                    Text("覚えた判定の直し")
                     if mixedInputOverridesResetDone {
                         Text("消しました")
                             .foregroundColor(.green)
@@ -557,7 +561,7 @@ struct ConfigWindow: View {
                         }
                     }
                 }
-                .help("変換パネルで「打ったままの英字」や、かな・漢字の候補を選び直して覚えた見分けを、すべて消します。")
+                .help("変換パネルで「打ったままの英字」や、かな・漢字の候補を選び直して覚えた判定の直しを、すべて消します。")
                 Toggle("「きょう」「いま」などで日付・時刻を候補に出す", isOn: $dateTimeCandidates)
                 Toggle("uuid()・hex(…)・unix(…) などで計算した候補を出す", isOn: $computedCandidates)
                     .help("uuid() で新しい UUID、hex(dadada)・rgb(59,130,246) で色の書き方、unix(1795782215) で日時、iso()・unix() で今の日時を候補に出します。")

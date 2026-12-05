@@ -40,6 +40,15 @@ struct InputJournalTests {
         let decoded = try InputJournal.entry(InputJournal.ConversionEntry.self, from: line.dropLast())
         #expect(decoded == entry)
     }
+
+    @Test("打ったキーも読み戻せ、打ったキーのない前の記録は nil になる")
+    func roundTripsTyped() throws {
+        let entry = try #require(InputJournal.conversionEntry(reading: "をみる", text: "pull requestを見る", leftContext: nil, commit: .whole, at: self.at, typed: "pull requestwomiru"))
+        let decoded = try InputJournal.entry(InputJournal.ConversionEntry.self, from: try InputJournal.line(for: entry).dropLast())
+        #expect(decoded.typed == "pull requestwomiru")
+        let old = #"{"at":"2027-01-15T08:00:00Z","commit":"whole","leftContext":"","reading":"キョウ","text":"今日"}"#
+        #expect(try InputJournal.entry(InputJournal.ConversionEntry.self, from: Data(old.utf8)).typed == nil)
+    }
 }
 
 @Suite("入力記録の保存")
