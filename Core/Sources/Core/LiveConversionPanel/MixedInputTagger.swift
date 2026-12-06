@@ -354,24 +354,34 @@ struct PerceptronState {
 
     /// 足し合わせを回数で割って平均の重みにする
     func averaged(names: [String]) -> MixedInputTagger.Model {
+        // CI のコンパイラは型の推論が手元より厳しい（時間切れ・あいまいと言われた）ので、型を書いて式を分ける
         var averaged = MixedInputTagger.Model()
+        let steps = Double(self.step)
+        let threshold: Double = 0.0001
         for (id, name) in names.enumerated() {
             let elapsed = Double(self.step - self.stamps[id])
-            let steps = Double(self.step)
-            // 型の推論に時間がかかりすぎないよう、式を分ける（CI のコンパイラで時間切れになった）
-            let average: [Double] = (0..<2).map { (label: Int) -> Double in
-                let index: Int = id * 2 + label
-                let total: Double = self.totals[index] + self.weights[index] * elapsed
-                return total / steps
-            }
+            let english: Double = self.average(at: id * 2, elapsed: elapsed, steps: steps)
+            let japanese: Double = self.average(at: id * 2 + 1, elapsed: elapsed, steps: steps)
             // 小さい重みは捨てて、重みのファイルを小さくする
-            if abs(average[0]) > 1e-4 || abs(average[1]) > 1e-4 {
-                averaged.weights[name] = average.map { ($0 * 10_000).rounded() / 10_000 }
+            if english.magnitude > threshold || japanese.magnitude > threshold {
+                averaged.weights[name] = [Self.rounded(english), Self.rounded(japanese)]
             }
         }
-        averaged.transitions = self.transitionTotals.map { $0.map { $0 / Double(self.step) } }
-        averaged.start = self.startTotals.map { $0 / Double(self.step) }
+        averaged.transitions = self.transitionTotals.map { (row: [Double]) -> [Double] in
+            row.map { (total: Double) -> Double in total / steps }
+        }
+        averaged.start = self.startTotals.map { (total: Double) -> Double in total / steps }
         return averaged
+    }
+
+    private func average(at index: Int, elapsed: Double, steps: Double) -> Double {
+        let total: Double = self.totals[index] + self.weights[index] * elapsed
+        return total / steps
+    }
+
+    /// 小数 4 桁に丸める
+    private static func rounded(_ value: Double) -> Double {
+        (value * 10_000).rounded() / 10_000
     }
 }
 
