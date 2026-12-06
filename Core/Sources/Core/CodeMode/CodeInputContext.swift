@@ -2,7 +2,7 @@ import Foundation
 
 /// コード用のアプリ（エディター・ターミナル）で、カーソルの前の文字から、日本語入力にする場所かを見分ける
 ///
-/// コメント・文字列・AI エージェントの入力行の中だけ日本語入力にし、それ以外（コード）はキーをそのままアプリに渡す。
+/// コメント・文字列・AI エージェントの入力行・日本語の文（チャット欄・Markdown）の中だけ日本語入力にし、それ以外（コード）はキーをそのままアプリに渡す。
 /// 編集中のプログラミング言語は見分けず、よく使われる書き方だけを見る
 public enum CodeInputContext {
     public enum Place: Sendable, Equatable {
@@ -14,6 +14,8 @@ public enum CodeInputContext {
         case string
         /// AI エージェントの入力行（Claude Code などの `> ` の後）
         case aiPrompt
+        /// 日本語の文の中（チャット欄・Markdown など）。コメント・文字列の外に日本語がある行と、その次の空の行
+        case prose
     }
 
     /// 既定で「コード」として扱うアプリ
@@ -53,7 +55,30 @@ public enum CodeInputContext {
         if Self.isInsideBlock(text, open: "/*", close: "*/") || Self.isInsideBlock(text, open: "<!--", close: "-->") {
             return .comment
         }
+        if line.allSatisfy({ $0 == " " || $0 == "\t" }), Self.previousLineIsProse(text, before: line) {
+            // 日本語の文の次の空の行（チャット欄・Markdown で改行した直後）は、文の続き
+            return .prose
+        }
         return Self.scan(line)
+    }
+
+    /// `line` より前の、空でない最後の行が日本語の文か
+    private static func previousLineIsProse(_ text: String, before line: Substring) -> Bool {
+        let rest = text[..<line.startIndex].dropLast()
+        guard let previous = rest.split(whereSeparator: { $0 == "\n" || $0 == "\r" })
+                .last(where: { !$0.allSatisfy { $0 == " " || $0 == "\t" } }) else {
+            return false
+        }
+        return Self.scan(previous) == .prose
+    }
+
+    /// 日本語の文字（ひらがな・カタカナ・漢字・全角の記号）か。コードは、コメントと文字列の外に日本語を書かない
+    private static func isJapanese(_ character: Character) -> Bool {
+        character.unicodeScalars.contains { scalar in
+            (0x3000...0x30FF).contains(scalar.value)      // 全角の記号・ひらがな・カタカナ
+                || (0x4E00...0x9FFF).contains(scalar.value)  // 漢字
+                || (0xFF01...0xFF60).contains(scalar.value)  // 全角の英数・記号
+        }
     }
 
     // MARK: - 行
@@ -111,6 +136,9 @@ public enum CodeInputContext {
                 return .comment
             } else if Self.startsString(chars, at: index) {
                 quote = character
+            } else if Self.isJapanese(character) {
+                // コメント・文字列の外に日本語がある：コードではなく日本語の文
+                return .prose
             }
             index += 1
         }
