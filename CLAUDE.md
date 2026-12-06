@@ -57,3 +57,4 @@ swiftlint --quiet --strict
 - `Core/Sources/Core/InputUtils/InputState.swift`、`Actions/UserAction.swift`、`Actions/ClientAction.swift` … 入力状態とキー操作の対応
 - `Core/Sources/Core/Windows/WindowPositioning.swift` … ウィンドウ位置の計算（パネル位置の計算はここに寄せる）
 - `Core/Sources/Core/Configs/` … 設定項目。真偽値は `BoolConfigItem` に倣う
+- `Core/Sources/Core/EnglishWordJudgement/` … 英単語の自動判定（英単語を英字のまま入れるための判定）の型と流れ。設計は `docs/english-word-judgement/design.md`。規則は `LiveConversionPanel/MixedInputDetector.swift`、モデルは `LiveConversionPanel/MixedInputTagger.swift`

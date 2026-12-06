@@ -1,0 +1,2990 @@
+[
+  {
+    "line": 17,
+    "typed": "watasihagakuseidesu",
+    "expected": "私は学生です",
+    "output": "私は学生です",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 18,
+    "typed": "kyouhaiitenkidesune",
+    "expected": "今日はいい天気ですね",
+    "output": "今日はいい天気ですね",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 19,
+    "typed": "kokonikitekudasai",
+    "expected": "ここに来てください",
+    "output": "ここに来てください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 20,
+    "typed": "sakewonomu",
+    "expected": "酒を飲む",
+    "output": "酒を飲む",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 21,
+    "typed": "tomatowokau",
+    "expected": "トマトを買う",
+    "output": "トマトを買う",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 22,
+    "typed": "kodomonotamenisiteageru",
+    "expected": "子供のためにしてあげる",
+    "output": "子供のためにしてあげる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 23,
+    "typed": "nanisiteruno",
+    "expected": "何してるの",
+    "output": "何してるの",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 24,
+    "typed": "waribikiritu",
+    "expected": "割引率",
+    "output": "割引率",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 25,
+    "typed": "asitanokaiginisankasimasu",
+    "expected": "明日の会議に参加します",
+    "output": "明日の会議に参加します",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 26,
+    "typed": "konohonnhaomosiroi",
+    "expected": "この本は面白い",
+    "output": "この本は面白い",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 27,
+    "typed": "kanojohatenisugajouzudesu",
+    "expected": "彼女はテニスが上手です",
+    "output": "彼女はテニスが上手です",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 28,
+    "typed": "sinkansendetoukyouniiku",
+    "expected": "新幹線で東京に行く",
+    "output": "新幹線で東京に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 29,
+    "typed": "mainitiko-hi-wonomu",
+    "expected": "毎日コーヒーを飲む",
+    "output": "毎日コーヒーを飲む",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 30,
+    "typed": "sumimasenngamousukosimattekudasai",
+    "expected": "すみませんがもう少し待ってください",
+    "output": "すみませんがもう少し待ってください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 31,
+    "typed": "komanndohaninninodhirekutoridejikkoudekiruyounisite",
+    "expected": "コマンドは任意のディレクトリで実行できるようにして",
+    "output": "コマンドは任意のディレクトリで実行できるようにして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 32,
+    "typed": "notti",
+    "expected": "のっち",
+    "output": "のっち",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 33,
+    "typed": "kitesimatta",
+    "expected": "来てしまった",
+    "output": "きてしまった",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 34,
+    "typed": "sitenotennkennwosuru",
+    "expected": "支店の点検をする",
+    "output": "しての点検をする",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 35,
+    "typed": "ninnsikinomokuhyou",
+    "expected": "認識の目標",
+    "output": "認識の目標",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 38,
+    "typed": "commitsite",
+    "expected": "commitして",
+    "output": "commitして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 39,
+    "typed": "asitanokaigidehabranchwokittekaracommitsitereviewwoonegaisimasu",
+    "expected": "明日の会議ではbranchを切ってからcommitしてreviewをお願いします",
+    "output": "明日の会議ではbranchを切ってからcommitしてreviewをお願いします",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 40,
+    "typed": "sonofilewoeditsite",
+    "expected": "そのfileをeditして",
+    "output": "そのfileをeditして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 41,
+    "typed": "rebasesuru",
+    "expected": "rebaseする",
+    "output": "rebaseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 42,
+    "typed": "konotoolwodeploysuru",
+    "expected": "このtoolをdeployする",
+    "output": "このtoolをdeployする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 43,
+    "typed": "testwokaitekudasai",
+    "expected": "testを書いてください",
+    "output": "testを書いてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 44,
+    "typed": "buildgasippaisita",
+    "expected": "buildが失敗した",
+    "output": "buildが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 45,
+    "typed": "errorgadeta",
+    "expected": "errorが出た",
+    "output": "errorが出た",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 46,
+    "typed": "serverniaccesssuru",
+    "expected": "serverにaccessする",
+    "output": "serverにaccessする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 47,
+    "typed": "main branchnimergesuru",
+    "expected": "main branchにmergeする",
+    "output": "main branchにmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 48,
+    "typed": "kyouhagoogledekensaku",
+    "expected": "今日はgoogleで検索",
+    "output": "今日はgoogleで検索",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 49,
+    "typed": "asitanomeetingwotuika",
+    "expected": "明日のmeetingを追加",
+    "output": "明日のmeetingを追加",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 50,
+    "typed": "configwokousinsuru",
+    "expected": "configを更新する",
+    "output": "configを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 51,
+    "typed": "codewokaku",
+    "expected": "codeを書く",
+    "output": "codeを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 52,
+    "typed": "nodewokidousuru",
+    "expected": "nodeを起動する",
+    "output": "nodeを機どうする",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 53,
+    "typed": "pull requestwotukuru",
+    "expected": "pull requestを作る",
+    "output": "pull requestを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 54,
+    "typed": "issuewotateru",
+    "expected": "issueを立てる",
+    "output": "issueを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 55,
+    "typed": "reviewwoonegaisimasu",
+    "expected": "reviewをお願いします",
+    "output": "reviewをお願いします",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 56,
+    "typed": "logwomiru",
+    "expected": "logを見る",
+    "output": "logを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 57,
+    "typed": "versionwoageru",
+    "expected": "versionを上げる",
+    "output": "versionを上げる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 58,
+    "typed": "databasenimigrationwokakeru",
+    "expected": "databaseにmigrationをかける",
+    "output": "databaseにmigrationをかける",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 59,
+    "typed": "cachewoclearsite",
+    "expected": "cacheをclearして",
+    "output": "cacheをclearして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 60,
+    "typed": "terminaldecommandwojikkousuru",
+    "expected": "terminalでcommandを実行する",
+    "output": "terminalでcommandを実行する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 61,
+    "typed": "responsegaosoi",
+    "expected": "responseが遅い",
+    "output": "responseが遅い",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 64,
+    "typed": "PRwoStacked PRnisite",
+    "expected": "PRをStacked PRにして",
+    "output": "PRをStacked PRにして",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 65,
+    "typed": "korehaGitHubnopull requestdesu",
+    "expected": "これはGitHubのpull requestです",
+    "output": "これはGitHubのpull requestです",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 66,
+    "typed": "Slackdesoudansuru",
+    "expected": "Slackで相談する",
+    "output": "Slackで相談する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 67,
+    "typed": "macOSnoIMEwotukuru",
+    "expected": "macOSのIMEを作る",
+    "output": "macOSのIMEを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 68,
+    "typed": "iPhonedetesutosuru",
+    "expected": "iPhoneでテストする",
+    "output": "iPhoneでテストする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 69,
+    "typed": "Swiftdekaku",
+    "expected": "Swiftで書く",
+    "output": "Swiftで書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 70,
+    "typed": "AWSnoS3niupload suru",
+    "expected": "AWSのS3にupload する",
+    "output": "AWSのS3にupload する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 73,
+    "typed": "/review",
+    "expected": "/review",
+    "output": "/review",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,prefix"
+  },
+  {
+    "line": 74,
+    "typed": "@src/app.ts womite",
+    "expected": "@src/app.ts を見て",
+    "output": "@src/app.ts を見て",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,prefix"
+  },
+  {
+    "line": 75,
+    "typed": "$skill wotukau",
+    "expected": "$skill を使う",
+    "output": "$skill を使う",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,prefix"
+  },
+  {
+    "line": 76,
+    "typed": "kore /review site",
+    "expected": "これ /review して",
+    "output": "これ /review して",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,prefix"
+  },
+  {
+    "line": 79,
+    "typed": "kinounoyorunihaamegafutta",
+    "expected": "昨日の夜には雨が降った",
+    "output": "昨日の夜には雨が振った",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,ja"
+  },
+  {
+    "line": 80,
+    "typed": "kaisyanimukaudensyanonakade",
+    "expected": "会社に向かう電車の中で",
+    "output": "会社に向かう電車の中で",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 81,
+    "typed": "kanntannnasetumeiwosite",
+    "expected": "簡単な説明をして",
+    "output": "簡単な説明をして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 82,
+    "typed": "sitagakiwokakuninn",
+    "expected": "下書きを確認",
+    "output": "下書きを確認",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 83,
+    "typed": "pushsitekarareviewwotanomu",
+    "expected": "pushしてからreviewを頼む",
+    "output": "pushしてからreviewを頼む",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 84,
+    "typed": "branchnonamaewokimeru",
+    "expected": "branchの名前を決める",
+    "output": "branchの名前を決める",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 85,
+    "typed": "scriptwokaitejikkousuru",
+    "expected": "scriptを書いて実行する",
+    "output": "scriptを書いて実行する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 86,
+    "typed": "release notewokousinsita",
+    "expected": "release noteを更新した",
+    "output": "release noteを更新した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 87,
+    "typed": "themewodark modenikaeru",
+    "expected": "themeをdark modeに変える",
+    "output": "themeをdark modeに帰る",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 88,
+    "typed": "ChromedeURLwohiraku",
+    "expected": "ChromeでURLを開く",
+    "output": "ChromeでURLを開く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 89,
+    "typed": "JSONnoformatwotadasu",
+    "expected": "JSONのformatを正す",
+    "output": "JSONのformatを正す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 90,
+    "typed": "@docs/README.md wokousinsite",
+    "expected": "@docs/README.md を更新して",
+    "output": "@docs/README.md を更新して",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,prefix"
+  },
+  {
+    "line": 91,
+    "typed": "bugwonaosite",
+    "expected": "bugを直して",
+    "output": "bugを直して",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 92,
+    "typed": "Reactdecomponentwotukuru",
+    "expected": "Reactでcomponentを作る",
+    "output": "Reactでcomponentを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 93,
+    "typed": "tokenwokousinsuru",
+    "expected": "tokenを更新する",
+    "output": "tokenを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 94,
+    "typed": "Dockerdeimagewobuildsuru",
+    "expected": "Dockerでimageをbuildする",
+    "output": "Dockerでimageをbuildする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 95,
+    "typed": "mergesitekarareleasesuru",
+    "expected": "mergeしてからreleaseする",
+    "output": "mergeしてからreleaseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 96,
+    "typed": "GoogledeAPIwosagasu",
+    "expected": "GoogleでAPIを探す",
+    "output": "GoogleでAPIを探す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 97,
+    "typed": "commentwokesite",
+    "expected": "commentを消して",
+    "output": "commentを消して",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 98,
+    "typed": "Pythondescriptwokaku",
+    "expected": "Pythonでscriptを書く",
+    "output": "Pythonでscriptを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 99,
+    "typed": "kinouhatomodachitoeigawomita",
+    "expected": "昨日は友達と映画を見た",
+    "output": "昨日は友達と映画を見た",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 100,
+    "typed": "tabwotojiru",
+    "expected": "tabを閉じる",
+    "output": "tabを閉じる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 101,
+    "typed": "databasenoindexwotukuru",
+    "expected": "databaseのindexを作る",
+    "output": "databaseのindexを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 102,
+    "typed": "Gitnohistorywomiru",
+    "expected": "Gitのhistoryを見る",
+    "output": "Gitのhistoryを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 103,
+    "typed": "loginnisippaisita",
+    "expected": "loginに失敗した",
+    "output": "loginに失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 104,
+    "typed": "Notiondememowotoru",
+    "expected": "Notionでメモを取る",
+    "output": "Notionでメモを取る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 105,
+    "typed": "queuenijobwoireru",
+    "expected": "queueにjobを入れる",
+    "output": "queueにjobを入れる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 106,
+    "typed": "raisyuunoyoteiwokakuninnsite",
+    "expected": "来週の予定を確認して",
+    "output": "来週の予定を確認して",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 109,
+    "typed": "issuenilabelwotukeru",
+    "expected": "issueにlabelを付ける",
+    "output": "issueにlabelをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 110,
+    "typed": "conflictwokaiketusitekarapushsuru",
+    "expected": "conflictを解決してからpushする",
+    "output": "conflictを解決してからpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 111,
+    "typed": "squash mergesite",
+    "expected": "squash mergeして",
+    "output": "squash mergeして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 112,
+    "typed": "GitHub Actionsnoworkflowgaotita",
+    "expected": "GitHub Actionsのworkflowが落ちた",
+    "output": "GitHub Actionsのworkflowが落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 113,
+    "typed": "stashsitekarabranchwokirikaeru",
+    "expected": "stashしてからbranchを切り替える",
+    "output": "stashしてからbranchを切り替える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 114,
+    "typed": "diffwomitekaraapprovesuru",
+    "expected": "diffを見てからapproveする",
+    "output": "diffを見てからapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 115,
+    "typed": "PRnireviewerwoassignsuru",
+    "expected": "PRにreviewerをassignする",
+    "output": "PRにreviewerをassignする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 116,
+    "typed": "CIgatoottaramergesimasu",
+    "expected": "CIが通ったらmergeします",
+    "output": "CIが通ったらmergeします",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 117,
+    "typed": "READMEnibadgewotukeru",
+    "expected": "READMEにbadgeを付ける",
+    "output": "READMEにbadgeをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap"
+  },
+  {
+    "line": 118,
+    "typed": "Dependabotnoalertwokakuninsuru",
+    "expected": "Dependabotのalertを確認する",
+    "output": "Dependabotのalertを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 119,
+    "typed": "releasenotagwoutu",
+    "expected": "releaseのtagを打つ",
+    "output": "releaseのtagを打つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 120,
+    "typed": "gh pr createdePRwotukuru",
+    "expected": "gh pr createでPRを作る",
+    "output": "gh pr createでPRを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,prefix"
+  },
+  {
+    "line": 121,
+    "typed": "forksitekaraclonesita",
+    "expected": "forkしてからcloneした",
+    "output": "forkしてからcloneした",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 122,
+    "typed": "milestonewosetteisita",
+    "expected": "milestoneを設定した",
+    "output": "milestoneを設定した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 123,
+    "typed": "Copilotnisuggestionwomoratta",
+    "expected": "Copilotにsuggestionをもらった",
+    "output": "Copilotにsuggestionをもらった",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 124,
+    "typed": "rebasesitekaraforce pushsuru",
+    "expected": "rebaseしてからforce pushする",
+    "output": "rebaseしてからforce pushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 126,
+    "typed": "reviewnocommentnireplysuru",
+    "expected": "reviewのcommentにreplyする",
+    "output": "reviewのcommentにreplyする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 127,
+    "typed": "Draft PRwoReadynisuru",
+    "expected": "Draft PRをReadyにする",
+    "output": "Draft PRをReadyにする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 128,
+    "typed": "pull requestnotitlewohensyuusuru",
+    "expected": "pull requestのtitleを編集する",
+    "output": "pull requestのtitleを編集する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 129,
+    "typed": "konotikettohamoutojirareta",
+    "expected": "このチケットはもう閉じられた",
+    "output": "このチケットはもう閉じられた",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 130,
+    "typed": "commit messagewokakinaosu",
+    "expected": "commit messageを書き直す",
+    "output": "commit messageを書き直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 131,
+    "typed": "GitHubnoissuewoclosesuru",
+    "expected": "GitHubのissueをcloseする",
+    "output": "GitHubのissueをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 132,
+    "typed": "pull requestwomergesitekarabranchwokesu",
+    "expected": "pull requestをmergeしてからbranchを消す",
+    "output": "pull requestをmergeしてからbranchを消す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 133,
+    "typed": "CIdeworkflowwoyarinaosu",
+    "expected": "CIでworkflowをやり直す",
+    "output": "CIでworkflowをやり直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 134,
+    "typed": "feature branchwomergesuru",
+    "expected": "feature branchをmergeする",
+    "output": "feature branchをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 135,
+    "typed": "PRnoreviewwokanryousita",
+    "expected": "PRのreviewを完了した",
+    "output": "PRのreviewを完了した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 136,
+    "typed": "tagworeleasenitukeru",
+    "expected": "tagをreleaseに付ける",
+    "output": "tagをreleaseにつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 137,
+    "typed": "issuenoassigneewokimeru",
+    "expected": "issueのassigneeを決める",
+    "output": "issueのassigneeを決める",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 138,
+    "typed": "review commentworesolvesuru",
+    "expected": "review commentをresolveする",
+    "output": "review commentをresolveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 139,
+    "typed": "GitHubnoreleasewopublishsuru",
+    "expected": "GitHubのreleaseをpublishする",
+    "output": "GitHubのreleaseをpublishする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 140,
+    "typed": "forkwosyncsuru",
+    "expected": "forkをsyncする",
+    "output": "forkをsyncする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 141,
+    "typed": "Slacknothreadnireplysuru",
+    "expected": "Slackのthreadにreplyする",
+    "output": "Slackのthreadにreplyする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 144,
+    "typed": "approvewomorattekaramergesuru",
+    "expected": "approveをもらってからmergeする",
+    "output": "approveをもらってからmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 145,
+    "typed": "GitHubdetagwopushsuru",
+    "expected": "GitHubでtagをpushする",
+    "output": "GitHubでtagをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 146,
+    "typed": "workflownologwodownloadsuru",
+    "expected": "workflowのlogをdownloadする",
+    "output": "workflowのlogをdownloadする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 147,
+    "typed": "PRnodiffgaookii",
+    "expected": "PRのdiffが大きい",
+    "output": "PRのdiffが大きい",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 150,
+    "typed": "hotfixwomergesitekaradeploysuru",
+    "expected": "hotfixをmergeしてからdeployする",
+    "output": "hotfixをmergeしてからdeployする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 151,
+    "typed": "Actionsnocachewoclearsuru",
+    "expected": "Actionsのcacheをclearする",
+    "output": "Actionsのcacheをclearする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 152,
+    "typed": "pull requestnodescriptionwokaku",
+    "expected": "pull requestのdescriptionを書く",
+    "output": "pull requestのdescriptionを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 153,
+    "typed": "iOSnobuildwotoosu",
+    "expected": "iOSのbuildを通す",
+    "output": "iOSのbuildを通す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 156,
+    "typed": "main branchniconflictgaarimasu",
+    "expected": "main branchにconflictがあります",
+    "output": "main branchにconflictがあります",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 157,
+    "typed": "Jenkinsdebuildwokaisisuru",
+    "expected": "Jenkinsでbuildを開始する",
+    "output": "Jenkinsでbuildを開始する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 158,
+    "typed": "commitwoamendsitekarapushsuru",
+    "expected": "commitをamendしてからpushする",
+    "output": "commitをamendしてからpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 159,
+    "typed": "Vercelnodeploywokakuninsuru",
+    "expected": "Vercelのdeployを確認する",
+    "output": "Vercelのdeployを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 162,
+    "typed": "release notewokakuninsuru",
+    "expected": "release noteを確認する",
+    "output": "release noteを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 163,
+    "typed": "GitHubnoActionsgaerrordeochita",
+    "expected": "GitHubのActionsがerrorで落ちた",
+    "output": "GitHubのActionsがerrorで落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 164,
+    "typed": "reviewerniassignsite",
+    "expected": "reviewerにassignして",
+    "output": "reviewerにassignして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 165,
+    "typed": "AWSnoconsoledeloginsuru",
+    "expected": "AWSのconsoleでloginする",
+    "output": "AWSのconsoleでloginする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 168,
+    "typed": "workflowworetrysuru",
+    "expected": "workflowをretryする",
+    "output": "workflowをretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 169,
+    "typed": "Reactnocomponentwosplitsuru",
+    "expected": "Reactのcomponentをsplitする",
+    "output": "Reactのcomponentをsplitする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 170,
+    "typed": "branchwodeletesitekaraclosesuru",
+    "expected": "branchをdeleteしてからcloseする",
+    "output": "branchをdeleteしてからcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 171,
+    "typed": "GitHubnoissuewoclosesita",
+    "expected": "GitHubのissueをcloseした",
+    "output": "GitHubのissueをcloseした",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 174,
+    "typed": "OpenAInoAPIwotukau",
+    "expected": "OpenAIのAPIを使う",
+    "output": "OpenAIのAPIを使う",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 175,
+    "typed": "notenipull requestnolinkwoharu",
+    "expected": "noteにpull requestのlinkを貼る",
+    "output": "noteにpull requestのlinkを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 176,
+    "typed": "TypeScriptnotypewonaosu",
+    "expected": "TypeScriptのtypeを直す",
+    "output": "TypeScriptのtypeを直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 177,
+    "typed": "pull requestworeviewsitekaraapprovesuru",
+    "expected": "pull requestをreviewしてからapproveする",
+    "output": "pull requestをreviewしてからapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 178,
+    "typed": "pull requestnolinkwoharu",
+    "expected": "pull requestのlinkを貼る",
+    "output": "pull requestのlinkを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 179,
+    "typed": "YouTubenolinkwoharu",
+    "expected": "YouTubeのlinkを貼る",
+    "output": "YouTubeのlinkを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 182,
+    "typed": "macOSnoupdatewokakuninsuru",
+    "expected": "macOSのupdateを確認する",
+    "output": "macOSのupdateを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 183,
+    "typed": "conflictwokaisyousitekarapushsuru",
+    "expected": "conflictを解消してからpushする",
+    "output": "conflictを解消してからpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 184,
+    "typed": "forkwosakuseisitekarabranchwokiru",
+    "expected": "forkを作成してからbranchを切る",
+    "output": "forkを作成してからbranchを切る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 185,
+    "typed": "GitLabnoCIgaotita",
+    "expected": "GitLabのCIが落ちた",
+    "output": "GitLabのCIが落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 186,
+    "typed": "personal access tokenwoiretekudasai",
+    "expected": "personal access tokenを入れてください",
+    "output": "personal access tokenを入れてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 187,
+    "typed": "GitHubActionsdebuildgasippaisita",
+    "expected": "GitHubActionsでbuildが失敗した",
+    "output": "GitHubActionsでbuildが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 188,
+    "typed": "PRnotitlewohenkousuru",
+    "expected": "PRのtitleを変更する",
+    "output": "PRのtitleを変更する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 189,
+    "typed": "gitignorenienvwoiretekudasai",
+    "expected": "gitignoreにenvを入れてください",
+    "output": "gitignoreにenvを入れてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 192,
+    "typed": "SlacknoDMdetutaeru",
+    "expected": "SlackのDMで伝える",
+    "output": "SlackのDMで伝える",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 193,
+    "typed": "VPNgakirete",
+    "expected": "VPNが切れて",
+    "output": "VPNが切れて",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 194,
+    "typed": "macBooknoSSDgaippai",
+    "expected": "macBookのSSDがいっぱい",
+    "output": "macBookのSSDがいっぱい",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 195,
+    "typed": "pagewoscrollsuru",
+    "expected": "pageをscrollする",
+    "output": "pageをscrollする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 196,
+    "typed": "makefilewokaku",
+    "expected": "makefileを書く",
+    "output": "makefileを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 197,
+    "typed": "APInokeywokousinsuru",
+    "expected": "APIのkeyを更新する",
+    "output": "APIのkeyを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 198,
+    "typed": "FigmadeUIwotukuru",
+    "expected": "FigmaでUIを作る",
+    "output": "FigmaでUIを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 201,
+    "typed": "gRPCnoreviewwoonegaisuru",
+    "expected": "gRPCのreviewをお願いする",
+    "output": "gRPCのreviewをお願いする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 202,
+    "typed": "release tagwopushsitekaraworkflowwokakuninsuru",
+    "expected": "release tagをpushしてからworkflowを確認する",
+    "output": "release tagをpushしてからworkflowを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 203,
+    "typed": "GitHubnoPRnilabelwotukeru",
+    "expected": "GitHubのPRにlabelを付ける",
+    "output": "GitHubのPRにlabelをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 204,
+    "typed": "CInostatuswomitekaramergesuru",
+    "expected": "CIのstatusを見てからmergeする",
+    "output": "CIのstatusを見てからmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 207,
+    "typed": "DockerImagewopushsuru",
+    "expected": "DockerImageをpushする",
+    "output": "DockerImageをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 208,
+    "typed": "tokennoexpirewokakuninsuru",
+    "expected": "tokenのexpireを確認する",
+    "output": "tokenのexpireを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 209,
+    "typed": "Notionnoissuewokyouyuusuru",
+    "expected": "Notionのissueを共有する",
+    "output": "Notionのissueを共有する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 212,
+    "typed": "GraphQLnoschemawokakuninsuru",
+    "expected": "GraphQLのschemaを確認する",
+    "output": "GraphQLのschemaを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 213,
+    "typed": "pull requestnotitlewokaeru",
+    "expected": "pull requestのtitleを変える",
+    "output": "pull requestのtitleを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 214,
+    "typed": "VSCodedeterminalwohiraku",
+    "expected": "VSCodeでterminalを開く",
+    "output": "VSCodeでterminalを開く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 215,
+    "typed": "approvesitekaramergewomatu",
+    "expected": "approveしてからmergeを待つ",
+    "output": "approveしてからmergeを待つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 218,
+    "typed": "npmnopackagewoinstallsuru",
+    "expected": "npmのpackageをinstallする",
+    "output": "npmのpackageをinstallする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 219,
+    "typed": "PostgreSQLnoindexwoharu",
+    "expected": "PostgreSQLのindexを貼る",
+    "output": "PostgreSQLのindexを貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 220,
+    "typed": "Reactnocomponentwokaku",
+    "expected": "Reactのcomponentを書く",
+    "output": "Reactのcomponentを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 221,
+    "typed": "mainbranchnomergewomatu",
+    "expected": "mainbranchのmergeを待つ",
+    "output": "mainbranchのmergeを待つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 224,
+    "typed": "siteniaccesssitekaraissuewoclosesuru",
+    "expected": "siteにaccessしてからissueをcloseする",
+    "output": "シテにaccessしてからissueをcloseする",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 225,
+    "typed": "iPadnoGitHubdePRwomiru",
+    "expected": "iPadのGitHubでPRを見る",
+    "output": "iPadのGitHubでPRを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 226,
+    "typed": "GitHubnoNextJSwoupdatesuru",
+    "expected": "GitHubのNextJSをupdateする",
+    "output": "GitHubのNextJSをupdateする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 227,
+    "typed": "commitnoauthorwokakuninsuru",
+    "expected": "commitのauthorを確認する",
+    "output": "commitのauthorを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 228,
+    "typed": "GitHubnoWikinopagewokaku",
+    "expected": "GitHubのWikiのpageを書く",
+    "output": "GitHubのWikiのpageを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 229,
+    "typed": "workflowgaotitanodeissuewotateta",
+    "expected": "workflowが落ちたのでissueを立てた",
+    "output": "workflowが落ちたのでissueを立てた",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 232,
+    "typed": "MongoDBnobackupwotoru",
+    "expected": "MongoDBのbackupを取る",
+    "output": "MongoDBのbackupを取る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 233,
+    "typed": "merge conflictwokaisyousuru",
+    "expected": "merge conflictを解消する",
+    "output": "merge conflictを解消する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 234,
+    "typed": "GitHubnoCODEOWNERSwokousinsuru",
+    "expected": "GitHubのCODEOWNERSを更新する",
+    "output": "GitHubのCODEOWNERSを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 235,
+    "typed": "branch protectionwoonnisuru",
+    "expected": "branch protectionをオンにする",
+    "output": "branch protectionを蔭位する",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 238,
+    "typed": "iCloudnosyncwokakuninsuru",
+    "expected": "iCloudのsyncを確認する",
+    "output": "iCloudのsyncを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 239,
+    "typed": "mergesitekaraissuegaclosesaretakakuninsuru",
+    "expected": "mergeしてからissueがcloseされたか確認する",
+    "output": "mergeしてからissueがcloseされた確認する",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 240,
+    "typed": "GitHubPagesnodeploywokakuninsuru",
+    "expected": "GitHubPagesのdeployを確認する",
+    "output": "GitHubPagesのdeployを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 241,
+    "typed": "forkwomain branchnisyncsite",
+    "expected": "forkをmain branchにsyncして",
+    "output": "forkをmain branchにsyncして",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 244,
+    "typed": "SlackdePRnoreviewwoonegaisuru",
+    "expected": "SlackでPRのreviewをお願いする",
+    "output": "SlackでPRのreviewをお願いする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 245,
+    "typed": "reviewerwoassignsitekaraapprovesuru",
+    "expected": "reviewerをassignしてからapproveする",
+    "output": "reviewerをassignしてからapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 246,
+    "typed": "releasenotagwopushsuru",
+    "expected": "releaseのtagをpushする",
+    "output": "releaseのtagをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 247,
+    "typed": "Dockernoimagewobuildsuru",
+    "expected": "Dockerのimageをbuildする",
+    "output": "Dockerのimageをbuildする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 250,
+    "typed": "LaTeXderonbunwokaku",
+    "expected": "LaTeXで論文を書く",
+    "output": "LaTeXで論文を書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 251,
+    "typed": "mergequeuenipull requestwoireru",
+    "expected": "mergequeueにpull requestを入れる",
+    "output": "mergequeueにpull requestを入れる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 252,
+    "typed": "Actionsnosecretwokousinsuru",
+    "expected": "Actionsのsecretを更新する",
+    "output": "Actionsのsecretを更新する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 253,
+    "typed": "branchnoprefixwokimeru",
+    "expected": "branchのprefixを決める",
+    "output": "branchのprefixを決める",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 256,
+    "typed": "PRtoissueniLGTMwotukeru",
+    "expected": "PRとissueにLGTMを付ける",
+    "output": "PRとissueにLGTMをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 257,
+    "typed": "Vercelnopreviewgaerrordeotita",
+    "expected": "Vercelのpreviewがerrorで落ちた",
+    "output": "Vercelのpreviewがerrorで落ちた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 258,
+    "typed": "Notionnotemplatewocopysite",
+    "expected": "Notionのtemplateをcopyして",
+    "output": "Notionのtemplateをcopyして",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 259,
+    "typed": "stashsitekarapullsuru",
+    "expected": "stashしてからpullする",
+    "output": "stashしてからpullする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 260,
+    "typed": "iPhonenoSafaridePRwomiru",
+    "expected": "iPhoneのSafariでPRを見る",
+    "output": "iPhoneのSafariでPRを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 261,
+    "typed": "macOSnoXcodedeCIwomiru",
+    "expected": "macOSのXcodeでCIを見る",
+    "output": "macOSのXcodeでCIを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 262,
+    "typed": "nodenoversionwoupgradesuru",
+    "expected": "nodeのversionをupgradeする",
+    "output": "nodeのversionをupgradeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 263,
+    "typed": "GitHubnotokennoscopewokakuninsuru",
+    "expected": "GitHubのtokenのscopeを確認する",
+    "output": "GitHubのtokenのscopeを確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 266,
+    "typed": "GitHubCopilotniteianwomorau",
+    "expected": "GitHubCopilotに提案をもらう",
+    "output": "GitHubCopilotに提案をもらう",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 267,
+    "typed": "OpenAInoAPIdeembeddingwotukuru",
+    "expected": "OpenAIのAPIでembeddingを作る",
+    "output": "OpenAIのAPIでembeddingを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 268,
+    "typed": "sidebarnoiconwokaeru",
+    "expected": "sidebarのiconを変える",
+    "output": "sidebarのイコンを変える",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 269,
+    "typed": "PRnoCIgamadaowaranai",
+    "expected": "PRのCIがまだ終わらない",
+    "output": "PRのCIがまだ終わらない",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 270,
+    "typed": "dockerfilewokaitekarabuildsuru",
+    "expected": "dockerfileを書いてからbuildする",
+    "output": "dockerfileを書いてからbuildする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 273,
+    "typed": "GitLabnoMRwoapprovesuru",
+    "expected": "GitLabのMRをapproveする",
+    "output": "GitLabのMRをapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 274,
+    "typed": "Redisnocachewoclearsite",
+    "expected": "Redisのcacheをclearして",
+    "output": "Redisのcacheをclearして",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 275,
+    "typed": "draftPRwoopensuru",
+    "expected": "draftPRをopenする",
+    "output": "draftPRをopenする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 276,
+    "typed": "pull requestnoreviewerwokaeru",
+    "expected": "pull requestのreviewerを変える",
+    "output": "pull requestのreviewerを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 279,
+    "typed": "TypeScriptnotypewoPRdereviewsuru",
+    "expected": "TypeScriptのtypeをPRでreviewする",
+    "output": "TypeScriptのtypeをPRでreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 280,
+    "typed": "Terraformnomodulewoforksuru",
+    "expected": "Terraformのmoduleをforkする",
+    "output": "Terraformのmoduleをforkする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 281,
+    "typed": "hotfixnotagwopushsuru",
+    "expected": "hotfixのtagをpushする",
+    "output": "hotfixのtagをpushする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 282,
+    "typed": "PRnoreviewcommentworesolvesuru",
+    "expected": "PRのreviewcommentをresolveする",
+    "output": "PRのreviewcommentをresolveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 285,
+    "typed": "Firebasenorulesworeviewsuru",
+    "expected": "Firebaseのrulesをreviewする",
+    "output": "Firebaseのrulesをreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 286,
+    "typed": "macOSnoVSCodedeconflictwokaiketusuru",
+    "expected": "macOSのVSCodeでconflictを解決する",
+    "output": "macOSのVSCodeでconflictを解決する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 287,
+    "typed": "forksitareponipushsuru",
+    "expected": "forkしたrepoにpushする",
+    "output": "forksitarエポにpushする",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 288,
+    "typed": "Dependabotnopull requestwoapprovesuru",
+    "expected": "Dependabotのpull requestをapproveする",
+    "output": "Dependabotのpull requestをapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 289,
+    "typed": "Vercelnodeployworetrysuru",
+    "expected": "Vercelのdeployをretryする",
+    "output": "Vercelのdeployをretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 290,
+    "typed": "codenonotewoPRnikaku",
+    "expected": "codeのnoteをPRに書く",
+    "output": "子でのの手をPRに書く",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 291,
+    "typed": "TailwindCSSnoclasswoPRdereviewsuru",
+    "expected": "TailwindCSSのclassをPRでreviewする",
+    "output": "TailwindCSSのclassをPRでreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 292,
+    "typed": "webhookgakirenainoderetrysuru",
+    "expected": "webhookが切れないのでretryする",
+    "output": "webhookが切れないのでretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 293,
+    "typed": "tokenganakunattanodelogoutsuru",
+    "expected": "tokenがなくなったのでlogoutする",
+    "output": "都県がなくなったnodelogoutする",
+    "exact": false,
+    "ascii": false,
+    "tags": "mix"
+  },
+  {
+    "line": 294,
+    "typed": "iCloudnobackupwooffnisuru",
+    "expected": "iCloudのbackupをoffにする",
+    "output": "iCloudのbackupをoffにする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 297,
+    "typed": "ChatGPTdePRnodescriptionwokaku",
+    "expected": "ChatGPTでPRのdescriptionを書く",
+    "output": "ChatGPTでPRのdescriptionを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed"
+  },
+  {
+    "line": 298,
+    "typed": "workflowdetaskworetrysuru",
+    "expected": "workflowでtaskをretryする",
+    "output": "workflowでtaskをretryする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 299,
+    "typed": "Linearnoissuewoassignsuru",
+    "expected": "Linearのissueをassignする",
+    "output": "Linearのissueをassignする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 300,
+    "typed": "mergesitaPRnotitlewokaeru",
+    "expected": "mergeしたPRのtitleを変える",
+    "output": "merge下PRのtitleを変える",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,holdout,mix"
+  },
+  {
+    "line": 301,
+    "typed": "sessionnitokenwoiretekudasai",
+    "expected": "sessionにtokenを入れてください",
+    "output": "sessionにtokenを入れてください",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 302,
+    "typed": "merge commitwoPRniireru",
+    "expected": "merge commitをPRに入れる",
+    "output": "merge commitをPRに入れる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 303,
+    "typed": "GitHubnoUIdeSHAwokopi-suru",
+    "expected": "GitHubのUIでSHAをコピーする",
+    "output": "GitHubのUIでSHAをコピーする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 304,
+    "typed": "repositorynoURLwoPRniharu",
+    "expected": "repositoryのURLをPRに貼る",
+    "output": "repositoryのURLをPRに貼る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 305,
+    "typed": "rubynogemwoupdatesuru",
+    "expected": "rubyのgemをupdateする",
+    "output": "rubyのgemをupdateする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 306,
+    "typed": "nginxnoconfigwoPRdereviewsuru",
+    "expected": "nginxのconfigをPRでreviewする",
+    "output": "nginxのconfigをPRでreviewする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 307,
+    "typed": "monorepodeCIwoyarinaosu",
+    "expected": "monorepoでCIをやり直す",
+    "output": "monorepoでCIをやり直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 308,
+    "typed": "sandboxnoPRwoclosesuru",
+    "expected": "sandboxのPRをcloseする",
+    "output": "sandboxのPRをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 311,
+    "typed": "logwogrepsitesagasu",
+    "expected": "logをgrepして探す",
+    "output": "logをgrepして探す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 312,
+    "typed": "SwiftUInoviewwowakeru",
+    "expected": "SwiftUIのviewを分ける",
+    "output": "SwiftUIのviewを分ける",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 313,
+    "typed": "cachenokeywohenkousuru",
+    "expected": "cacheのkeyを変更する",
+    "output": "cacheのkeyを変更する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 314,
+    "typed": "CIdelintgaotiteiru",
+    "expected": "CIでlintが落ちている",
+    "output": "CIでlintが落ちている",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 315,
+    "typed": "shellnoaliaswotukuru",
+    "expected": "shellのaliasを作る",
+    "output": "shellのaliasを作る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 318,
+    "typed": "notenoreviewwoPRniokuru",
+    "expected": "noteのreviewをPRに送る",
+    "output": "noteのreviewをPRに送る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 319,
+    "typed": "nodeniPRwomergesuru",
+    "expected": "nodeにPRをmergeする",
+    "output": "nodeにPRをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 320,
+    "typed": "modulenoissuewotateru",
+    "expected": "moduleのissueを立てる",
+    "output": "moduleのissueを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 321,
+    "typed": "toolnoPRwomergesuru",
+    "expected": "toolのPRをmergeする",
+    "output": "toolのPRをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 324,
+    "typed": "notaritositaumiwomiru",
+    "expected": "のたりとした海を見る",
+    "output": "のたりとした海を見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 325,
+    "typed": "GitHubActionsnoworkflowgakowareta",
+    "expected": "GitHubActionsのworkflowが壊れた",
+    "output": "GitHubActionsのworkflowが壊れた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 326,
+    "typed": "branchnoconflictwokaisyousita",
+    "expected": "branchのconflictを解消した",
+    "output": "branchのconflictを改称した",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 327,
+    "typed": "tagwopushsitekararelease",
+    "expected": "tagをpushしてからrelease",
+    "output": "tagをpushしてからrelease",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 330,
+    "typed": "dependabotnoPRwoapprovesuru",
+    "expected": "dependabotのPRをapproveする",
+    "output": "dependabotのPRをapproveする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 331,
+    "typed": "kyouhasitenokaigidesu",
+    "expected": "今日は支店の会議です",
+    "output": "今日はしての会議です",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 332,
+    "typed": "forkwosyncsitekararebase",
+    "expected": "forkをsyncしてからrebase",
+    "output": "forkをsyncしてからrebase",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 333,
+    "typed": "pull requestnoCIgakowareteiru",
+    "expected": "pull requestのCIが壊れている",
+    "output": "pull requestのCIが壊れている",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout"
+  },
+  {
+    "line": 336,
+    "typed": "rainwohiku",
+    "expected": "ラインを引く",
+    "output": "ラインを引く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 337,
+    "typed": "konorainwokaku",
+    "expected": "このラインを書く",
+    "output": "このラインを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 340,
+    "typed": "sainwosuru",
+    "expected": "サインをする",
+    "output": "サインをする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 341,
+    "typed": "toreinwomatu",
+    "expected": "トレインを待つ",
+    "output": "トレインを待つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 342,
+    "typed": "pannwokau",
+    "expected": "パンを買う",
+    "output": "パンを買う",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 343,
+    "typed": "dezainwokaeru",
+    "expected": "デザインを変える",
+    "output": "デザインを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 344,
+    "typed": "tonnwohakaru",
+    "expected": "トンを量る",
+    "output": "東を図る",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 345,
+    "typed": "kaiginisankasuru",
+    "expected": "会議に参加する",
+    "output": "会議に参加する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 346,
+    "typed": "masukuwotukeru",
+    "expected": "マスクを付ける",
+    "output": "マスクをつける",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 347,
+    "typed": "tesutowoukeru",
+    "expected": "テストを受ける",
+    "output": "テストを受ける",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 348,
+    "typed": "kotobawonoberu",
+    "expected": "言葉を述べる",
+    "output": "言葉を述べる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 349,
+    "typed": "kitehosii",
+    "expected": "来てほしい",
+    "output": "来て欲しい",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 350,
+    "typed": "hoterunitomaru",
+    "expected": "ホテルに泊まる",
+    "output": "ホテルに止まる",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 351,
+    "typed": "taimuwohakaru",
+    "expected": "タイムを計る",
+    "output": "タイムを図る",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 352,
+    "typed": "menyu-womiru",
+    "expected": "メニューを見る",
+    "output": "メニューを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 353,
+    "typed": "gamuwokamu",
+    "expected": "ガムを噛む",
+    "output": "がむをかむ",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 354,
+    "typed": "su-puwonomu",
+    "expected": "スープを飲む",
+    "output": "スープを飲む",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 355,
+    "typed": "matonimeityuusita",
+    "expected": "的に命中した",
+    "output": "的に命中した",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 356,
+    "typed": "baiku",
+    "expected": "バイク",
+    "output": "バイク",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 357,
+    "typed": "hanewotobasu",
+    "expected": "羽を飛ばす",
+    "output": "羽根を飛ばす",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 358,
+    "typed": "sakewonomanai",
+    "expected": "酒を飲まない",
+    "output": "酒を飲まない",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 359,
+    "typed": "kokodetomaru",
+    "expected": "ここで止まる",
+    "output": "ここで止まる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 360,
+    "typed": "mainitisanpo",
+    "expected": "毎日散歩",
+    "output": "毎日散歩",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 361,
+    "typed": "riseiwotamotu",
+    "expected": "理性を保つ",
+    "output": "理性を保つ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 362,
+    "typed": "do-natuwotaberu",
+    "expected": "ドーナツを食べる",
+    "output": "ドーナツを食べる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 363,
+    "typed": "burandowoerabu",
+    "expected": "ブランドを選ぶ",
+    "output": "ブランドを選ぶ",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 364,
+    "typed": "ginkouniiku",
+    "expected": "銀行に行く",
+    "output": "銀行に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 365,
+    "typed": "misosiru",
+    "expected": "味噌汁",
+    "output": "味噌汁",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 368,
+    "typed": "eBaynoAPIdeissuewotateru",
+    "expected": "eBayのAPIでissueを立てる",
+    "output": "eBayのAPIでissueを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 369,
+    "typed": "commit messagenotypowoPRdenaosu",
+    "expected": "commit messageのtypoをPRで直す",
+    "output": "commit messageのtypoをPRで直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 370,
+    "typed": "release branchwomergesuru",
+    "expected": "release branchをmergeする",
+    "output": "release branchをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 371,
+    "typed": "Actionsnologwoworkflowdemiru",
+    "expected": "Actionsのlogをworkflowで見る",
+    "output": "Actionsのlogをworkflowで見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 372,
+    "typed": "koinnwokazoeru",
+    "expected": "コインを数える",
+    "output": "コインを数える",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 373,
+    "typed": "be-konnwoyaku",
+    "expected": "ベーコンを焼く",
+    "output": "ベーコンを約",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 374,
+    "typed": "pinnwotateru",
+    "expected": "ピンを立てる",
+    "output": "ピンを立てる",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 377,
+    "typed": "Gitnohookgaerrorwodasu",
+    "expected": "Gitのhookがerrorを出す",
+    "output": "Gitのhookがerrorを出す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 378,
+    "typed": "stagingdereleasewotamesu",
+    "expected": "stagingでreleaseを試す",
+    "output": "stagingでreleaseを試す",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 379,
+    "typed": "forkwoupstreamnimergesuru",
+    "expected": "forkをupstreamにmergeする",
+    "output": "forkをupstreamにmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 380,
+    "typed": "patchnoversionwotagnisuru",
+    "expected": "patchのversionをtagにする",
+    "output": "patchのversionをtagにする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 383,
+    "typed": "macOSnoiTermdebuildwoyarinaosu",
+    "expected": "macOSのiTermでbuildをやり直す",
+    "output": "macOSのiTermでbuildをやり直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 384,
+    "typed": "forknoreleasebranchwosakuseisitekaraPRwoageru",
+    "expected": "forkのreleasebranchを作成してからPRを上げる",
+    "output": "forkのreleasebranchを作成してからPRを上げる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 385,
+    "typed": "Slacknochannelwopinsuru",
+    "expected": "Slackのchannelをpinする",
+    "output": "Slackのchannelをピンする",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 386,
+    "typed": "PRnodiffwoissuenikopi-suru",
+    "expected": "PRのdiffをissueにコピーする",
+    "output": "PRのdiffをissueにコピーする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 389,
+    "typed": "GitLabnoCIgaerrorninaru",
+    "expected": "GitLabのCIがerrorになる",
+    "output": "GitLabのCIがerrorになる",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 390,
+    "typed": "approvesitapull requestwomergesuru",
+    "expected": "approveしたpull requestをmergeする",
+    "output": "approve下pull requestをmergeする",
+    "exact": false,
+    "ascii": true,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 391,
+    "typed": "conflictgaokitaPRwoclosesuru",
+    "expected": "conflictが起きたPRをcloseする",
+    "output": "conflictが起きたPRをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 392,
+    "typed": "tokeiwokaeru",
+    "expected": "時計を替える",
+    "output": "時計を変える",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 393,
+    "typed": "stashsitadiffwomodosu",
+    "expected": "stashしたdiffを戻す",
+    "output": "stash下diffを戻す",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 396,
+    "typed": "Chromedepdfwohiraku",
+    "expected": "Chromeでpdfを開く",
+    "output": "Chromeでpdfを開く",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 397,
+    "typed": "Dockerfilenobuildgasippaisita",
+    "expected": "Dockerfileのbuildが失敗した",
+    "output": "Dockerfileのbuildが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 400,
+    "typed": "datanoschemawomiru",
+    "expected": "dataのschemaを見る",
+    "output": "dataのschemaを見る",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 401,
+    "typed": "retrynotimeoutwonobasu",
+    "expected": "retryのtimeoutを延ばす",
+    "output": "retryのtimeoutを伸ばす",
+    "exact": false,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 402,
+    "typed": "mockdetestwokaku",
+    "expected": "mockでtestを書く",
+    "output": "mockでtestを書く",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 403,
+    "typed": "kodomodetesutowoukeru",
+    "expected": "子供でテストを受ける",
+    "output": "子供でテストを受ける",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 404,
+    "typed": "mokkudetesutosuru",
+    "expected": "モックでテストする",
+    "output": "モックでテストする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,ja"
+  },
+  {
+    "line": 405,
+    "typed": "kotaedeshiganaide",
+    "expected": "答えでしかない",
+    "output": "答えで滋賀内で",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 406,
+    "typed": "konpyu-tadekakuninsuru",
+    "expected": "コンピューターで確認する",
+    "output": "コンピュータで確認する",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 409,
+    "typed": "GitHubnoissue templatewokaeru",
+    "expected": "GitHubのissue templateを変える",
+    "output": "GitHubのissue templateを変える",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 410,
+    "typed": "VSCodenoextensionwoinstallsuru",
+    "expected": "VSCodeのextensionをinstallする",
+    "output": "VSCodeのextensionをinstallする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 411,
+    "typed": "rebasesitabranchwoforce pushsuru",
+    "expected": "rebaseしたbranchをforce pushする",
+    "output": "rebase下branchをforce pushする",
+    "exact": false,
+    "ascii": true,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 412,
+    "typed": "reviewgaowattaPRwomergesuru",
+    "expected": "reviewが終わったPRをmergeする",
+    "output": "reviewが終わったPRをmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,holdout,mix"
+  },
+  {
+    "line": 413,
+    "typed": "pinwonuku",
+    "expected": "ピンを抜く",
+    "output": "ピンを貫く",
+    "exact": false,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 416,
+    "typed": "maintainernireviewwoiraisuru",
+    "expected": "maintainerにreviewを依頼する",
+    "output": "maintainerにreviewを依頼する",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 417,
+    "typed": "ReactnohookwoPRdenaosu",
+    "expected": "ReactのhookをPRで直す",
+    "output": "ReactのhookをPRで直す",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 420,
+    "typed": "iOSnoappwobuildsiteCIgapasssurukakakuninsuru",
+    "expected": "iOSのappをbuildしてCIがpassするか確認する",
+    "output": "iOSのappをbuildしてCIがpassするか確認する",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 421,
+    "typed": "reviewerniapprovewomorattemergesuru",
+    "expected": "reviewerにapproveをもらってmergeする",
+    "output": "reviewerにapproveをもらってmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 424,
+    "typed": "Notionnopagewosharesuru",
+    "expected": "Notionのpageをshareする",
+    "output": "Notionのpageを洒落する",
+    "exact": false,
+    "ascii": false,
+    "tags": "cap,holdout"
+  },
+  {
+    "line": 425,
+    "typed": "bugwoissuenikiroku",
+    "expected": "bugをissueに記録",
+    "output": "bugをissueに記録",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,mix"
+  },
+  {
+    "line": 426,
+    "typed": "sinkansennnoseki",
+    "expected": "新幹線の席",
+    "output": "新幹線の席",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,holdout,ja"
+  },
+  {
+    "line": 429,
+    "typed": "GitHub Actionsnoworkflowgasippaisita",
+    "expected": "GitHub Actionsのworkflowが失敗した",
+    "output": "GitHub Actionsのworkflowが失敗した",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,fixed,mix"
+  },
+  {
+    "line": 430,
+    "typed": "tagwopushsitereleasewopublishsuru",
+    "expected": "tagをpushしてreleaseをpublishする",
+    "output": "tagをpushしてreleaseをpublishする",
+    "exact": true,
+    "ascii": true,
+    "tags": "fixed,mix"
+  },
+  {
+    "line": 431,
+    "typed": "mergesitabranchwodeletesuru",
+    "expected": "mergeしたbranchをdeleteする",
+    "output": "merge下branchをデェてする",
+    "exact": false,
+    "ascii": false,
+    "tags": "holdout,mix"
+  },
+  {
+    "line": 432,
+    "typed": "hisasiburiniuminiiku",
+    "expected": "久しぶりに海に行く",
+    "output": "久しぶりに海に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "holdout,ja"
+  },
+  {
+    "line": 435,
+    "typed": "npmnopackagewoupdatesuru",
+    "expected": "npmのpackageをupdateする",
+    "output": "npmのpackageをupdateする",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 436,
+    "typed": "stalenaissuewoclosesuru",
+    "expected": "staleなissueをcloseする",
+    "output": "staleなissueをcloseする",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 439,
+    "typed": "DependabotgaPRwotateta",
+    "expected": "DependabotがPRを立てた",
+    "output": "DependabotがPRを立てた",
+    "exact": true,
+    "ascii": true,
+    "tags": "cap,mix"
+  },
+  {
+    "line": 440,
+    "typed": "squashsitemergesuru",
+    "expected": "squashしてmergeする",
+    "output": "squashしてmergeする",
+    "exact": true,
+    "ascii": true,
+    "tags": "mix"
+  },
+  {
+    "line": 443,
+    "typed": "uminiiku",
+    "expected": "海に行く",
+    "output": "海に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 444,
+    "typed": "tominiiku",
+    "expected": "富に行く",
+    "output": "富に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "ja"
+  },
+  {
+    "line": 445,
+    "typed": "kyouhauminiiku",
+    "expected": "今日は海に行く",
+    "output": "今日は海に行く",
+    "exact": true,
+    "ascii": true,
+    "tags": "ja"
+  }
+]

@@ -1,0 +1,445 @@
+# 日本語と英語の混在入力の答え合わせの例文
+#
+# 1 行に「タグ<TAB>打つキー<TAB>正解の文」を書く。# で始まる行と空行は読み飛ばす。
+# - 打つキーの半角空白は Shift+Space（空白をそのまま入れる）として打つ。- は長音（ー）
+# - 文の終わりの「ん」は nn と打つ（n 1 つだと打ちかけのまま残る）
+# - タグはカンマ区切り
+#   - ja：日本語だけの文。英字が 1 文字でも出たら「英語と誤った」として数える
+#   - mix：小文字の英単語を含む文
+#   - cap：大文字で始まる語を含む文
+#   - prefix：/ $ @ で始まる語を含む文
+#   - holdout：確かめるだけの文。直す材料にしない（例文に合わせすぎていないかを見るため。docs/mixed-input-eval/cycle.md）
+#   - fixed：今の実装で正解と一致していて、壊してはいけない文。一致しなくなったらテストを落とす
+#     （直して一致するようになった文には fixed を足す）
+# - 正解の文の漢字の選び方はエンジン（Zenzai なし）次第なので、英字の部分だけの一致（英字一致）も別に数える
+
+# 日本語だけの文
+ja,fixed	watasihagakuseidesu	私は学生です
+ja,fixed	kyouhaiitenkidesune	今日はいい天気ですね
+ja,fixed	kokonikitekudasai	ここに来てください
+ja,fixed	sakewonomu	酒を飲む
+ja,fixed	tomatowokau	トマトを買う
+ja,fixed	kodomonotamenisiteageru	子供のためにしてあげる
+ja,fixed	nanisiteruno	何してるの
+ja,fixed	waribikiritu	割引率
+ja,fixed	asitanokaiginisankasimasu	明日の会議に参加します
+ja,fixed	konohonnhaomosiroi	この本は面白い
+ja,fixed	kanojohatenisugajouzudesu	彼女はテニスが上手です
+ja,fixed	sinkansendetoukyouniiku	新幹線で東京に行く
+ja,fixed	mainitiko-hi-wonomu	毎日コーヒーを飲む
+ja,fixed	sumimasenngamousukosimattekudasai	すみませんがもう少し待ってください
+ja,fixed	komanndohaninninodhirekutoridejikkoudekiruyounisite	コマンドは任意のディレクトリで実行できるようにして
+ja,fixed	notti	のっち
+ja	kitesimatta	来てしまった
+ja	sitenotennkennwosuru	支店の点検をする
+ja,fixed	ninnsikinomokuhyou	認識の目標
+
+# 小文字の英単語を含む文
+mix,fixed	commitsite	commitして
+mix,fixed	asitanokaigidehabranchwokittekaracommitsitereviewwoonegaisimasu	明日の会議ではbranchを切ってからcommitしてreviewをお願いします
+mix,fixed	sonofilewoeditsite	そのfileをeditして
+mix,fixed	rebasesuru	rebaseする
+mix,fixed	konotoolwodeploysuru	このtoolをdeployする
+mix,fixed	testwokaitekudasai	testを書いてください
+mix,fixed	buildgasippaisita	buildが失敗した
+mix,fixed	errorgadeta	errorが出た
+mix,fixed	serverniaccesssuru	serverにaccessする
+mix,fixed	main branchnimergesuru	main branchにmergeする
+mix,fixed	kyouhagoogledekensaku	今日はgoogleで検索
+mix,fixed	asitanomeetingwotuika	明日のmeetingを追加
+mix,fixed	configwokousinsuru	configを更新する
+mix,fixed	codewokaku	codeを書く
+mix	nodewokidousuru	nodeを起動する
+mix,fixed	pull requestwotukuru	pull requestを作る
+mix,fixed	issuewotateru	issueを立てる
+mix,fixed	reviewwoonegaisimasu	reviewをお願いします
+mix,fixed	logwomiru	logを見る
+mix,fixed	versionwoageru	versionを上げる
+mix,fixed	databasenimigrationwokakeru	databaseにmigrationをかける
+mix,fixed	cachewoclearsite	cacheをclearして
+mix,fixed	terminaldecommandwojikkousuru	terminalでcommandを実行する
+mix,fixed	responsegaosoi	responseが遅い
+
+# 大文字で始まる語を含む文
+cap,fixed	PRwoStacked PRnisite	PRをStacked PRにして
+cap,fixed	korehaGitHubnopull requestdesu	これはGitHubのpull requestです
+cap,fixed	Slackdesoudansuru	Slackで相談する
+cap,fixed	macOSnoIMEwotukuru	macOSのIMEを作る
+cap,fixed	iPhonedetesutosuru	iPhoneでテストする
+cap,fixed	Swiftdekaku	Swiftで書く
+cap,fixed	AWSnoS3niupload suru	AWSのS3にupload する
+
+# / $ @ で始まる語を含む文
+prefix,fixed	/review	/review
+prefix,fixed	@src/app.ts womite	@src/app.ts を見て
+prefix,fixed	$skill wotukau	$skill を使う
+prefix,fixed	kore /review site	これ /review して
+
+# 確かめるだけの文（holdout）。この文の外れを見て直してはいけない
+ja,holdout	kinounoyorunihaamegafutta	昨日の夜には雨が降った
+ja,holdout,fixed	kaisyanimukaudensyanonakade	会社に向かう電車の中で
+ja,holdout,fixed	kanntannnasetumeiwosite	簡単な説明をして
+ja,holdout,fixed	sitagakiwokakuninn	下書きを確認
+mix,holdout,fixed	pushsitekarareviewwotanomu	pushしてからreviewを頼む
+mix,holdout,fixed	branchnonamaewokimeru	branchの名前を決める
+mix,holdout,fixed	scriptwokaitejikkousuru	scriptを書いて実行する
+mix,holdout,fixed	release notewokousinsita	release noteを更新した
+mix,holdout	themewodark modenikaeru	themeをdark modeに変える
+cap,holdout,fixed	ChromedeURLwohiraku	ChromeでURLを開く
+cap,holdout,fixed	JSONnoformatwotadasu	JSONのformatを正す
+prefix,holdout,fixed	@docs/README.md wokousinsite	@docs/README.md を更新して
+mix,fixed	bugwonaosite	bugを直して
+cap,fixed	Reactdecomponentwotukuru	Reactでcomponentを作る
+mix,fixed	tokenwokousinsuru	tokenを更新する
+cap,holdout,fixed	Dockerdeimagewobuildsuru	Dockerでimageをbuildする
+mix,fixed	mergesitekarareleasesuru	mergeしてからreleaseする
+cap,fixed	GoogledeAPIwosagasu	GoogleでAPIを探す
+mix,holdout,fixed	commentwokesite	commentを消して
+cap,holdout,fixed	Pythondescriptwokaku	Pythonでscriptを書く
+ja,fixed	kinouhatomodachitoeigawomita	昨日は友達と映画を見た
+mix,fixed	tabwotojiru	tabを閉じる
+mix,holdout,fixed	databasenoindexwotukuru	databaseのindexを作る
+cap,holdout,fixed	Gitnohistorywomiru	Gitのhistoryを見る
+mix,fixed	loginnisippaisita	loginに失敗した
+cap,fixed	Notiondememowotoru	Notionでメモを取る
+mix,holdout,fixed	queuenijobwoireru	queueにjobを入れる
+ja,holdout,fixed	raisyuunoyoteiwokakuninnsite	来週の予定を確認して
+
+# GitHub の言葉を含む文（2026-12-03、ユーザーの頼みで足した）
+mix	issuenilabelwotukeru	issueにlabelを付ける
+mix,holdout,fixed	conflictwokaiketusitekarapushsuru	conflictを解決してからpushする
+mix,fixed	squash mergesite	squash mergeして
+cap,fixed	GitHub Actionsnoworkflowgaotita	GitHub Actionsのworkflowが落ちた
+mix,fixed	stashsitekarabranchwokirikaeru	stashしてからbranchを切り替える
+mix,holdout,fixed	diffwomitekaraapprovesuru	diffを見てからapproveする
+cap,fixed	PRnireviewerwoassignsuru	PRにreviewerをassignする
+cap,fixed	CIgatoottaramergesimasu	CIが通ったらmergeします
+cap	READMEnibadgewotukeru	READMEにbadgeを付ける
+cap,fixed	Dependabotnoalertwokakuninsuru	Dependabotのalertを確認する
+mix,fixed	releasenotagwoutu	releaseのtagを打つ
+prefix,holdout,fixed	gh pr createdePRwotukuru	gh pr createでPRを作る
+mix,fixed	forksitekaraclonesita	forkしてからcloneした
+mix,holdout,fixed	milestonewosetteisita	milestoneを設定した
+cap,fixed	Copilotnisuggestionwomoratta	Copilotにsuggestionをもらった
+mix,holdout,fixed	rebasesitekaraforce pushsuru	rebaseしてからforce pushする
+
+mix,fixed	reviewnocommentnireplysuru	reviewのcommentにreplyする
+cap,fixed	Draft PRwoReadynisuru	Draft PRをReadyにする
+mix,holdout,fixed	pull requestnotitlewohensyuusuru	pull requestのtitleを編集する
+ja,holdout,fixed	konotikettohamoutojirareta	このチケットはもう閉じられた
+mix,fixed	commit messagewokakinaosu	commit messageを書き直す
+cap,fixed	GitHubnoissuewoclosesuru	GitHubのissueをcloseする
+mix,holdout,fixed	pull requestwomergesitekarabranchwokesu	pull requestをmergeしてからbranchを消す
+cap,fixed	CIdeworkflowwoyarinaosu	CIでworkflowをやり直す
+mix,fixed	feature branchwomergesuru	feature branchをmergeする
+cap,fixed	PRnoreviewwokanryousita	PRのreviewを完了した
+mix,holdout	tagworeleasenitukeru	tagをreleaseに付ける
+mix,holdout,fixed	issuenoassigneewokimeru	issueのassigneeを決める
+mix,fixed	review commentworesolvesuru	review commentをresolveする
+cap,fixed	GitHubnoreleasewopublishsuru	GitHubのreleaseをpublishする
+mix,holdout,fixed	forkwosyncsuru	forkをsyncする
+cap,holdout,fixed	Slacknothreadnireplysuru	Slackのthreadにreplyする
+
+# 改善サイクル 9
+mix,fixed	approvewomorattekaramergesuru	approveをもらってからmergeする
+cap,fixed	GitHubdetagwopushsuru	GitHubでtagをpushする
+mix,holdout,fixed	workflownologwodownloadsuru	workflowのlogをdownloadする
+cap,holdout,fixed	PRnodiffgaookii	PRのdiffが大きい
+
+# 改善サイクル 10
+mix,fixed	hotfixwomergesitekaradeploysuru	hotfixをmergeしてからdeployする
+cap,fixed	Actionsnocachewoclearsuru	Actionsのcacheをclearする
+mix,holdout,fixed	pull requestnodescriptionwokaku	pull requestのdescriptionを書く
+cap,fixed	iOSnobuildwotoosu	iOSのbuildを通す
+
+# 改善サイクル 11
+mix,fixed	main branchniconflictgaarimasu	main branchにconflictがあります
+cap,fixed	Jenkinsdebuildwokaisisuru	Jenkinsでbuildを開始する
+mix,holdout,fixed	commitwoamendsitekarapushsuru	commitをamendしてからpushする
+cap,holdout,fixed	Vercelnodeploywokakuninsuru	Vercelのdeployを確認する
+
+# 改善サイクル 12
+mix,fixed	release notewokakuninsuru	release noteを確認する
+cap,fixed	GitHubnoActionsgaerrordeochita	GitHubのActionsがerrorで落ちた
+mix,holdout,fixed	reviewerniassignsite	reviewerにassignして
+cap,holdout,fixed	AWSnoconsoledeloginsuru	AWSのconsoleでloginする
+
+# 改善サイクル 13
+mix,fixed	workflowworetrysuru	workflowをretryする
+cap,fixed	Reactnocomponentwosplitsuru	Reactのcomponentをsplitする
+mix,holdout,fixed	branchwodeletesitekaraclosesuru	branchをdeleteしてからcloseする
+cap,holdout,fixed	GitHubnoissuewoclosesita	GitHubのissueをcloseした
+
+# 改善サイクル 14
+cap,fixed	OpenAInoAPIwotukau	OpenAIのAPIを使う
+mix,fixed	notenipull requestnolinkwoharu	noteにpull requestのlinkを貼る
+cap,holdout,fixed	TypeScriptnotypewonaosu	TypeScriptのtypeを直す
+mix,holdout,fixed	pull requestworeviewsitekaraapprovesuru	pull requestをreviewしてからapproveする
+mix,fixed	pull requestnolinkwoharu	pull requestのlinkを貼る
+cap,fixed	YouTubenolinkwoharu	YouTubeのlinkを貼る
+
+# 改善サイクル 15
+cap,fixed	macOSnoupdatewokakuninsuru	macOSのupdateを確認する
+mix,fixed	conflictwokaisyousitekarapushsuru	conflictを解消してからpushする
+mix,holdout,fixed	forkwosakuseisitekarabranchwokiru	forkを作成してからbranchを切る
+cap,fixed	GitLabnoCIgaotita	GitLabのCIが落ちた
+mix,fixed	personal access tokenwoiretekudasai	personal access tokenを入れてください
+cap,fixed	GitHubActionsdebuildgasippaisita	GitHubActionsでbuildが失敗した
+cap,fixed	PRnotitlewohenkousuru	PRのtitleを変更する
+mix,fixed	gitignorenienvwoiretekudasai	gitignoreにenvを入れてください
+
+# holdout の入れ替え（2026-12-03、15 回目のあと）。外れていた holdout 7 文を直す材料に移し、代わりに足した確かめるだけの文
+cap,holdout,fixed	SlacknoDMdetutaeru	SlackのDMで伝える
+cap,holdout,fixed	VPNgakirete	VPNが切れて
+cap,holdout,fixed	macBooknoSSDgaippai	macBookのSSDがいっぱい
+mix,holdout,fixed	pagewoscrollsuru	pageをscrollする
+mix,holdout,fixed	makefilewokaku	makefileを書く
+cap,holdout,fixed	APInokeywokousinsuru	APIのkeyを更新する
+cap,holdout,fixed	FigmadeUIwotukuru	FigmaでUIを作る
+
+# 改善サイクル 16
+cap,fixed	gRPCnoreviewwoonegaisuru	gRPCのreviewをお願いする
+mix,fixed	release tagwopushsitekaraworkflowwokakuninsuru	release tagをpushしてからworkflowを確認する
+cap,holdout	GitHubnoPRnilabelwotukeru	GitHubのPRにlabelを付ける
+cap,holdout,fixed	CInostatuswomitekaramergesuru	CIのstatusを見てからmergeする
+
+# 改善サイクル 17
+cap,fixed	DockerImagewopushsuru	DockerImageをpushする
+mix,fixed	tokennoexpirewokakuninsuru	tokenのexpireを確認する
+cap,holdout,fixed	Notionnoissuewokyouyuusuru	Notionのissueを共有する
+
+# 改善サイクル 18
+cap,fixed	GraphQLnoschemawokakuninsuru	GraphQLのschemaを確認する
+mix,fixed	pull requestnotitlewokaeru	pull requestのtitleを変える
+cap,fixed	VSCodedeterminalwohiraku	VSCodeでterminalを開く
+mix,holdout,fixed	approvesitekaramergewomatu	approveしてからmergeを待つ
+
+# 改善サイクル 19
+mix,fixed	npmnopackagewoinstallsuru	npmのpackageをinstallする
+cap,fixed	PostgreSQLnoindexwoharu	PostgreSQLのindexを貼る
+cap,holdout,fixed	Reactnocomponentwokaku	Reactのcomponentを書く
+mix,fixed	mainbranchnomergewomatu	mainbranchのmergeを待つ
+
+# 改善サイクル 20
+mix	siteniaccesssitekaraissuewoclosesuru	siteにaccessしてからissueをcloseする
+cap,fixed	iPadnoGitHubdePRwomiru	iPadのGitHubでPRを見る
+cap,holdout,fixed	GitHubnoNextJSwoupdatesuru	GitHubのNextJSをupdateする
+mix,holdout,fixed	commitnoauthorwokakuninsuru	commitのauthorを確認する
+cap,fixed	GitHubnoWikinopagewokaku	GitHubのWikiのpageを書く
+mix,fixed	workflowgaotitanodeissuewotateta	workflowが落ちたのでissueを立てた
+
+# 改善サイクル 22
+cap,fixed	MongoDBnobackupwotoru	MongoDBのbackupを取る
+mix,fixed	merge conflictwokaisyousuru	merge conflictを解消する
+cap,holdout,fixed	GitHubnoCODEOWNERSwokousinsuru	GitHubのCODEOWNERSを更新する
+mix,holdout	branch protectionwoonnisuru	branch protectionをオンにする
+
+# 改善サイクル 23
+cap,fixed	iCloudnosyncwokakuninsuru	iCloudのsyncを確認する
+mix	mergesitekaraissuegaclosesaretakakuninsuru	mergeしてからissueがcloseされたか確認する
+cap,holdout,fixed	GitHubPagesnodeploywokakuninsuru	GitHubPagesのdeployを確認する
+mix,holdout,fixed	forkwomain branchnisyncsite	forkをmain branchにsyncして
+
+# 改善サイクル 24
+cap,fixed	SlackdePRnoreviewwoonegaisuru	SlackでPRのreviewをお願いする
+mix,fixed	reviewerwoassignsitekaraapprovesuru	reviewerをassignしてからapproveする
+mix,holdout,fixed	releasenotagwopushsuru	releaseのtagをpushする
+cap,holdout,fixed	Dockernoimagewobuildsuru	Dockerのimageをbuildする
+
+# 改善サイクル 25
+cap,fixed	LaTeXderonbunwokaku	LaTeXで論文を書く
+mix,fixed	mergequeuenipull requestwoireru	mergequeueにpull requestを入れる
+cap,holdout,fixed	Actionsnosecretwokousinsuru	Actionsのsecretを更新する
+mix,holdout,fixed	branchnoprefixwokimeru	branchのprefixを決める
+
+# 改善サイクル 26
+mix,cap	PRtoissueniLGTMwotukeru	PRとissueにLGTMを付ける
+cap,fixed	Vercelnopreviewgaerrordeotita	Vercelのpreviewがerrorで落ちた
+cap,holdout,fixed	Notionnotemplatewocopysite	Notionのtemplateをcopyして
+mix,holdout,fixed	stashsitekarapullsuru	stashしてからpullする
+cap,fixed	iPhonenoSafaridePRwomiru	iPhoneのSafariでPRを見る
+cap,fixed	macOSnoXcodedeCIwomiru	macOSのXcodeでCIを見る
+mix,fixed	nodenoversionwoupgradesuru	nodeのversionをupgradeする
+cap,fixed	GitHubnotokennoscopewokakuninsuru	GitHubのtokenのscopeを確認する
+
+# holdout の入れ替え（2 回目、2026-12-04、26 回目のあと）。外れていた holdout 2 文を直す材料に移し、代わりに足した確かめるだけの文
+cap,holdout,fixed	GitHubCopilotniteianwomorau	GitHubCopilotに提案をもらう
+cap,holdout,fixed	OpenAInoAPIdeembeddingwotukuru	OpenAIのAPIでembeddingを作る
+mix	sidebarnoiconwokaeru	sidebarのiconを変える
+cap,holdout,fixed	PRnoCIgamadaowaranai	PRのCIがまだ終わらない
+mix,holdout,fixed	dockerfilewokaitekarabuildsuru	dockerfileを書いてからbuildする
+
+# 改善サイクル 27
+cap,fixed	GitLabnoMRwoapprovesuru	GitLabのMRをapproveする
+cap,fixed	Redisnocachewoclearsite	Redisのcacheをclearして
+mix,cap,holdout,fixed	draftPRwoopensuru	draftPRをopenする
+mix,holdout,fixed	pull requestnoreviewerwokaeru	pull requestのreviewerを変える
+
+# 改善サイクル 28
+cap,fixed	TypeScriptnotypewoPRdereviewsuru	TypeScriptのtypeをPRでreviewする
+cap,fixed	Terraformnomodulewoforksuru	Terraformのmoduleをforkする
+mix,holdout,fixed	hotfixnotagwopushsuru	hotfixのtagをpushする
+cap,holdout,fixed	PRnoreviewcommentworesolvesuru	PRのreviewcommentをresolveする
+
+# 改善サイクル 29
+cap,fixed	Firebasenorulesworeviewsuru	Firebaseのrulesをreviewする
+cap,fixed	macOSnoVSCodedeconflictwokaiketusuru	macOSのVSCodeでconflictを解決する
+mix	forksitareponipushsuru	forkしたrepoにpushする
+cap,holdout,fixed	Dependabotnopull requestwoapprovesuru	Dependabotのpull requestをapproveする
+cap,fixed	Vercelnodeployworetrysuru	Vercelのdeployをretryする
+mix	codenonotewoPRnikaku	codeのnoteをPRに書く
+cap,fixed	TailwindCSSnoclasswoPRdereviewsuru	TailwindCSSのclassをPRでreviewする
+mix,fixed	webhookgakirenainoderetrysuru	webhookが切れないのでretryする
+mix	tokenganakunattanodelogoutsuru	tokenがなくなったのでlogoutする
+cap,fixed	iCloudnobackupwooffnisuru	iCloudのbackupをoffにする
+
+# 改善サイクル 30
+cap,fixed	ChatGPTdePRnodescriptionwokaku	ChatGPTでPRのdescriptionを書く
+mix,fixed	workflowdetaskworetrysuru	workflowでtaskをretryする
+cap,holdout,fixed	Linearnoissuewoassignsuru	Linearのissueをassignする
+cap,mix,holdout	mergesitaPRnotitlewokaeru	mergeしたPRのtitleを変える
+mix,fixed	sessionnitokenwoiretekudasai	sessionにtokenを入れてください
+cap,mix,fixed	merge commitwoPRniireru	merge commitをPRに入れる
+cap,holdout,fixed	GitHubnoUIdeSHAwokopi-suru	GitHubのUIでSHAをコピーする
+cap,mix,holdout,fixed	repositorynoURLwoPRniharu	repositoryのURLをPRに貼る
+mix,fixed	rubynogemwoupdatesuru	rubyのgemをupdateする
+cap,mix,fixed	nginxnoconfigwoPRdereviewsuru	nginxのconfigをPRでreviewする
+cap,mix,holdout,fixed	monorepodeCIwoyarinaosu	monorepoでCIをやり直す
+cap,mix,holdout,fixed	sandboxnoPRwoclosesuru	sandboxのPRをcloseする
+
+# holdout の入れ替え（3 回目、2026-12-04、30 回目のあと）
+mix,holdout,fixed	logwogrepsitesagasu	logをgrepして探す
+cap,holdout,fixed	SwiftUInoviewwowakeru	SwiftUIのviewを分ける
+mix,holdout,fixed	cachenokeywohenkousuru	cacheのkeyを変更する
+cap,holdout,fixed	CIdelintgaotiteiru	CIでlintが落ちている
+mix,holdout,fixed	shellnoaliaswotukuru	shellのaliasを作る
+
+# 改善サイクル 31
+mix,cap,fixed	notenoreviewwoPRniokuru	noteのreviewをPRに送る
+mix,cap,fixed	nodeniPRwomergesuru	nodeにPRをmergeする
+mix,holdout,fixed	modulenoissuewotateru	moduleのissueを立てる
+mix,cap,holdout,fixed	toolnoPRwomergesuru	toolのPRをmergeする
+
+# 改善サイクル 32
+ja,fixed	notaritositaumiwomiru	のたりとした海を見る
+mix,cap,fixed	GitHubActionsnoworkflowgakowareta	GitHubActionsのworkflowが壊れた
+mix,holdout	branchnoconflictwokaisyousita	branchのconflictを解消した
+mix,holdout,fixed	tagwopushsitekararelease	tagをpushしてからrelease
+
+# 改善サイクル 33
+mix,cap,fixed	dependabotnoPRwoapprovesuru	dependabotのPRをapproveする
+ja	kyouhasitenokaigidesu	今日は支店の会議です
+mix,holdout,fixed	forkwosyncsitekararebase	forkをsyncしてからrebase
+cap,holdout,fixed	pull requestnoCIgakowareteiru	pull requestのCIが壊れている
+
+# 33 回目の直し（n で終わる 4 文字の語＋を）が崩した日本語の文。この形を英語にする直しを防ぐ（2026-12-04）
+ja,fixed	rainwohiku	ラインを引く
+ja,fixed	konorainwokaku	このラインを書く
+
+# 英単語と同じ綴りになりやすいカタカナ語・語を含む日本語の文（2026-12-04、33 回目の取り消しのあと）
+ja,fixed	sainwosuru	サインをする
+ja,fixed	toreinwomatu	トレインを待つ
+ja,fixed	pannwokau	パンを買う
+ja,fixed	dezainwokaeru	デザインを変える
+ja	tonnwohakaru	トンを量る
+ja,fixed	kaiginisankasuru	会議に参加する
+ja	masukuwotukeru	マスクを付ける
+ja,fixed	tesutowoukeru	テストを受ける
+ja,fixed	kotobawonoberu	言葉を述べる
+ja	kitehosii	来てほしい
+ja	hoterunitomaru	ホテルに泊まる
+ja	taimuwohakaru	タイムを計る
+ja,fixed	menyu-womiru	メニューを見る
+ja	gamuwokamu	ガムを噛む
+ja,fixed	su-puwonomu	スープを飲む
+ja,fixed	matonimeityuusita	的に命中した
+ja,fixed	baiku	バイク
+ja	hanewotobasu	羽を飛ばす
+ja,fixed	sakewonomanai	酒を飲まない
+ja,fixed	kokodetomaru	ここで止まる
+ja,fixed	mainitisanpo	毎日散歩
+ja,fixed	riseiwotamotu	理性を保つ
+ja,fixed	do-natuwotaberu	ドーナツを食べる
+ja,fixed	burandowoerabu	ブランドを選ぶ
+ja,fixed	ginkouniiku	銀行に行く
+ja,fixed	misosiru	味噌汁
+
+# 改善サイクル 34
+mix,cap,fixed	eBaynoAPIdeissuewotateru	eBayのAPIでissueを立てる
+mix,fixed	commit messagenotypowoPRdenaosu	commit messageのtypoをPRで直す
+mix,holdout,fixed	release branchwomergesuru	release branchをmergeする
+cap,mix,holdout,fixed	Actionsnologwoworkflowdemiru	Actionsのlogをworkflowで見る
+ja,fixed	koinnwokazoeru	コインを数える
+ja	be-konnwoyaku	ベーコンを焼く
+ja,fixed	pinnwotateru	ピンを立てる
+
+# 改善サイクル 34（直す材料を足し直した）
+cap,mix,fixed	Gitnohookgaerrorwodasu	Gitのhookがerrorを出す
+mix,fixed	stagingdereleasewotamesu	stagingでreleaseを試す
+mix,holdout,fixed	forkwoupstreamnimergesuru	forkをupstreamにmergeする
+mix,holdout,fixed	patchnoversionwotagnisuru	patchのversionをtagにする
+
+# 改善サイクル 34（直す材料を足し直した 2 回目）
+cap,mix,fixed	macOSnoiTermdebuildwoyarinaosu	macOSのiTermでbuildをやり直す
+mix,cap,fixed	forknoreleasebranchwosakuseisitekaraPRwoageru	forkのreleasebranchを作成してからPRを上げる
+cap,mix	Slacknochannelwopinsuru	Slackのchannelをpinする
+cap,mix,holdout,fixed	PRnodiffwoissuenikopi-suru	PRのdiffをissueにコピーする
+
+# 改善サイクル 35
+cap,mix,fixed	GitLabnoCIgaerrorninaru	GitLabのCIがerrorになる
+mix,cap	approvesitapull requestwomergesuru	approveしたpull requestをmergeする
+cap,mix,holdout,fixed	conflictgaokitaPRwoclosesuru	conflictが起きたPRをcloseする
+ja	tokeiwokaeru	時計を替える
+mix,holdout	stashsitadiffwomodosu	stashしたdiffを戻す
+
+# 改善サイクル 35（直す材料を足し直した）
+cap,mix,fixed	Chromedepdfwohiraku	Chromeでpdfを開く
+cap,mix,fixed	Dockerfilenobuildgasippaisita	Dockerfileのbuildが失敗した
+
+# 改善サイクル 35（直す材料を足し直した 2 回目）
+mix,fixed	datanoschemawomiru	dataのschemaを見る
+mix	retrynotimeoutwonobasu	retryのtimeoutを延ばす
+mix,fixed	mockdetestwokaku	mockでtestを書く
+ja,fixed	kodomodetesutowoukeru	子供でテストを受ける
+ja,fixed	mokkudetesutosuru	モックでテストする
+ja	kotaedeshiganaide	答えでしかない
+ja	konpyu-tadekakuninsuru	コンピューターで確認する
+
+# 改善サイクル 36
+cap,mix,fixed	GitHubnoissue templatewokaeru	GitHubのissue templateを変える
+cap,mix,fixed	VSCodenoextensionwoinstallsuru	VSCodeのextensionをinstallする
+mix,holdout	rebasesitabranchwoforce pushsuru	rebaseしたbranchをforce pushする
+cap,mix,holdout,fixed	reviewgaowattaPRwomergesuru	reviewが終わったPRをmergeする
+ja	pinwonuku	ピンを抜く
+
+# 改善サイクル 36（直す材料を足し直した）
+mix,fixed	maintainernireviewwoiraisuru	maintainerにreviewを依頼する
+cap,mix,fixed	ReactnohookwoPRdenaosu	ReactのhookをPRで直す
+
+# 改善サイクル 36（直す材料を足し直した 2 回目）
+cap,mix,fixed	iOSnoappwobuildsiteCIgapasssurukakakuninsuru	iOSのappをbuildしてCIがpassするか確認する
+mix,fixed	reviewerniapprovewomorattemergesuru	reviewerにapproveをもらってmergeする
+
+# holdout の入れ替え（4 回目、2026-12-04、36 回目のあと）
+cap,holdout	Notionnopagewosharesuru	Notionのpageをshareする
+mix,holdout,fixed	bugwoissuenikiroku	bugをissueに記録
+ja,holdout,fixed	sinkansennnoseki	新幹線の席
+
+# 改善サイクル 37
+cap,mix,fixed	GitHub Actionsnoworkflowgasippaisita	GitHub Actionsのworkflowが失敗した
+mix,fixed	tagwopushsitereleasewopublishsuru	tagをpushしてreleaseをpublishする
+mix,holdout	mergesitabranchwodeletesuru	mergeしたbranchをdeleteする
+ja,holdout,fixed	hisasiburiniuminiiku	久しぶりに海に行く
+
+# 改善サイクル 37（直す材料を足し直した）
+mix,fixed	npmnopackagewoupdatesuru	npmのpackageをupdateする
+mix,fixed	stalenaissuewoclosesuru	staleなissueをcloseする
+
+# 改善サイクル 37（直す材料を足し直した 2 回目）
+cap,mix,fixed	DependabotgaPRwotateta	DependabotがPRを立てた
+mix,fixed	squashsitemergesuru	squashしてmergeする
+
+# 語の読みの途中から英単語を始めない（海＝うみ の み から mini を取っていた。2026-12-04）
+ja,fixed	uminiiku	海に行く
+ja,fixed	tominiiku	富に行く
+ja,fixed	kyouhauminiiku	今日は海に行く

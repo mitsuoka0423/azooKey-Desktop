@@ -98,20 +98,22 @@ public final class SegmentsManager {
     private var liveConversionPanelEnabled: Bool {
         (self.context.forceLiveConversionPanel || Config.LiveConversionPanel().value) && self.liveConversionEnabled
     }
-    /// 日本語と英語の混在入力に使う英単語の判定。`nil` なら混在入力の見分けをしない
+    /// 日本語と英語の混在入力に使う英単語の辞書引き。`nil` なら混在入力の見分けをしない
     public var englishWordChecker: (any EnglishWordChecker)? {
         didSet {
             self.cachingEnglishWordChecker = self.englishWordChecker.map(CachingEnglishWordChecker.init(base:))
         }
     }
     private var cachingEnglishWordChecker: CachingEnglishWordChecker?
-    /// 英字の見分けを利用者が直した結果を保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
+    /// 英単語の自動判定の手段（規則か、学習したモデルか。docs/english-word-judgement/design.md）
+    public var englishJudgementStrategy: JudgementStrategy = .rules
+    /// 覚えた判定の直しを保存する場所。`nil` なら覚えない（テストでは指定したときだけ覚える）
     public var mixedInputOverridesDirectory: URL? {
         didSet {
             self.reloadMixedInputOverrides()
         }
     }
-    /// 英字の見分けを利用者が直した結果
+    /// 英単語の自動判定を利用者が直した結果
     private var mixedInputOverrides = MixedInputOverrides()
     /// 打った文字を全部日本語として読んで変換するためのセッション。混在入力の見分けに使う
     private var readingConversionSessionID: KanaKanjiConverter.ConversionSessionID?
@@ -815,9 +817,9 @@ public final class SegmentsManager {
     }
 
     /// 変換の記録を渡す
-    private func recordConversion(reading: String, text: String, leftContext: String?, commit: InputJournal.ConversionEntry.Commit) {
+    private func recordConversion(reading: String, text: String, leftContext: String?, commit: InputJournal.ConversionEntry.Commit, typed: String? = nil) {
         guard let onConversionCommitted,
-              let entry = InputJournal.conversionEntry(reading: reading, text: text, leftContext: leftContext, commit: commit, at: self.context.now()) else {
+              let entry = InputJournal.conversionEntry(reading: reading, text: text, leftContext: leftContext, commit: commit, at: self.context.now(), typed: typed) else {
             return
         }
         onConversionCommitted(entry)
@@ -1087,10 +1089,11 @@ public final class SegmentsManager {
         let text = markedText.reduce(into: "") {$0.append(contentsOf: $1.content)}
         let reading = self.composingText.convertTarget
         let leftContext = self.onConversionCommitted == nil ? nil : self.getCleanLeftSideContext(maxCount: InputJournal.leftContextMaxCount)
+        let typed = self.onConversionCommitted == nil ? nil : self.wholeTypedText()
         if let candidate = self.candidates?.first(where: {$0.text == text}) {
             self.completePrefixCandidate(candidate, leftSideContext: "")
         }
-        self.recordConversion(reading: reading, text: text, leftContext: leftContext, commit: .whole)
+        self.recordConversion(reading: reading, text: text, leftContext: leftContext, commit: .whole, typed: typed)
         self.stopComposition()
         return text
     }
@@ -1470,22 +1473,22 @@ public final class SegmentsManager {
         let window = Array(typed[start...])
         var prefix = ComposingText()
         prefix.insertAtCursorPosition(Array(readingElements[..<start]))
-        let englishRanges = MixedInputDetector.englishRanges(
-            in: window,
+        let keys = TypedKeys(window, startsAtWordBoundary: start == 0 || typed[start - 1] == " ")
+        let judgement = EnglishWordJudgement.judge(
+            keys,
             inputStyle: self.lastInputStyle,
-            japaneseReading: self.japaneseReading(of: readingElements).map {
-                MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
-            },
-            startsAtWordBoundary: start == 0 || typed[start - 1] == " ",
-            overrides: self.mixedInputOverrides,
-            checker: checker
-        )
-        let styles: [InputStyle] = typed.indices.map { index in
-            guard index >= start else {
-                return elements[index].inputStyle
+            strategy: self.englishJudgementStrategy,
+            learned: self.mixedInputOverrides,
+            dictionary: checker,
+            // 日本語としての読み（エンジンでの変換）は、規則で判定するときだけ求める
+            japaneseReading: {
+                self.japaneseReading(of: readingElements).map {
+                    MixedInputDetector.JapaneseReading(elements: $0, offset: prefix.convertTarget.count)
+                }
             }
-            return typed[index] == " " || englishRanges.contains { $0.contains(index - start) } ? .direct : self.lastInputStyle
-        }
+        )
+        // 調べ直した範囲より前は、範囲に入っていたときに決めた入力方式のまま使う
+        let styles = elements[..<start].map(\.inputStyle) + judgement.inputStyles(for: keys, japanese: self.lastInputStyle)
         guard styles != elements.map(\.inputStyle) else {
             return
         }
@@ -1499,7 +1502,7 @@ public final class SegmentsManager {
         self.mixedInputOverrides = self.mixedInputOverridesDirectory.map(MixedInputOverrides.load(directory:)) ?? .init()
     }
 
-    /// 確定するときに、変換パネルで選び直した文節から、英字の見分けの直しを覚える
+    /// 確定するときに、変換パネルで選び直した文節から、英単語の自動判定の直しを覚える
     ///
     /// - 日本語として読んだ文節で「打ったとおりの英字」を選んだら、その英単語を「英語」と覚える（「来て」→「kite」）
     /// - 英字のまま渡した文節で英字を含まない候補を選んだら、その英字の並びを「日本語」と覚える（「commit」→「コミット」）
@@ -1524,7 +1527,7 @@ public final class SegmentsManager {
             }
             let elements = Array(input[range])
             if let correction = MixedInputDetector.correction(selectedSurface: shown[index].surface, typed: elements.map { (Self.typedCharacter($0.piece), $0.inputStyle == .direct) }) {
-                changed = overrides.learn(correction.word, as: correction.language) || changed
+                changed = overrides.learn(correction) || changed
             }
         }
         guard changed else {

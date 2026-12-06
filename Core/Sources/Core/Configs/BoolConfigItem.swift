@@ -74,7 +74,13 @@ extension Config {
         static let `default` = false
         public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.enableComputedCandidates"
     }
-    /// 日本語と英語が混ざった入力で、英単語の部分を英字のまま残す（英字の見分け）設定。変換パネルを使うときだけ効く
+    /// 英単語の自動判定に、規則ではなく学習したモデルを使う設定（試験中）。英単語の自動判定がオンのときだけ効く
+    public struct MixedInputModel: BoolConfigItem {
+        public init() {}
+        static let `default` = false
+        public static let key: String = "dev.ensan.inputmethod.azooKeyMac.preference.useMixedInputModel"
+    }
+    /// 日本語と英語が混ざった入力で、英単語の部分を英字のまま残す（英単語の自動判定）設定。変換パネルを使うときだけ効く
     public struct MixedInputDetection: BoolConfigItem {
         public init() {}
         static let `default` = true
