@@ -48,6 +48,22 @@ struct CodeInputContextTests {
         #expect(Self.place("$ git status\n> ") == .aiPrompt)
     }
 
+    @Test("コメント・文字列の外に日本語がある行（チャット欄・Markdown の文）は日本語入力")
+    func prose() {
+        // VS Code のチャット欄で一度確定したあと（前は「コード」とみなし、英数しか打てなくなった）
+        #expect(Self.place("今日のmeetingは") == .prose)
+        #expect(Self.place("PRを") == .prose)
+        #expect(Self.place("## 手順\n1. ビルドする") == .prose)
+        // 日本語の文の次の空の行も、文の続き
+        #expect(Self.place("明日やること\n") == .prose)
+        #expect(Self.place("明日やること\n\n  ") == .prose)
+        // コメント・文字列の中の日本語は、その外を日本語の文にしない
+        #expect(Self.place("print(\"こんにちは\") ") == .code)
+        #expect(Self.place("// メモ\n") == .code)
+        #expect(Self.place("let s = \"日本\"\n") == .code)
+        #expect(!CodeInputContext.shouldPassThrough(textBeforeCursor: "今日は"))
+    }
+
     @Test("前の文字を読めないときは、キーをそのまま渡さない（今までどおり日本語入力）")
     func unknown() {
         #expect(!CodeInputContext.shouldPassThrough(textBeforeCursor: nil))
