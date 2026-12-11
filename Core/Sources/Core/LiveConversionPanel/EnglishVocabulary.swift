@@ -20,6 +20,18 @@ public enum DeveloperVocabulary {
         "regex", "repo", "repos", "rollback", "runtime", "sdk", "sql", "ssh", "ssd", "stderr", "stdin", "stdout", "struct",
         "submodule", "svg", "toml", "tsx", "url", "urls", "usb", "utf", "uuid", "vpn", "webhook", "wifi",
         "xml", "yaml", "yml",
+        // Linux のコマンド（一般の英単語の語彙にないもの）。ローマ字としても読める名前（sudo・su・du・nano・vi・node・deno・man・tee）と、
+        // 日本語を打つ途中の綴りと重なりやすい 2 文字の名前（ip・ss・dd・od・nl・tr・sh）は入れない
+        "awk", "bzip", "cd", "chattr", "chgrp", "chown", "chroot", "chsh", "cmake", "cp", "crontab", "df", "dirname", "dmesg", "dnf",
+        "dpkg", "egrep", "emacs", "eval", "exec", "fd", "fdisk", "fgrep", "fsck", "ftp", "fzf", "gcc", "gdb", "gpg", "groupadd",
+        "gunzip", "hexdump", "hostname", "htop", "ifconfig", "ifdown", "ifup", "iostat", "iotop", "iptables", "journalctl", "jq",
+        "kill", "killall", "kubectl", "ldconfig", "ldd", "ln", "ls", "lsattr", "lsblk", "lscpu", "lsmod", "lsof", "lspci", "lsusb",
+        "mkdir", "mkfs", "mktemp", "modprobe", "mtr", "mv", "nc", "ncdu", "netcat", "netstat", "nmcli", "nohup", "nproc", "npx",
+        "nslookup", "nvm", "openssl", "passwd", "pgrep", "pip", "pipx", "pkill", "podman", "poweroff", "printf", "ps", "pwd",
+        "readlink", "realpath", "rev", "rg", "ripgrep", "rm", "rmdir", "rpm", "rsync", "scp", "sed", "seq", "sftp", "socat",
+        "sshd", "sshfs", "strace", "sysctl", "systemctl", "tcpdump", "telnet", "tmux", "traceroute", "ufw", "ulimit", "umount",
+        "uniq", "updatedb", "useradd", "userdel", "usermod", "vmstat", "wc", "wget", "whereis", "whois", "xargs", "xxd", "xz",
+        "zgrep",
         // 製品名・サービス名・言語
         "android", "ansible", "aws", "azure", "bitbucket", "chatgpt", "chrome", "chromium", "claude", "cloudflare", "codex",
         "confluence", "copilot", "cursor", "datadog", "dependabot", "discord", "django", "docker", "dropbox", "eslint", "figma",
